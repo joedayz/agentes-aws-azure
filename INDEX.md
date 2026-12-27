@@ -19,7 +19,7 @@ flowchart LR
 | 6 | [AWS 06 AgentCore](aws/06-agentcore-runtime/README.md) | AgentCore Runtime, Memory, Gateway, Identity | Listo |
 | 7 | [AWS 07 Multi-agente en AWS](aws/07-multi-agente/README.md) | Strands (agente como herramienta, grafo, swarm) | Listo |
 | 8 | [AWS 08 Observabilidad, evals e IaC](aws/08-observabilidad-evals-iac/README.md) | CloudWatch, Bedrock metrics, Terraform | Listo |
-| 9 | [Azure 01 Azure OpenAI en AI Foundry](azure/01-azure-openai-foundry/README.md) | AI Foundry, Azure OpenAI | Pendiente |
+| 9 | [Azure 01 Azure OpenAI en AI Foundry](azure/01-azure-openai-foundry/README.md) | AI Foundry, Azure OpenAI | Listo |
 | 10 | [Azure 02 Content Safety](azure/02-content-safety/README.md) | Azure AI Content Safety | Pendiente |
 | 11 | [Azure 03 AI Search (RAG)](azure/03-ai-search-rag/README.md) | AI Search, Blob Storage | Pendiente |
 | 12 | [Azure 04 Foundry Agent Service](azure/04-foundry-agent-service/README.md) | Foundry Agent Service | Pendiente |
