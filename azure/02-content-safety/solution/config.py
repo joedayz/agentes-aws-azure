@@ -29,10 +29,8 @@ DEPLOYMENT = os.environ.get("AZURE_OPENAI_DEPLOYMENT", "gpt-5-mini")
 def get_client() -> AzureOpenAI:
     if not ENDPOINT:
         raise SystemExit("AZURE_OPENAI_ENDPOINT is not set. Run 01_create_resources.sh first.")
-    # >>> SOLUTION: build a token provider with DefaultAzureCredential for the scope https://cognitiveservices.azure.com/.default and pass it as azure_ad_token_provider
     token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://cognitiveservices.azure.com/.default")
     return AzureOpenAI(azure_endpoint=ENDPOINT, azure_ad_token_provider=token_provider, api_version=API_VERSION)
-    # <<< SOLUTION
 
 
 def get_safety_client():
