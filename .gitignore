@@ -13,4 +13,4 @@ __pycache__/
 **/agentcore/.env.local
 **/cdk.out/
 node_modules/
-terraform/build/
+**/terraform/build/
