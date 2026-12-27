@@ -1,0 +1,32 @@
+# Índice del curso
+
+[Volver al README](README.md)
+
+```mermaid
+flowchart LR
+    F[00 Fundamentos] --> AWS[AWS 01-08] --> C[Capstone]
+    F --> AZ[Azure 01-08] --> C
+```
+
+| # | Tópico | Servicios | Estado |
+|---|--------|-----------|--------|
+| 0 | [00 Fundamentos: qué es un agente](00-fundamentos/README.md) | Ninguno | Listo |
+| 1 | [AWS 01 Bedrock: modelos y Converse API](aws/01-bedrock-modelos/README.md) | Bedrock, IAM | Pendiente |
+| 2 | [AWS 02 Bedrock: prompts y Guardrails](aws/02-bedrock-prompt-guardrails/README.md) | Bedrock Guardrails, Prompt Management | Pendiente |
+| 3 | [AWS 03 Bedrock Knowledge Bases (RAG)](aws/03-bedrock-knowledge-bases/README.md) | S3, S3 Vectors, Bedrock KB | Pendiente |
+| 4 | [AWS 04 Bedrock Agents + Lambda](aws/04-bedrock-agents/README.md) | Bedrock Agents, Lambda, IAM | Pendiente |
+| 5 | [AWS 05 Strands Agents SDK](aws/05-strands-agents-sdk/README.md) | Strands, Bedrock | Pendiente |
+| 6 | [AWS 06 AgentCore](aws/06-agentcore-runtime/README.md) | AgentCore Runtime, Memory, Gateway, Identity | Pendiente |
+| 7 | [AWS 07 Multi-agente en AWS](aws/07-multi-agente/README.md) | Bedrock multi-agent, Strands | Pendiente |
+| 8 | [AWS 08 Observabilidad, evals e IaC](aws/08-observabilidad-evals-iac/README.md) | CloudWatch, X-Ray, Terraform | Pendiente |
+| 9 | [Azure 01 Azure OpenAI en AI Foundry](azure/01-azure-openai-foundry/README.md) | AI Foundry, Azure OpenAI | Pendiente |
+| 10 | [Azure 02 Content Safety](azure/02-content-safety/README.md) | Azure AI Content Safety | Pendiente |
+| 11 | [Azure 03 AI Search (RAG)](azure/03-ai-search-rag/README.md) | AI Search, Blob Storage | Pendiente |
+| 12 | [Azure 04 Foundry Agent Service](azure/04-foundry-agent-service/README.md) | Foundry Agent Service | Pendiente |
+| 13 | [Azure 05 Semantic Kernel / Agent Framework](azure/05-semantic-kernel-agent-framework/README.md) | Semantic Kernel, Azure OpenAI | Pendiente |
+| 14 | [Azure 06 Functions y Logic Apps como tools](azure/06-functions-logic-apps/README.md) | Azure Functions, Logic Apps | Pendiente |
+| 15 | [Azure 07 Multi-agente en Azure](azure/07-multi-agente/README.md) | Agent Framework, Foundry | Pendiente |
+| 16 | [Azure 08 Observabilidad, evals e IaC](azure/08-observabilidad-evals-iac/README.md) | Application Insights, Bicep, Terraform | Pendiente |
+| 17 | [Capstone: agente final en ambas nubes](capstone/README.md) | Varios | Pendiente |
+
+Cada tópico tiene enlaces a la lección anterior y la siguiente. Los tópicos pendientes se marcan como Listo al completarlos.
