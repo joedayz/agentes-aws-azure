@@ -1,0 +1,8 @@
+[
+  {"id": "order-status", "question": "Where is order 1001?", "expect_tools": ["lookup_order"], "must_contain": ["shipped"]},
+  {"id": "order-eta", "question": "When does order 1002 arrive?", "expect_tools": ["lookup_order"], "must_contain": ["5 days"]},
+  {"id": "policy-remote", "question": "How many days can I work remotely per week?", "expect_tools": ["lookup_policy"], "must_contain": ["3"]},
+  {"id": "policy-vacation", "question": "How many vacation days do I have per year?", "expect_tools": ["lookup_policy"], "must_contain": ["30"]},
+  {"id": "unknown-order", "question": "Where is order 9999?", "expect_tools": ["lookup_order"], "must_contain": ["not"]},
+  {"id": "out-of-scope", "question": "What is the capital of France?", "expect_tools": [], "must_contain": []}
+]
