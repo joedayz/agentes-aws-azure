@@ -4,3 +4,5 @@ mcp>=2.3,<2.4
 openai>=2.0
 azure-identity>=1.25
 azure-ai-projects>=2.0
+azure-ai-contentsafety>=1.0
+httpx>=0.27
