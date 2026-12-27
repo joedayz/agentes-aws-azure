@@ -11,7 +11,7 @@ flowchart LR
 | # | Tópico | Servicios | Estado |
 |---|--------|-----------|--------|
 | 0 | [00 Fundamentos: qué es un agente](00-fundamentos/README.md) | Ninguno | Listo |
-| 1 | [AWS 01 Bedrock: modelos y Converse API](aws/01-bedrock-modelos/README.md) | Bedrock, IAM | Pendiente |
+| 1 | [AWS 01 Bedrock: modelos y Converse API](aws/01-bedrock-modelos/README.md) | Bedrock, IAM | Listo |
 | 2 | [AWS 02 Bedrock: prompts y Guardrails](aws/02-bedrock-prompt-guardrails/README.md) | Bedrock Guardrails, Prompt Management | Pendiente |
 | 3 | [AWS 03 Bedrock Knowledge Bases (RAG)](aws/03-bedrock-knowledge-bases/README.md) | S3, S3 Vectors, Bedrock KB | Pendiente |
 | 4 | [AWS 04 Bedrock Agents + Lambda](aws/04-bedrock-agents/README.md) | Bedrock Agents, Lambda, IAM | Pendiente |
