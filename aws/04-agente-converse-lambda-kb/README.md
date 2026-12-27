@@ -103,6 +103,10 @@ source ../../../.venv/bin/activate
 
 5. Compara con `solution/` si algo falla.
 
+## Nota sobre la Lambda
+
+`lambda_function.py` acepta dos formatos: la llamada directa de esta lección (`{"tool": ..., "input": ...}`) y la que hace AgentCore Gateway en la lección 06, donde el evento trae los argumentos y el nombre de la herramienta viene en el contexto. También incluye `search_policies`, que usa la lección 06 y necesita `KB_ID` y un permiso `bedrock:Retrieve` que esa lección agrega.
+
 ## Buenas prácticas del código
 
 - El modelo decide los argumentos de las herramientas, así que son entrada no confiable. La Lambda captura argumentos inválidos y devuelve `{"error": ...}` en lugar de fallar.

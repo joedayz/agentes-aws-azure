@@ -17,6 +17,7 @@ def step(label, fn):
 
 
 step("lambda", lambda: lam.delete_function(FunctionName=LAMBDA_NAME))
+step("kb-retrieve policy", lambda: iam.delete_role_policy(RoleName=LAMBDA_ROLE, PolicyName="kb-retrieve"))  # added in lesson 06
 step("role policy", lambda: iam.detach_role_policy(
     RoleName=LAMBDA_ROLE, PolicyArn="arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"))
 step("role", lambda: iam.delete_role(RoleName=LAMBDA_ROLE))

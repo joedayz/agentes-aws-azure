@@ -1,0 +1,50 @@
+[
+  {
+    "name": "get_order_status",
+    "description": "Get status and delivery estimate of an order.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "description": "Order number, e.g. 1001"
+        }
+      },
+      "required": [
+        "order_id"
+      ]
+    }
+  },
+  {
+    "name": "create_support_ticket",
+    "description": "Open a support ticket.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string",
+          "description": "Short problem description"
+        }
+      },
+      "required": [
+        "summary"
+      ]
+    }
+  },
+  {
+    "name": "search_policies",
+    "description": "Search the company handbook (vacation, remote work, security incidents).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "What to look for"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  }
+]

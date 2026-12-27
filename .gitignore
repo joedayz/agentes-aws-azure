@@ -7,3 +7,9 @@ __pycache__/
 .terraform/
 .DS_Store
 .state.json
+# AgentCore CLI: local state tied to an AWS account
+**/agentcore/.cli/
+**/agentcore/aws-targets.json
+**/agentcore/.env.local
+**/cdk.out/
+node_modules/
