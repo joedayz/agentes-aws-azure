@@ -1,1 +1,3 @@
 boto3>=1.40
+strands-agents>=1.70
+mcp>=2.3,<2.4

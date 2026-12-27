@@ -3,7 +3,7 @@
 [Índice](../../INDEX.md) | [← Anterior](../02-bedrock-prompt-guardrails/README.md) | [Siguiente →](../04-agente-converse-lambda-kb/README.md)
 
 Costo estimado: menos de USD 0.05 para la lección completa. S3 Vectors cobra por almacenamiento y por consulta, sin costo fijo mensual. Con 3 documentos pequeños el costo en reposo es prácticamente cero.
-Limpieza: `python cleanup.py`. **Las lecciones 04 y 05 reutilizan esta Knowledge Base**, así que se conserva hasta terminar la 05.
+Limpieza: `python cleanup.py`. **Las lecciones 04, 05 y 06 reutilizan esta Knowledge Base**, así que se conserva hasta terminar la 06.
 
 ## Objetivo
 
@@ -110,7 +110,7 @@ source ../../../.venv/bin/activate
 
 ## Limpieza
 
-Hazlo al terminar la lección 05, que usa esta Knowledge Base.
+Hazlo al terminar la lección 06, que usa esta Knowledge Base.
 
 ```bash
 python cleanup.py

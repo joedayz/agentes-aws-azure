@@ -3,7 +3,7 @@
 [Índice](../../INDEX.md) | [← Anterior](../03-bedrock-knowledge-bases/README.md) | [Siguiente →](../05-strands-agents-sdk/README.md)
 
 Costo estimado: menos de USD 0.01. Lambda y los pocos tokens de Nova Lite caben en la capa gratuita o cuestan centavos.
-Limpieza: `python cleanup.py` borra la Lambda y su rol. **La lección 05 reutiliza la Lambda y la Knowledge Base de la 03**, así que se conservan hasta terminarla.
+Limpieza: `python cleanup.py` borra la Lambda y su rol. **Las lecciones 05 y 06 reutilizan la Lambda y la Knowledge Base de la 03**, así que se conservan hasta terminar la 06.
 
 ## Por qué no usamos Bedrock Agents
 
@@ -127,7 +127,7 @@ source ../../../.venv/bin/activate
 
 ## Limpieza
 
-Al terminar la lección 05:
+Al terminar la lección 06:
 
 ```bash
 python cleanup.py
