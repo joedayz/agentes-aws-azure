@@ -24,7 +24,7 @@ Cada lección que crea recursos en la nube incluye `cleanup.sh` en `solution/`. 
 | 01 | Bedrock: modelos y Converse API | Azure OpenAI en AI Foundry |
 | 02 | Bedrock: prompts y Guardrails | Content Safety |
 | 03 | Bedrock Knowledge Bases (RAG, S3 Vectors) | AI Search (RAG) |
-| 04 | Bedrock Agents + Lambda | Foundry Agent Service |
+| 04 | Agente con Converse + Lambda + Knowledge Base | Foundry Agent Service |
 | 05 | Strands Agents SDK | Semantic Kernel / Agent Framework |
 | 06 | AgentCore (Runtime, Memory, Gateway, Identity) | Functions y Logic Apps como tools |
 | 07 | Multi-agente | Multi-agente |
@@ -38,7 +38,7 @@ flowchart LR
     F[00 Fundamentos] --> A1
     F --> Z1
     subgraph AWS
-        A1[01 Modelos] --> A2[02 Guardrails] --> A3[03 RAG] --> A4[04 Agents] --> A5[05 Strands] --> A6[06 AgentCore] --> A7[07 Multi-agente] --> A8[08 Observabilidad e IaC]
+        A1[01 Modelos] --> A2[02 Guardrails] --> A3[03 RAG] --> A4[04 Agente Converse] --> A5[05 Strands] --> A6[06 AgentCore] --> A7[07 Multi-agente] --> A8[08 Observabilidad e IaC]
     end
     subgraph Azure
         Z1[01 Foundry] --> Z2[02 Content Safety] --> Z3[03 AI Search] --> Z4[04 Agent Service] --> Z5[05 Semantic Kernel] --> Z6[06 Functions] --> Z7[07 Multi-agente] --> Z8[08 Observabilidad e IaC]

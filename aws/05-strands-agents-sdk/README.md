@@ -1,6 +1,6 @@
 # AWS 05 Strands Agents SDK
 
-[Índice](../../INDEX.md) | [← Anterior](../../aws/04-bedrock-agents/README.md) | [Siguiente →](../../aws/06-agentcore-runtime/README.md)
+[Índice](../../INDEX.md) | [← Anterior](../../aws/04-agente-converse-lambda-kb/README.md) | [Siguiente →](../../aws/06-agentcore-runtime/README.md)
 
 Estado: pendiente.
 

@@ -35,15 +35,6 @@ print("stopReason:", first["stopReason"])
 
 if first["stopReason"] == "tool_use":
     # TODO: find the toolUse block, run get_weather, append a user message with a toolResult block
-    tool_use = next(b["toolUse"] for b in first["output"]["message"]["content"] if "toolUse" in b)
-    print("model asked for:", tool_use["name"], tool_use["input"])
-    result = get_weather(**tool_use["input"])
-    messages.append(
-        {
-            "role": "user",
-            "content": [{"toolResult": {"toolUseId": tool_use["toolUseId"], "content": [{"json": result}]}}],
-        }
-    )
     raise NotImplementedError
     final = runtime.converse(modelId=MODEL_ID, messages=messages, toolConfig=TOOL_CONFIG)
     print(final["output"]["message"]["content"][0]["text"])

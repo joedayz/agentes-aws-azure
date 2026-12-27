@@ -8,11 +8,6 @@ kb_id = load_state()["kb_id"]
 
 for question in ["How many vacation days do I get?", "What do I do if I lose my laptop with credentials?"]:
     # TODO: call runtime.retrieve() asking for 2 results
-    result = runtime.retrieve(
-        knowledgeBaseId=kb_id,
-        retrievalQuery={"text": question},
-        retrievalConfiguration={"vectorSearchConfiguration": {"numberOfResults": 2}},
-    )
     raise NotImplementedError
     print(f"Q: {question}")
     for r in result["retrievalResults"]:

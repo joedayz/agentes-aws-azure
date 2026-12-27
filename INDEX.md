@@ -14,7 +14,7 @@ flowchart LR
 | 1 | [AWS 01 Bedrock: modelos y Converse API](aws/01-bedrock-modelos/README.md) | Bedrock, IAM | Listo |
 | 2 | [AWS 02 Bedrock: prompts y Guardrails](aws/02-bedrock-prompt-guardrails/README.md) | Bedrock Guardrails, Prompt Management | Listo |
 | 3 | [AWS 03 Bedrock Knowledge Bases (RAG)](aws/03-bedrock-knowledge-bases/README.md) | S3, S3 Vectors, Bedrock KB | Listo |
-| 4 | [AWS 04 Bedrock Agents + Lambda](aws/04-bedrock-agents/README.md) | Bedrock Agents, Lambda, IAM | Pendiente |
+| 4 | [AWS 04 Agente con Converse + Lambda + Knowledge Base](aws/04-agente-converse-lambda-kb/README.md) | Converse API, Lambda, Knowledge Base | Listo |
 | 5 | [AWS 05 Strands Agents SDK](aws/05-strands-agents-sdk/README.md) | Strands, Bedrock | Pendiente |
 | 6 | [AWS 06 AgentCore](aws/06-agentcore-runtime/README.md) | AgentCore Runtime, Memory, Gateway, Identity | Pendiente |
 | 7 | [AWS 07 Multi-agente en AWS](aws/07-multi-agente/README.md) | Bedrock multi-agent, Strands | Pendiente |

@@ -8,25 +8,6 @@ runtime = boto3.client("bedrock-runtime", region_name=REGION)
 
 if "prompt_id" not in load_state():
     # TODO: call agent.create_prompt() with one TEXT variant that has a {{text}} input variable, then create_prompt_version()
-    prompt = agent.create_prompt(
-        name=PROMPT_NAME,
-        defaultVariant="default",
-        variants=[
-            {
-                "name": "default",
-                "templateType": "TEXT",
-                "modelId": MODEL_ID,
-                "templateConfiguration": {
-                    "text": {
-                        "text": "Summarize the following text in exactly one sentence:\n\n{{text}}",
-                        "inputVariables": [{"name": "text"}],
-                    }
-                },
-                "inferenceConfiguration": {"text": {"maxTokens": 200, "temperature": 0.2}},
-            }
-        ],
-    )
-    version = agent.create_prompt_version(promptIdentifier=prompt["id"])
     raise NotImplementedError
     save_state(prompt_id=prompt["id"], prompt_arn=version["arn"])
 
