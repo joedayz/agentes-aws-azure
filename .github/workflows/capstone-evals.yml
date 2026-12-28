@@ -1,0 +1,60 @@
+# Runs the capstone evaluations against resources that are already deployed.
+# It does not deploy anything. Setup (OIDC, no stored keys) is described in capstone/README.md.
+name: capstone-evals
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["capstone/**"]
+
+permissions:
+  id-token: write   # OIDC token for AWS and Azure
+  contents: read
+
+jobs:
+  aws:
+    if: vars.CAPSTONE_AWS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    env:
+      CAPSTONE_REGION: ${{ vars.CAPSTONE_REGION }}
+      CAPSTONE_KNOWLEDGE_BASE_ID: ${{ vars.CAPSTONE_KNOWLEDGE_BASE_ID }}
+      CAPSTONE_DATA_SOURCE_ID: ${{ vars.CAPSTONE_DATA_SOURCE_ID }}
+      CAPSTONE_LAMBDA_NAME: ${{ vars.CAPSTONE_LAMBDA_NAME }}
+      CAPSTONE_GUARDRAIL_ID: ${{ vars.CAPSTONE_GUARDRAIL_ID }}
+      CAPSTONE_GUARDRAIL_VERSION: ${{ vars.CAPSTONE_GUARDRAIL_VERSION }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.CAPSTONE_AWS_ROLE_ARN }}
+          aws-region: ${{ vars.CAPSTONE_REGION }}
+      - run: pip install -r requirements.txt
+      - name: Evaluate (fails the job below 80%)
+        working-directory: capstone/aws/agent
+        run: python evals.py
+
+  azure:
+    if: vars.CAPSTONE_AZURE_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    env:
+      RG: ${{ vars.CAPSTONE_AZURE_RG }}
+      OPENAI_ENDPOINT: ${{ vars.CAPSTONE_OPENAI_ENDPOINT }}
+      FOUNDRY_PROJECT_ENDPOINT: ${{ vars.CAPSTONE_FOUNDRY_PROJECT_ENDPOINT }}
+      SEARCH_ENDPOINT: ${{ vars.CAPSTONE_SEARCH_ENDPOINT }}
+      FUNCTION_APP: ${{ vars.CAPSTONE_FUNCTION_APP }}
+      FUNCTIONS_BASE_URL: ${{ vars.CAPSTONE_FUNCTIONS_BASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.CAPSTONE_AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.CAPSTONE_AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.CAPSTONE_AZURE_SUBSCRIPTION_ID }}
+      - run: pip install -r requirements.txt
+      - name: Evaluate (fails the job below 80%)
+        working-directory: capstone/azure/agent
+        run: python evals.py

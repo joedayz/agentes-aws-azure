@@ -20,3 +20,4 @@ node_modules/
 .iac.env
 **/infra/build/
 tfplan
+.capstone.env

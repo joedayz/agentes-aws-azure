@@ -29,7 +29,7 @@ Cada lección que crea recursos en la nube incluye `cleanup.sh` en `solution/`. 
 | 06 | AgentCore (Runtime, Memory, Gateway, Identity) | Functions y Logic Apps como tools |
 | 07 | Multi-agente | Multi-agente |
 | 08 | Observabilidad, evals e IaC (Terraform) | Observabilidad, evals e IaC (Bicep/Terraform) |
-| Final | `capstone` | |
+| Final | `capstone`: el mismo agente en AWS (Terraform + Strands) y Azure (Bicep + Agent Framework) | |
 
 ## Mapa del curso
 

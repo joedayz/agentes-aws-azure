@@ -82,6 +82,7 @@ Los `modelId` con prefijo `us.` son inference profiles entre regiones. Algunos m
 | `AccessDeniedException` | Sin permisos IAM o modelo sin acceso | Revisa la política IAM y el acceso al modelo en la consola |
 | `ValidationException` sobre on-demand | El modelo exige inference profile | Usa el ID con prefijo `us.` |
 | `ResourceNotFoundException` | Modelo retirado | Elige otro con `01_list_models.py` |
+| `AccessDeniedException ... INVALID_PAYMENT_INSTRUMENT` | Los modelos de terceros (Anthropic, etc.) se contratan en AWS Marketplace y la cuenta no tiene un medio de pago válido | Añade un medio de pago en Billing, o usa los modelos Nova de Amazon |
 
 ## Ejercicios
 

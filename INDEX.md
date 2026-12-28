@@ -27,6 +27,6 @@ flowchart LR
 | 14 | [Azure 06 Functions y Logic Apps como tools](azure/06-functions-logic-apps/README.md) | Azure Functions, Logic Apps | Listo |
 | 15 | [Azure 07 Multi-agente en Azure](azure/07-multi-agente/README.md) | Agent Framework: supervisor, secuencial, concurrente, traspaso | Listo |
 | 16 | [Azure 08 Observabilidad, evals e IaC](azure/08-observabilidad-evals-iac/README.md) | Bicep, OpenTelemetry, Application Insights, KQL, evaluaciones | Listo |
-| 17 | [Capstone: agente final en ambas nubes](capstone/README.md) | Varios | Pendiente |
+| 17 | [Capstone: agente de soporte en AWS y Azure](capstone/README.md) | Terraform, Bicep, RAG, herramientas, seguridad, multiagente, evals, CI | Listo |
 
 Cada tópico tiene enlaces a la lección anterior y la siguiente. Los tópicos pendientes se marcan como Listo al completarlos.

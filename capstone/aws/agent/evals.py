@@ -31,7 +31,8 @@ def evidence(supervisor: Agent) -> list[str]:
 def contains(answer: str, item) -> bool:
     """An item is a text, or a list of alternative texts (any of them is enough). Case-insensitive."""
     options = item if isinstance(item, list) else [item]
-    return any(option.lower() in answer.lower() for option in options)
+    text = answer.lower().replace("\u2019", "'")  # models often write typographic apostrophes: couldn’t
+    return any(option.lower() in text for option in options)
 
 
 def evaluate(case: dict) -> tuple[bool, str]:
