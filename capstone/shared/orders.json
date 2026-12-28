@@ -1,0 +1,5 @@
+{
+  "1001": {"status": "shipped", "eta": "2 days"},
+  "1002": {"status": "processing", "eta": "5 days"},
+  "1003": {"status": "delivered", "eta": "already delivered"}
+}

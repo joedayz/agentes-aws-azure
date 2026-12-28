@@ -100,6 +100,7 @@ source ../../../.venv/bin/activate
 | `AccessDeniedException` al crear la KB | El rol no se propagó | Espera 10 segundos y repite el paso 4 |
 | `dimension` no coincide | Índice con otra dimensión | Usa 1024 en el índice y en el modelo |
 | Ingesta `FAILED` | El rol no puede leer S3 o usar el índice | Revisa la política en `02_create_role.py` |
+| KB en `DELETE_UNSUCCESSFUL` | El data source se creó con la política `DELETE` y el índice ya no existía | Crea el data source con `dataDeletionPolicy="RETAIN"`. `cleanup.py` lo cambia y espera a cada borrado |
 | `ConflictException` al crear el bucket | Nombre ya usado | Los nombres incluyen tu Account ID. Ejecuta `cleanup.py` y repite |
 
 ## Ejercicios

@@ -28,10 +28,13 @@ save_state(kb_id=kb["knowledgeBaseId"])
 while agent.get_knowledge_base(knowledgeBaseId=kb["knowledgeBaseId"])["knowledgeBase"]["status"] != "ACTIVE":
     time.sleep(3)
 
-# >>> SOLUTION: create_data_source of type S3 pointing to the docs/ prefix of the docs bucket
+# >>> SOLUTION: create_data_source of type S3 pointing to the docs/ prefix of the docs bucket, with dataDeletionPolicy="RETAIN"
 ds = agent.create_data_source(
     knowledgeBaseId=kb["knowledgeBaseId"],
     name="handbook-docs",
+    # The cleanup deletes the whole vector index, so Bedrock must not try to delete vectors one by one.
+    # With the default (DELETE) the knowledge base ends in DELETE_UNSUCCESSFUL once the index is gone.
+    dataDeletionPolicy="RETAIN",
     dataSourceConfiguration={
         "type": "S3",
         "s3Configuration": {"bucketArn": f"arn:aws:s3:::{DOCS_BUCKET}", "inclusionPrefixes": ["docs/"]},

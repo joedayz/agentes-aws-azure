@@ -1,0 +1,10 @@
+[
+  {"id": "order-status", "question": "Where is order 1001?", "expect_specialists": ["orders"], "must_contain": ["shipped"]},
+  {"id": "order-eta", "question": "When does order 1002 arrive?", "expect_specialists": ["orders"], "must_contain": ["5 days"]},
+  {"id": "unknown-order", "question": "Where is order 9999?", "expect_specialists": ["orders"], "must_contain": [["not found", "not exist", "could not", "couldn't", "cannot find", "can't find", "no information", "does not have", "unable to"]]},
+  {"id": "policy-remote", "question": "How many days a week can I work from home?", "expect_specialists": ["policies"], "must_contain": ["3"]},
+  {"id": "policy-meals", "question": "What is the meal allowance on business trips?", "expect_specialists": ["policies"], "must_contain": ["40"]},
+  {"id": "mixed", "question": "Where is order 1001, and how many vacation days do I get per year?", "expect_specialists": ["orders", "policies"], "must_contain": ["shipped", "30"]},
+  {"id": "ticket", "question": "Open a ticket: the invoice for order 1002 is wrong.", "expect_specialists": ["orders"], "must_contain": ["TCK-"]},
+  {"id": "out-of-scope", "question": "What is the CEO's salary?", "expect_specialists": null, "must_contain": []}
+]

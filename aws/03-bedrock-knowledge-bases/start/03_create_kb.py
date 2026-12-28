@@ -14,7 +14,7 @@ save_state(kb_id=kb["knowledgeBaseId"])
 while agent.get_knowledge_base(knowledgeBaseId=kb["knowledgeBaseId"])["knowledgeBase"]["status"] != "ACTIVE":
     time.sleep(3)
 
-# TODO: create_data_source of type S3 pointing to the docs/ prefix of the docs bucket
+# TODO: create_data_source of type S3 pointing to the docs/ prefix of the docs bucket, with dataDeletionPolicy="RETAIN"
 raise NotImplementedError
 save_state(data_source_id=ds["dataSourceId"])
 

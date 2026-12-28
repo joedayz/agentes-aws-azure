@@ -18,3 +18,5 @@ node_modules/
 .search.env
 .func.env
 .iac.env
+**/infra/build/
+tfplan
