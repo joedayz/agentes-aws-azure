@@ -17,3 +17,4 @@ node_modules/
 .azure.env
 .search.env
 .func.env
+.iac.env
