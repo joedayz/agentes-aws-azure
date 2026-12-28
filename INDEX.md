@@ -24,7 +24,7 @@ flowchart LR
 | 11 | [Azure 03 AI Search (RAG)](azure/03-ai-search-rag/README.md) | AI Search, Blob Storage | Listo |
 | 12 | [Azure 04 Foundry Agent Service](azure/04-foundry-agent-service/README.md) | Foundry Agent Service (funciones, AI Search, intérprete, MCP) | Listo |
 | 13 | [Azure 05 Microsoft Agent Framework](azure/05-agent-framework/README.md) | Agent Framework, Foundry, MCP, middleware | Listo |
-| 14 | [Azure 06 Functions y Logic Apps como tools](azure/06-functions-logic-apps/README.md) | Azure Functions, Logic Apps | Pendiente |
+| 14 | [Azure 06 Functions y Logic Apps como tools](azure/06-functions-logic-apps/README.md) | Azure Functions, Logic Apps | Listo |
 | 15 | [Azure 07 Multi-agente en Azure](azure/07-multi-agente/README.md) | Agent Framework, Foundry | Pendiente |
 | 16 | [Azure 08 Observabilidad, evals e IaC](azure/08-observabilidad-evals-iac/README.md) | Application Insights, Bicep, Terraform | Pendiente |
 | 17 | [Capstone: agente final en ambas nubes](capstone/README.md) | Varios | Pendiente |

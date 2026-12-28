@@ -1,0 +1,90 @@
+{
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "triggers": {
+      "manual": {
+        "type": "Request",
+        "kind": "Http",
+        "inputs": {
+          "method": "POST",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "ticket_id": {
+                "type": "string"
+              },
+              "priority": {
+                "type": "string",
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ]
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "ticket_id",
+              "priority",
+              "reason"
+            ]
+          }
+        },
+        "operationOptions": "EnableSchemaValidation"
+      }
+    },
+    "actions": {
+      "Is_high_priority": {
+        "type": "If",
+        "expression": {
+          "and": [
+            {
+              "equals": [
+                "@triggerBody()?['priority']",
+                "high"
+              ]
+            }
+          ]
+        },
+        "actions": {
+          "Escalate_to_on_call": {
+            "type": "Response",
+            "kind": "Http",
+            "inputs": {
+              "statusCode": 202,
+              "body": {
+                "escalated": true,
+                "queue": "on-call",
+                "escalation_id": "@{concat('ESC-', substring(guid(), 0, 8))}",
+                "ticket_id": "@triggerBody()?['ticket_id']",
+                "sla": "1 hour"
+              }
+            }
+          }
+        },
+        "else": {
+          "actions": {
+            "Queue_normally": {
+              "type": "Response",
+              "kind": "Http",
+              "inputs": {
+                "statusCode": 200,
+                "body": {
+                  "escalated": false,
+                  "queue": "standard",
+                  "ticket_id": "@triggerBody()?['ticket_id']",
+                  "sla": "2 business days"
+                }
+              }
+            }
+          }
+        },
+        "runAfter": {}
+      }
+    },
+    "outputs": {}
+  }
+}

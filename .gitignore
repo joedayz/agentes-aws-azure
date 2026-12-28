@@ -16,3 +16,4 @@ node_modules/
 **/terraform/build/
 .azure.env
 .search.env
+.func.env
