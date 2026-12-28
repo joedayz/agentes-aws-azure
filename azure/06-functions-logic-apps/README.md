@@ -1,6 +1,6 @@
 # Azure 06 Functions y Logic Apps como tools
 
-[Índice](../../INDEX.md) | [← Anterior](../../azure/05-semantic-kernel-agent-framework/README.md) | [Siguiente →](../../azure/07-multi-agente/README.md)
+[Índice](../../INDEX.md) | [← Anterior](../../azure/05-agent-framework/README.md) | [Siguiente →](../../azure/07-multi-agente/README.md)
 
 Estado: pendiente.
 

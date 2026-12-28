@@ -1,6 +1,6 @@
 # Azure 04 - Foundry Agent Service
 
-[Índice](../../INDEX.md) | [← Anterior](../03-ai-search-rag/README.md) | [Siguiente →](../05-semantic-kernel-agent-framework/README.md)
+[Índice](../../INDEX.md) | [← Anterior](../03-ai-search-rag/README.md) | [Siguiente →](../05-agent-framework/README.md)
 
 Costo estimado: menos de USD 0.10. Los agentes y las conversaciones no cobran en reposo. Se pagan tokens del modelo, el intérprete de código por sesión y las consultas a AI Search (nivel Free). El servidor MCP de Microsoft Learn es gratuito.
 Limpieza: cada script borra su agente, sus conversaciones y sus archivos. `./cleanup.sh` quita la conexión y los roles. Después ejecuta el `cleanup.sh` de la lección 03, que borra el servicio de búsqueda.
