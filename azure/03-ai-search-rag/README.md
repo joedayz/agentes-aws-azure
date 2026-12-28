@@ -95,7 +95,7 @@ source ../../../.venv/bin/activate
 
 2. **Índice.** Completa los dos TODO de `02_create_index.py` (campos y configuración vectorial y semántica) y ejecútalo: `index 'handbook' ready with 5 fields`.
 
-   El campo `content_vector` debe tener la misma dimensión que el modelo (1536).
+   El campo `content_vector` debe tener la misma dimensión que el modelo (1536). El índice también define un **vectorizador** que apunta al despliegue de embeddings: permite que el propio servicio convierta en vector una consulta de texto. Lo necesita el agente de la lección 04. Usa la identidad administrada del servicio de búsqueda, que recibe su rol en `00_setup.sh` de la lección 04. En esta lección los vectores se calculan en tu código, así que el vectorizador no interviene todavía.
 
 3. **Cargar documentos.** Completa los dos TODO de `03_upload_docs.py`: embeddings de todos los trozos en una sola llamada y `upload_documents`. Resultado: `uploaded 6 chunks from 6 documents`.
 
@@ -134,6 +134,7 @@ source ../../../.venv/bin/activate
 ## Decisiones de diseño
 
 - **Seguridad:** autenticación solo con Entra ID y roles de datos mínimos. No hay claves en el código.
+- **Campo `url`:** cada trozo guarda un enlace a su documento para que los agentes puedan citarlo.
 - **Trozos:** se parte por frases hasta 400 caracteres. Con documentos reales usa trozos de 500 a 1000 tokens con solapamiento, o la habilidad de división del indexador.
 - **Modo push:** el código sube los documentos. En producción lo habitual es un indexador sobre Blob Storage con vectorización integrada, que mantiene el índice sincronizado. Es el primer ejercicio.
 

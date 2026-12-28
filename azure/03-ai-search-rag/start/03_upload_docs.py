@@ -25,7 +25,8 @@ for path in sorted(DOCS_DIR.glob("*.md")):
     text = path.read_text()
     title = text.splitlines()[0].lstrip("# ").strip()
     for i, piece in enumerate(chunk("\n".join(text.splitlines()[1:]))):
-        records.append({"id": f"{path.stem}-{i}", "title": title, "content": piece, "category": path.stem})
+        records.append({"id": f"{path.stem}-{i}", "title": title, "content": piece, "category": path.stem,
+                        "url": f"https://intranet.joedayz.example/handbook/{path.stem}"})
 
 # TODO: embed all chunk contents in one call and add content_vector to each record
 raise NotImplementedError

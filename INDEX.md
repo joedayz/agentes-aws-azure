@@ -22,7 +22,7 @@ flowchart LR
 | 9 | [Azure 01 Azure OpenAI en AI Foundry](azure/01-azure-openai-foundry/README.md) | AI Foundry, Azure OpenAI | Listo |
 | 10 | [Azure 02 Content Safety](azure/02-content-safety/README.md) | Azure AI Content Safety | Listo |
 | 11 | [Azure 03 AI Search (RAG)](azure/03-ai-search-rag/README.md) | AI Search, Blob Storage | Listo |
-| 12 | [Azure 04 Foundry Agent Service](azure/04-foundry-agent-service/README.md) | Foundry Agent Service | Pendiente |
+| 12 | [Azure 04 Foundry Agent Service](azure/04-foundry-agent-service/README.md) | Foundry Agent Service (funciones, AI Search, intérprete, MCP) | Listo |
 | 13 | [Azure 05 Semantic Kernel / Agent Framework](azure/05-semantic-kernel-agent-framework/README.md) | Semantic Kernel, Azure OpenAI | Pendiente |
 | 14 | [Azure 06 Functions y Logic Apps como tools](azure/06-functions-logic-apps/README.md) | Azure Functions, Logic Apps | Pendiente |
 | 15 | [Azure 07 Multi-agente en Azure](azure/07-multi-agente/README.md) | Agent Framework, Foundry | Pendiente |
