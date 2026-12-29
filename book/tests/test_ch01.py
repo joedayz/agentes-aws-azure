@@ -1,12 +1,11 @@
 """Chapter 1 controls: the deterministic paths behave the same every time, and their limits are explicit."""
-import sys
-from pathlib import Path
-
 from agentlab import ModelResponse
 from agentlab.models import ScriptedModel
 
-sys.path.insert(0, str(Path(__file__).parent.parent / "part-1" / "ch01-agente-o-no"))
-from approaches import traditional, workflow  # noqa: E402
+from conftest import chapter_module
+
+_approaches = chapter_module("ch01-agente-o-no", "approaches")
+traditional, workflow = _approaches.traditional, _approaches.workflow
 
 
 def classifier(intent: str, order_id: str = ""):

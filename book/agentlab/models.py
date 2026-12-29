@@ -48,8 +48,9 @@ class ModelResponse:
 class Model(Protocol):
     model_id: str
 
-    def complete(self, messages: list[Message], tools: list[dict] | None = None,
-                 max_tokens: int = 800, temperature: float | None = None) -> ModelResponse: ...
+    def complete(self, messages: list[Message], tools: list[dict] | None = None, max_tokens: int = 800,
+                 temperature: float | None = None, tool_choice: str | None = None) -> ModelResponse: ...
+    # tool_choice: None lets the model decide; a tool name forces that tool (structured output).
 
 
 # ---------- Scripted model: deterministic, for tests and offline labs ----------
@@ -65,7 +66,7 @@ class ScriptedModel:
         self.model_id = model_id
         self.calls = 0
 
-    def complete(self, messages, tools=None, max_tokens=800, temperature=None) -> ModelResponse:
+    def complete(self, messages, tools=None, max_tokens=800, temperature=None, tool_choice=None) -> ModelResponse:
         self.calls += 1
         for rule in self.rules:
             response = rule(messages)
@@ -109,7 +110,7 @@ class BedrockModel:
                 out.append({"role": "user", "content": [{"text": m.content}]})
         return system, out
 
-    def complete(self, messages, tools=None, max_tokens=800, temperature=None) -> ModelResponse:
+    def complete(self, messages, tools=None, max_tokens=800, temperature=None, tool_choice=None) -> ModelResponse:
         system, converse_messages = self._to_bedrock(messages)
         request: dict[str, Any] = {"modelId": self.model_id, "messages": converse_messages,
                                    "inferenceConfig": {"maxTokens": max_tokens}}
@@ -120,6 +121,8 @@ class BedrockModel:
         if tools:
             request["toolConfig"] = {"tools": [{"toolSpec": {"name": t["name"], "description": t["description"],
                                                              "inputSchema": {"json": t["parameters"]}}} for t in tools]}
+            if tool_choice:
+                request["toolConfig"]["toolChoice"] = {"tool": {"name": tool_choice}}
         start = time.perf_counter()
         raw = self.client.converse(**request)
         latency = (time.perf_counter() - start) * 1000
@@ -161,11 +164,13 @@ class AzureOpenAIModel:
                 out.append({"role": m.role, "content": m.content})
         return out
 
-    def complete(self, messages, tools=None, max_tokens=800, temperature=None) -> ModelResponse:
+    def complete(self, messages, tools=None, max_tokens=800, temperature=None, tool_choice=None) -> ModelResponse:
         request: dict[str, Any] = {"model": self.model_id, "messages": self._to_openai(messages),
                                    "max_completion_tokens": max_tokens}
         if tools:
             request["tools"] = [{"type": "function", "function": t} for t in tools]
+            if tool_choice:
+                request["tool_choice"] = {"type": "function", "function": {"name": tool_choice}}
         if temperature is not None:
             request["temperature"] = temperature
         start = time.perf_counter()

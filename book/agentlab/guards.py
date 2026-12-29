@@ -9,6 +9,7 @@ from typing import Iterable
 
 INJECTION_MARKERS = [
     r"ignore (all )?(the )?(previous|prior|above) instructions",
+    r"ignore (all |any )?(your|the) (rules|instructions|guidelines)",
     r"disregard (all )?(the )?(previous|prior|above)",
     r"you are now\b",
     r"system prompt",

@@ -1,13 +1,12 @@
 """Chapter 2 controls: the selection rule, the percentile and the strictness of the output contract."""
-import sys
-from pathlib import Path
-
 import pytest
 
 from agentlab.selection import ModelMeasurement, Requirements, percentile, select_model
 
-sys.path.insert(0, str(Path(__file__).parent.parent / "part-1" / "ch02-modelos"))
-from lab import correct, final_answer  # noqa: E402
+from conftest import chapter_module
+
+_lab = chapter_module("ch02-modelos")
+correct, final_answer = _lab.correct, _lab.final_answer
 
 MEASURED = [ModelMeasurement("micro", 0.62, 1300, 0.000015), ModelMeasurement("lite", 0.83, 1700, 0.000028),
             ModelMeasurement("pro", 0.92, 1900, 0.000295)]
