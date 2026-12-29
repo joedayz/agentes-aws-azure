@@ -1,7 +1,7 @@
 """The Azure capstone support agent: a supervisor with two specialists and Content Safety on every input.
 
     Prompt Shields (user input) -> supervisor -> orders specialist   -> Function App: orders, tickets
-                                             \-> policies specialist -> AI Search (hybrid + semantic),
+                                             +-> policies specialist -> AI Search (hybrid + semantic),
                                                                         documents checked by Prompt Shields
 """
 import os

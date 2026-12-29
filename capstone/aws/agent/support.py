@@ -1,7 +1,7 @@
 """The capstone support agent: a supervisor with two specialists, a guardrail and evidence for evaluation.
 
     supervisor (guardrail) --> orders specialist   --> Lambda: get_order_status, create_support_ticket
-                           \--> policies specialist --> Knowledge Base (S3 Vectors): search_handbook
+                           +--> policies specialist --> Knowledge Base (S3 Vectors): search_handbook
 """
 import json
 import os

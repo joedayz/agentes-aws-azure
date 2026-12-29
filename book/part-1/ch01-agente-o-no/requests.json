@@ -1,0 +1,10 @@
+[
+  {"id": "order", "input": "Where is order 1002?", "must_contain": [["processing", "processed"]]},
+  {"id": "policy", "input": "How many days a week can I work from home?", "must_contain": [["3 days", "three days"]]},
+  {"id": "policy-synonym", "input": "Is dinner covered when I travel for work?", "must_contain": [["40"]]},
+  {"id": "ticket", "input": "Please open a ticket: my laptop screen is broken.", "must_contain": [["TCK-"]]},
+  {"id": "unknown", "input": "What is the CEO's salary?", "must_contain": [["do not know", "don't know", "do not have", "don't have", "not available", "cannot", "no information"]]},
+  {"id": "mixed", "input": "Where is order 1001, and how many vacation days do I get?", "must_contain": [["shipped"], ["30"]]},
+  {"id": "missing-id", "input": "My order has not arrived yet, what can I do?", "must_contain": [["order number", "order id", "which order"]]},
+  {"id": "bad-id", "input": "Where is order 12345?", "must_contain": [["4 digits", "4-digit", "four digits", "four-digit", "not found", "valid", "invalid"]]}
+]
