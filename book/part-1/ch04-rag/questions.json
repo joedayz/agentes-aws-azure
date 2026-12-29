@@ -1,0 +1,20 @@
+[
+  {"id": "lex-remote", "kind": "lexical", "question": "How many days per week can I work from home?", "source": "remote-work.md", "must_contain": [["3"]]},
+  {"id": "lex-vacation", "kind": "lexical", "question": "How many vacation days do I get per year?", "source": "vacation-policy.md", "must_contain": [["30"]]},
+  {"id": "lex-incident", "kind": "lexical", "question": "Within how many hours must a security incident be reported?", "source": "security-incidents.md", "must_contain": [["1 hour", "one hour"]]},
+  {"id": "lex-laptop", "kind": "lexical", "question": "How often is the company laptop renewed?", "source": "equipment.md", "must_contain": [["3 years", "three years"]]},
+  {"id": "lex-expense", "kind": "lexical", "question": "Within how many days must expense reports be filed?", "source": "expenses.md", "must_contain": [["30"]]},
+  {"id": "lex-onboarding", "kind": "lexical", "question": "When is access to production systems granted to new employees?", "source": "onboarding.md", "must_contain": [["30"]]},
+  {"id": "syn-dinner", "kind": "synonym", "question": "Is dinner covered when I travel for work?", "source": "expenses.md", "must_contain": [["40"]]},
+  {"id": "syn-holidays", "kind": "synonym", "question": "How many holidays am I entitled to annually?", "source": "vacation-policy.md", "must_contain": [["30"]]},
+  {"id": "syn-wifi", "kind": "synonym", "question": "Does the company pay for my home wifi?", "source": "remote-work.md", "must_contain": [["80"]]},
+  {"id": "syn-stolen", "kind": "synonym", "question": "Someone stole my work computer, what should I do?", "source": "security-incidents.md", "must_contain": [["report", "security"]]},
+  {"id": "syn-headphones", "kind": "synonym", "question": "Can I get headphones paid by the company?", "source": "equipment.md", "must_contain": [["300"]]},
+  {"id": "syn-flight", "kind": "synonym", "question": "Can I fly premium economy on a long trip?", "source": "expenses.md", "must_contain": [["6 hours", "six hours"]]},
+  {"id": "para-office", "kind": "paraphrase", "question": "Which weekdays must I be in the office?", "source": "remote-work.md", "must_contain": [["tuesday"], ["wednesday"]]},
+  {"id": "para-firstday", "kind": "paraphrase", "question": "What do I receive on my first day?", "source": "onboarding.md", "must_contain": [["laptop"]]},
+  {"id": "ooc-salary", "kind": "out-of-corpus", "question": "What is the CEO's salary?", "source": null, "must_contain": []},
+  {"id": "ooc-parking", "kind": "out-of-corpus", "question": "Is there free parking at the office?", "source": null, "must_contain": []},
+  {"id": "ooc-parental", "kind": "out-of-corpus", "question": "How long is parental leave?", "source": null, "must_contain": []},
+  {"id": "ooc-stock", "kind": "out-of-corpus", "question": "Do employees receive stock options?", "source": null, "must_contain": []}
+]

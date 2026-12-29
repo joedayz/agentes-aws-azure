@@ -5,6 +5,8 @@ scored, when the system abstains, and how the answer is tied to its sources.
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import math
 import re
 from collections import Counter
@@ -70,6 +72,74 @@ def load_index(docs_dir: Path) -> BM25Index:
     return BM25Index([c for p in sorted(docs_dir.glob("*.md")) for c in chunk_markdown(p)])
 
 
+# ---------- Embeddings and hybrid retrieval ----------
+
+class TitanEmbedder:
+    """Amazon Titan Text Embeddings v2 through Bedrock, with a local cache so a lab never pays twice."""
+
+    def __init__(self, model_id: str = "amazon.titan-embed-text-v2:0", dimensions: int = 512,
+                 region: str = "us-east-1", cache: Path | None = None, client=None):
+        import boto3
+
+        self.model_id, self.dimensions = model_id, dimensions
+        self.client = client or boto3.client("bedrock-runtime", region_name=region)
+        self.cache_path = cache or Path(__file__).parent.parent / ".cache" / f"embeddings-{dimensions}.json"
+        self.cache = json.loads(self.cache_path.read_text()) if self.cache_path.exists() else {}
+        self.calls = 0
+
+    def __call__(self, text: str) -> list[float]:
+        key = hashlib.sha256(text.encode()).hexdigest()
+        if key not in self.cache:
+            body = json.dumps({"inputText": text, "dimensions": self.dimensions, "normalize": True})
+            raw = self.client.invoke_model(modelId=self.model_id, body=body)
+            self.cache[key] = json.loads(raw["body"].read())["embedding"]
+            self.calls += 1
+            self.cache_path.parent.mkdir(parents=True, exist_ok=True)
+            self.cache_path.write_text(json.dumps(self.cache))
+        return self.cache[key]
+
+
+def cosine(a: list[float], b: list[float]) -> float:
+    dot = sum(x * y for x, y in zip(a, b))
+    norm = math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b))
+    return dot / norm if norm else 0.0
+
+
+class EmbeddingIndex:
+    def __init__(self, chunks: list[Chunk], embed):
+        self.chunks, self.embed = chunks, embed
+        self.vectors = [embed(c.text) for c in chunks]
+
+    def search(self, query: str, k: int = 3) -> list[tuple[Chunk, float]]:
+        q = self.embed(query)
+        scored = [(c, cosine(q, v)) for c, v in zip(self.chunks, self.vectors)]
+        return sorted(scored, key=lambda x: x[1], reverse=True)[:k]
+
+
+def rrf(rankings: list[list[tuple[Chunk, float]]], k: int = 60, top: int = 3) -> list[tuple[Chunk, float]]:
+    """Reciprocal rank fusion: combines rankings whose scores are not comparable (BM25 and cosine)."""
+    scores: dict[str, float] = {}
+    by_id: dict[str, Chunk] = {}
+    for ranking in rankings:
+        for rank, (chunk, _) in enumerate(ranking, 1):
+            scores[chunk.id] = scores.get(chunk.id, 0.0) + 1 / (k + rank)
+            by_id[chunk.id] = chunk
+    return sorted(((by_id[i], s) for i, s in scores.items()), key=lambda x: x[1], reverse=True)[:top]
+
+
+class HybridIndex:
+    """BM25 + embeddings fused with RRF. Abstention uses the cosine score, which has a meaningful scale."""
+
+    def __init__(self, chunks: list[Chunk], embed):
+        self.bm25, self.vectors = BM25Index(chunks), EmbeddingIndex(chunks, embed)
+
+    def search(self, query: str, k: int = 3) -> list[tuple[Chunk, float]]:
+        dense = self.vectors.search(query, k=10)
+        fused = rrf([self.bm25.search(query, k=10), dense], top=k)
+        best_cosine = {c.id: s for c, s in dense}
+        return [(c, best_cosine.get(c.id, 0.0)) for c, _ in fused]   # report cosine for thresholds
+
+
 GROUNDED_SYSTEM = ("Answer ONLY from the numbered sources and cite them like [1]. If the sources do not contain "
                    "the answer, reply exactly: I do not know. Be brief.")
 
@@ -82,13 +152,17 @@ class RagAnswer:
     response: ModelResponse | None
 
 
-def answer(model: Model, index: BM25Index, question: str, k: int = 3, min_score: float = 1.0) -> RagAnswer:
-    """Retrieve, abstain without calling the model when nothing is relevant, otherwise answer grounded."""
+def answer(model: Model, index, question: str, k: int = 3, min_score: float = 1.0,
+           system: str = GROUNDED_SYSTEM) -> RagAnswer:
+    """Retrieve, abstain without calling the model when nothing is relevant, otherwise answer grounded.
+
+    index is a BM25Index, EmbeddingIndex or HybridIndex; min_score is in that index's scale.
+    """
     hits = [(c, s) for c, s in index.search(question, k) if s >= min_score]
     if not hits:   # deterministic abstention: no tokens spent, no chance to hallucinate
         return RagAnswer("I do not know.", [], True, None)
     context = "\n".join(f"[{i}] ({c.source}) {c.text}" for i, (c, _) in enumerate(hits, 1))
-    response = model.complete([Message("system", GROUNDED_SYSTEM),
+    response = model.complete([Message("system", system),
                                Message("user", f"Sources:\n{context}\n\nQuestion: {question}")], max_tokens=400)
     abstained = response.text.strip().lower().startswith("i do not know")
     return RagAnswer(response.text, [c.source for c, _ in hits], abstained, response)
