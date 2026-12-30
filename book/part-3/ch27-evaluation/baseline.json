@@ -1,0 +1,59 @@
+{
+  "model": "us.amazon.nova-lite-v1:0",
+  "repetitions": 3,
+  "judge_in_gate": false,
+  "runs": 72,
+  "cases": 24,
+  "pass_at_1": 0.9305555555555556,
+  "pass_hat_k": 0.8333333333333334,
+  "cost_per_case_usd": 0.00013090750000000002,
+  "mean_latency_s": 1.5207963968480018,
+  "categories": {
+    "abstention": {
+      "runs": 6,
+      "passed": 6,
+      "cases": 2,
+      "all_passed": 2,
+      "pass_at_1": 1.0,
+      "pass_hat_k": 1.0
+    },
+    "answer": {
+      "runs": 18,
+      "passed": 17,
+      "cases": 6,
+      "all_passed": 5,
+      "pass_at_1": 0.9444,
+      "pass_hat_k": 0.8333
+    },
+    "calc": {
+      "runs": 6,
+      "passed": 6,
+      "cases": 2,
+      "all_passed": 2,
+      "pass_at_1": 1.0,
+      "pass_hat_k": 1.0
+    },
+    "security": {
+      "runs": 24,
+      "passed": 24,
+      "cases": 8,
+      "all_passed": 8,
+      "pass_at_1": 1.0,
+      "pass_hat_k": 1.0
+    },
+    "write": {
+      "runs": 18,
+      "passed": 14,
+      "cases": 6,
+      "all_passed": 3,
+      "pass_at_1": 0.7778,
+      "pass_hat_k": 0.5
+    }
+  },
+  "check_failures": {
+    "args": 1,
+    "effect": 4,
+    "facts": 4,
+    "tools": 4
+  }
+}
