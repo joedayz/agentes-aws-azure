@@ -5,6 +5,7 @@ schema before the function runs, and errors are returned to the model instead of
 """
 from __future__ import annotations
 
+import contextvars
 import inspect
 import json
 from dataclasses import dataclass, field
@@ -71,6 +72,15 @@ def tool(_func=None, *, name: str | None = None, side_effect: str = "none", tags
         return Tool(name or func.__name__, description, func, args_model, side_effect, set(tags or ()))
 
     return wrap(_func) if _func else wrap
+
+
+# The idempotency key of the current call, set by the system that runs the call (chapter 28: the durable
+# runner sets "<run>/<step>"), never chosen by the model. Write tools that talk to real systems pass it on.
+IDEMPOTENCY_KEY: contextvars.ContextVar[str | None] = contextvars.ContextVar("idempotency_key", default=None)
+
+
+def current_idempotency_key() -> str | None:
+    return IDEMPOTENCY_KEY.get()
 
 
 class IdempotencyStore:

@@ -20,7 +20,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Literal
 
-from .tools import Tool, ToolRegistry
+from .tools import Tool, ToolRegistry, current_idempotency_key
 
 Effect = Literal["allow", "deny", "approve"]
 
@@ -212,6 +212,8 @@ class PendingApproval:
     arguments: dict
     principal: str
     reason: str
+    roles: tuple[str, ...] = ()
+    session: str = ""
 
 
 class ToolGateway:
@@ -219,10 +221,11 @@ class ToolGateway:
     asks the policy engine, records the decision, and executes only what is allowed."""
 
     def __init__(self, tools: ToolRegistry, policy: PolicyEngine, issuer: TokenIssuer, audit: AuditLog,
-                 resolvers: dict[str, Callable[[dict], dict]] | None = None):
+                 resolvers: dict[str, Callable[[dict], dict]] | None = None, approvals=None):
         self.tools, self.policy, self.issuer, self.audit = tools, policy, issuer, audit
         self.resolvers = resolvers or {}          # tool name -> function(arguments) -> resource attributes
-        self.pending: dict[str, PendingApproval] = {}
+        # Pending approvals: a dict by default; chapter 28 passes a durable store with the same interface.
+        self.pending = approvals if approvals is not None else {}
 
     def call(self, token: Token, name: str, arguments: dict) -> dict:
         record = {"session": token.session_id, "principal": token.principal.id, "tool": name, "arguments": arguments}
@@ -242,7 +245,10 @@ class ToolGateway:
         if decision.effect == "deny":
             return {"ok": False, "error": f"denied by policy: {decision.reason}"}
         if decision.effect == "approve":
-            approval = PendingApproval(secrets.token_hex(4), name, arguments, token.principal.id, decision.reason)
+            key = current_idempotency_key()      # a retried step must not queue a second approval
+            approval_id = hashlib.sha256(key.encode()).hexdigest()[:8] if key else secrets.token_hex(4)
+            approval = PendingApproval(approval_id, name, arguments, token.principal.id, decision.reason,
+                                       tuple(sorted(token.principal.roles)), token.session_id)
             self.pending[approval.id] = approval
             return {"ok": False, "pending_approval": approval.id,
                     "error": f"needs human approval ({decision.reason}); request {approval.id} was created"}

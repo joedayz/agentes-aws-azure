@@ -1,6 +1,6 @@
 # Capítulo 27. Agent Evaluation & Testing Engineering
 
-[Libro](../../README.md) | [← Anterior](../ch26-security/README.md) | Siguiente: capítulo 28 (en preparación)
+[Libro](../../README.md) | [← Anterior](../ch26-security/README.md) | [Siguiente →](../ch28-durable/README.md)
 
 ## La pregunta del capítulo
 

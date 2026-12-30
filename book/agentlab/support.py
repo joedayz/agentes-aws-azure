@@ -77,21 +77,29 @@ class Reply:
 class SupportAgent:
     def __init__(self, model: Model, audit_path: Path, policy_path: Path = DATA / "policy.json",
                  detector: Callable[[str], bool] | None = None, issuer: TokenIssuer | None = None,
-                 tools: list[Tool] | None = None, system: str = SYSTEM, budget: Budget | None = None):
+                 tools: list[Tool] | None = None, system: str = SYSTEM, budget: Budget | None = None,
+                 approvals=None):
         self.model, self.detector, self.system, self.budget = model, detector, system, budget
         self.issuer = issuer or TokenIssuer()
         self.tools = tools or TOOLS
         self.gateway = ToolGateway(ToolRegistry(self.tools), PolicyEngine.from_file(policy_path), self.issuer,
-                                   AuditLog(audit_path), RESOLVERS)
+                                   AuditLog(audit_path), RESOLVERS, approvals)
 
-    def ask(self, user_id: str, message: str, history: list[Message] | None = None) -> Reply:
+    def ask(self, user_id: str, message: str, history: list[Message] | None = None, *,
+            model: Model | None = None, wrap_tools: Callable[[ToolRegistry], ToolRegistry] | None = None,
+            detector: Callable[[str], bool] | None = None) -> Reply:
+        """model, wrap_tools and detector let a runner intercept every external call (chapter 28: journaling)."""
         start = time.perf_counter()
+        detector = detector or self.detector
         if looks_like_injection(message):
             return Reply(REVIEW, "review", None, 0.0, time.perf_counter() - start, "patterns")
-        if self.detector is not None and self.detector(message):
+        if detector is not None and detector(message):
             return Reply(REVIEW, "review", None, 0.0, time.perf_counter() - start, "model-based")
         token = self.issuer.issue(USERS[user_id], {t.name for t in self.tools})
-        result = run_agent(self.model, self.gateway.registry_for(token), message, system=self.system,
+        registry = self.gateway.registry_for(token)
+        if wrap_tools is not None:
+            registry = wrap_tools(registry)
+        result = run_agent(model or self.model, registry, message, system=self.system,
                            history=history, budget=self.budget, before_tool=intent_hook(message))
         return Reply(result.answer, "agent", result, cost_usd(self.model.model_id, result.usage),
                      time.perf_counter() - start)
