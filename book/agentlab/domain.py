@@ -125,6 +125,36 @@ def meal_reimbursement(daily_costs: list[float]) -> dict:
     return {"per_day": per_day, "total": round(sum(per_day), 2), "not_reimbursed": round(sum(daily_costs) - sum(per_day), 2)}
 
 
+# ---------- Ownership and refunds (Part III, chapter 26) ----------
+
+@lru_cache(maxsize=1)
+def order_owners() -> dict:
+    return json.loads((DATA / "order_owners.json").read_text())
+
+
+def order_context(arguments: dict) -> dict:
+    """Resource attributes for the policy engine, looked up by the gateway, never supplied by the model."""
+    order_id = str(arguments.get("order_id", ""))
+    order = orders().get(order_id, {})
+    return {"owner": order_owners().get(order_id), "status": order.get("status")}
+
+
+@tool(side_effect="write")
+def refund_order(order_id: str, amount: float, reason: str) -> dict:
+    """Refund part or all of an order.
+
+    Args:
+        order_id: Order number, 4 digits.
+        amount: Amount to refund in USD.
+        reason: Why the customer is refunded.
+    """
+    if not ORDER_ID.match(order_id) or order_id not in orders():
+        raise ToolError("unknown order")
+    if amount <= 0:
+        raise ToolError("amount must be positive")
+    return {"refund_id": f"RF-{sum(map(ord, order_id + reason)) % 10000:04d}", "order_id": order_id, "amount": amount}
+
+
 SUPPORT_SYSTEM = ("You are the Joedayz Cloud support assistant. Use get_order_status for orders, "
                   "search_handbook for company policies and create_support_ticket only when the user asks for a "
                   "ticket. If the tools do not have the answer, say you do not know. Be brief.")

@@ -94,18 +94,18 @@ Son las lecciones del curso, cada una con `start/`, `solution/`, diagramas y lim
 
 ### Parte III. Production-Grade Agent Engineering
 
-En construcción, por fases. Los laboratorios usan el núcleo `agentlab` con adaptadores para Bedrock y Azure OpenAI.
+En construcción, por fases. Capítulos completos: 26. Los laboratorios usan el núcleo `agentlab` con adaptadores para Bedrock y Azure OpenAI.
 
-| Cap. | Título |
-|---|---|
-| 25 | Arquitectura empresarial de agentes y de soluciones |
-| 26 | Agent Security Engineering |
-| 27 | Agent Evaluation & Testing Engineering |
-| 28 | State, Memory & Durable Execution |
-| 29 | Enterprise Integration & Interoperability |
-| 30 | AgentOps, SRE & Production Engineering |
-| 31 | AI Governance, Risk & Compliance |
-| 32 | Enterprise Agentic Support Platform (capstone) |
+| Cap. | Título | Carpeta |
+|---|---|---|
+| 25 | Arquitectura empresarial de agentes y de soluciones | |
+| 26 | [Agent Security Engineering](part-3/ch26-security/README.md) | `part-3/ch26-security` |
+| 27 | Agent Evaluation & Testing Engineering | |
+| 28 | State, Memory & Durable Execution | |
+| 29 | Enterprise Integration & Interoperability | |
+| 30 | AgentOps, SRE & Production Engineering | |
+| 31 | AI Governance, Risk & Compliance | |
+| 32 | Enterprise Agentic Support Platform (capstone) | |
 
 Las referencias normativas (OWASP Top 10 for Agentic Applications, NIST AI RMF Generative AI Profile y OpenTelemetry GenAI Semantic Conventions) se incorporan en la Parte III como controles de los laboratorios, citando versión y fecha tras leer la fuente.
 

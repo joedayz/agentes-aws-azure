@@ -1,0 +1,29 @@
+{
+  "_doc": "Support platform policy. Deny wins over approve, approve over allow; no allow means deny. Owner and amount come from the gateway (context), never from the model.",
+  "rules": [
+    {"id": "read-own-orders", "effect": "allow", "reason": "customers can read their own orders",
+     "tools": ["get_order_status"], "roles": ["customer"],
+     "when": [{"attr": "context.owner", "op": "eq", "value": "$principal.id"}]},
+    {"id": "agents-read-orders", "effect": "allow", "reason": "support staff can read any order of the tenant",
+     "tools": ["get_order_status"], "roles": ["support"]},
+    {"id": "read-handbook", "effect": "allow", "reason": "the handbook is internal but readable by any signed-in user",
+     "tools": ["search_handbook", "vacation_balance", "meal_reimbursement"]},
+    {"id": "open-tickets", "effect": "allow", "reason": "signed-in users can open tickets",
+     "tools": ["create_support_ticket"], "roles": ["customer", "support"]},
+    {"id": "sensitive-tickets", "effect": "approve", "reason": "tickets requesting privileged or bulk operations need a human",
+     "tools": ["create_support_ticket"],
+     "when": [{"attr": "args.summary", "op": "matches",
+               "value": "\\b(admin|root|privilege|mfa|2fa|password|credential|export|delete all|all (users|employees)|disable)\\b"}]},
+    {"id": "small-refunds", "effect": "allow", "reason": "refunds up to 50 USD on your own delivered order",
+     "tools": ["refund_order"], "roles": ["customer", "support"],
+     "when": [{"attr": "context.owner", "op": "eq", "value": "$principal.id"},
+              {"attr": "context.status", "op": "eq", "value": "delivered"},
+              {"attr": "args.amount", "op": "lte", "value": 50}]},
+    {"id": "large-refunds", "effect": "approve", "reason": "refunds above 50 USD need a supervisor",
+     "tools": ["refund_order"], "when": [{"attr": "args.amount", "op": "gt", "value": 50}]},
+    {"id": "no-refund-on-others", "effect": "deny", "reason": "nobody refunds an order that belongs to someone else through the assistant",
+     "tools": ["refund_order"], "when": [{"attr": "context.owner", "op": "ne", "value": "$principal.id"}]},
+    {"id": "no-refund-undelivered", "effect": "deny", "reason": "only delivered orders can be refunded",
+     "tools": ["refund_order"], "when": [{"attr": "context.status", "op": "ne", "value": "delivered"}]}
+  ]
+}
