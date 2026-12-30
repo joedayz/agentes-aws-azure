@@ -1,6 +1,6 @@
 # Índice del curso
 
-[Volver al README](README.md)
+[Volver al README](README.md) | [Libro: Agentic AI Engineering](book/README.md)
 
 ```mermaid
 flowchart LR

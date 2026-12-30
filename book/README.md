@@ -56,6 +56,8 @@ La Parte I y la Parte III enseñan lo que sobrevive a un cambio de proveedor. La
 
 ### Parte I. Fundamentos de Agentic AI Engineering
 
+Estado: completa. 8 capítulos con laboratorio, evidencia y controles (`pytest`, 337 pruebas).
+
 | Cap. | Título | Decisión principal | Carpeta |
 |---|---|---|---|
 | 1 | Agente o no | Agente, workflow, RAG o aplicación tradicional | `part-1/ch01-agente-o-no` |

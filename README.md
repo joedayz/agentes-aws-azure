@@ -1,6 +1,6 @@
 # Curso: Agentes de IA en AWS y Azure (de 0 a master)
 
-Ver el [índice del curso](INDEX.md).
+Ver el [índice del curso](INDEX.md) y el libro [Agentic AI Engineering](book/README.md), que organiza el curso como Parte II y añade los fundamentos de ingeniería (Parte I) y la ingeniería de producción (Parte III).
 
 Curso práctico para construir agentes de IA con los servicios de AWS y Azure.
 Las instrucciones están en español. El código, los comentarios y los nombres de recursos están en inglés.
