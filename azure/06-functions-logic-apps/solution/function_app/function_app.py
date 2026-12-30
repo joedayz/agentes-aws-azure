@@ -7,7 +7,7 @@ import azure.functions as func
 app = func.FunctionApp(http_auth_level=func.AuthLevel.FUNCTION)  # every call needs the function key
 
 ORDERS = {"1001": {"status": "shipped", "eta": "2 days"}, "1002": {"status": "processing", "eta": "5 days"}}
-ORDER_ID = re.compile(r"^\d{4}$")
+ORDER_ID = re.compile(r"^[0-9]{4}$")  # ASCII only: \d also matches non-ASCII digits
 
 
 def _json(body: dict, status: int = 200) -> func.HttpResponse:

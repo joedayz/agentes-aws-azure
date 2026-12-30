@@ -9,7 +9,7 @@ app = func.FunctionApp(http_auth_level=func.AuthLevel.FUNCTION)  # every call ne
 
 # deploy.sh copies capstone/shared/orders.json next to this file, so both clouds use the same data.
 ORDERS = json.loads((Path(__file__).parent / "orders.json").read_text())
-ORDER_ID = re.compile(r"^\d{4}$")
+ORDER_ID = re.compile(r"^[0-9]{4}$")  # ASCII only: \d also matches non-ASCII digits
 
 
 def _json(body: dict, status: int = 200) -> func.HttpResponse:

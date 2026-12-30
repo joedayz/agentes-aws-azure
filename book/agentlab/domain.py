@@ -14,7 +14,7 @@ from .rag import BM25Index, load_index
 from .tools import ToolError, tool
 
 DATA = Path(__file__).parent.parent / "data"
-ORDER_ID = re.compile(r"^\d{4}$")
+ORDER_ID = re.compile(r"^[0-9]{4}$")  # ASCII only: \d also matches non-ASCII digits
 
 
 @lru_cache(maxsize=1)
@@ -63,6 +63,41 @@ def search_handbook(query: str) -> list[dict]:
         query: What to look for.
     """
     return [{"source": c.source, "text": c.text} for c, _ in handbook().search(query, k=3)]
+
+
+# ---------- Policy arithmetic as deterministic tools (chapter 5) ----------
+
+ANNUAL_VACATION_DAYS, MAX_CARRY_OVER, DAILY_MEAL_CAP = 30, 10, 40.0
+
+
+@tool
+def vacation_balance(used_days: int, carried_in: int = 0) -> dict:
+    """Vacation days available next year under the policy (30 per year, up to 10 unused days carry over).
+
+    Args:
+        used_days: Vacation days used this year.
+        carried_in: Days carried over from last year into this year.
+    """
+    if used_days < 0 or carried_in < 0 or carried_in > MAX_CARRY_OVER:
+        raise ToolError("used_days must be >= 0 and carried_in between 0 and 10")
+    available = ANNUAL_VACATION_DAYS + carried_in
+    if used_days > available:
+        raise ToolError(f"used_days ({used_days}) exceeds the days available this year ({available})")
+    carry = min(MAX_CARRY_OVER, available - used_days)
+    return {"unused_this_year": available - used_days, "carried_over": carry, "next_year": ANNUAL_VACATION_DAYS + carry}
+
+
+@tool
+def meal_reimbursement(daily_costs: list[float]) -> dict:
+    """Total meal reimbursement for a trip: each day is reimbursed up to 40 USD.
+
+    Args:
+        daily_costs: Meal cost of each travel day in USD.
+    """
+    if not daily_costs or any(c < 0 for c in daily_costs):
+        raise ToolError("daily_costs must be a non-empty list of non-negative amounts")
+    per_day = [min(DAILY_MEAL_CAP, c) for c in daily_costs]
+    return {"per_day": per_day, "total": round(sum(per_day), 2), "not_reimbursed": round(sum(daily_costs) - sum(per_day), 2)}
 
 
 SUPPORT_SYSTEM = ("You are the Joedayz Cloud support assistant. Use get_order_status for orders, "

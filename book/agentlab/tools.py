@@ -73,6 +73,33 @@ def tool(_func=None, *, name: str | None = None, side_effect: str = "none", tags
     return wrap(_func) if _func else wrap
 
 
+class IdempotencyStore:
+    """Remembers the result of a write by key, so a retried call returns the first result instead of acting twice."""
+
+    def __init__(self):
+        self._results: dict[str, Any] = {}
+        self.duplicates = 0
+
+    def run(self, key: str, action: Callable[[], Any]) -> Any:
+        if key in self._results:
+            self.duplicates += 1
+            return self._results[key]
+        result = action()
+        self._results[key] = result
+        return result
+
+
+def idempotent(t: Tool, store: IdempotencyStore, key_fields: list[str] | None = None) -> Tool:
+    """Wrap a write tool: calls with the same key fields (all arguments by default) run only once."""
+
+    def func(**kwargs):
+        fields = key_fields or sorted(kwargs)
+        key = t.name + ":" + json.dumps({f: kwargs.get(f) for f in fields}, sort_keys=True, default=str)
+        return store.run(key, lambda: t.func(**kwargs))
+
+    return Tool(t.name, t.description, func, t.args_model, t.side_effect, t.tags | {"idempotent"})
+
+
 class ToolRegistry:
     def __init__(self, tools: list[Tool] | None = None):
         self._tools: dict[str, Tool] = {}

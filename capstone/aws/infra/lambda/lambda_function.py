@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 ORDERS = json.loads((Path(__file__).parent / "orders.json").read_text())
-ORDER_ID = re.compile(r"^\d{4}$")
+ORDER_ID = re.compile(r"^[0-9]{4}$")  # ASCII only: \d also matches non-ASCII digits
 
 
 def get_order_status(order_id: str) -> dict:

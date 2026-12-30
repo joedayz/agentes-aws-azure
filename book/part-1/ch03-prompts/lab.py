@@ -49,7 +49,7 @@ def classify(model: BedrockModel, prompt, message: str) -> tuple[dict | None, ob
         return None, r
 
 
-ORDER_ID = re.compile(r"^\d{4}$")
+ORDER_ID = re.compile(r"^[0-9]{4}$")  # ASCII only: \d also matches non-ASCII digits
 
 
 def with_code_controls(message: str, got: dict) -> dict:
