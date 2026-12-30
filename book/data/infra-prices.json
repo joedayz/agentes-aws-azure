@@ -1,0 +1,80 @@
+{
+  "_retrieved": "2026-12-30",
+  "_doc": "Pay-per-use prices, USD. Free tiers are not applied by the cost model.",
+  "aws": {
+    "lambda_request": {
+      "usd": 2e-07,
+      "unit": "per request (Arm)",
+      "source": "AWS Price List AWSLambda Request-ARM us-east-1"
+    },
+    "lambda_gb_second": {
+      "usd": 1.33334e-05,
+      "unit": "per GB-second (Arm, first tier)",
+      "source": "AWS Price List AWSLambda Lambda-GB-Second-ARM us-east-1"
+    },
+    "dynamodb_write_request_unit": {
+      "usd": 6.25e-07,
+      "unit": "per write request unit (on-demand)",
+      "source": "AWS Price List AmazonDynamoDB WriteRequestUnits us-east-1"
+    },
+    "dynamodb_read_request_unit": {
+      "usd": 1.25e-07,
+      "unit": "per read request unit (on-demand)",
+      "source": "AWS Price List AmazonDynamoDB ReadRequestUnits us-east-1"
+    },
+    "cloudwatch_logs_ingested_gb": {
+      "usd": 0.5,
+      "unit": "per GB of logs ingested (Standard)",
+      "source": "AWS Price List AmazonCloudWatch USE1-DataProcessing-Bytes us-east-1"
+    },
+    "http_api_request": {
+      "usd": 1e-06,
+      "unit": "per HTTP API request (first 300 M)",
+      "source": "AWS Price List AmazonApiGateway USE1-ApiGatewayHttpRequest us-east-1"
+    }
+  },
+  "azure": {
+    "functions_flex_gb_second": {
+      "usd": 2.6e-05,
+      "unit": "per GB-second (Flex Consumption, on demand)",
+      "source": "Azure Retail Prices 'On Demand Execution Time' eastus2",
+      "paid_from_units": 100000.0
+    },
+    "functions_flex_execution": {
+      "usd": 4e-07,
+      "unit": "per execution (Flex Consumption)",
+      "source": "Azure Retail Prices 'On Demand Total Executions' eastus2",
+      "paid_from_units": 25000.0
+    },
+    "cosmos_serverless_ru": {
+      "usd": 2.5e-07,
+      "unit": "per request unit (serverless)",
+      "source": "Azure Retail Prices '1M RUs' eastus2",
+      "paid_from_units": 0.0
+    },
+    "log_analytics_ingested_gb": {
+      "usd": 2.76,
+      "unit": "per GB ingested (Analytics Logs)",
+      "source": "Azure Retail Prices 'Analytics Logs Data Ingestion' eastus2",
+      "paid_from_units": 5.0
+    },
+    "apim_consumption_call": {
+      "usd": 3.5000000000000004e-06,
+      "unit": "per call (Consumption tier)",
+      "source": "Azure Retail Prices 'Consumption Calls' eastus2",
+      "paid_from_units": 100.0
+    },
+    "gpt-5-mini_input_1k": {
+      "usd": 0.00025,
+      "unit": "per 1K input tokens (Global Standard)",
+      "source": "Azure Retail Prices 'GPT 5 Mini Inpt Glbl 1M Tokens' eastus2",
+      "paid_from_units": 0.0
+    },
+    "gpt-5-mini_output_1k": {
+      "usd": 0.002,
+      "unit": "per 1K output tokens (Global Standard)",
+      "source": "Azure Retail Prices 'GPT 5 Mini outpt Glbl 1M Tokens' eastus2",
+      "paid_from_units": 0.0
+    }
+  }
+}

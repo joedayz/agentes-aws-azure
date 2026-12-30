@@ -22,6 +22,10 @@ for page in pages:
                     for term in item["terms"]["OnDemand"].values():
                         for dim in term["priceDimensions"].values():
                             prices.setdefault(model_id, {})[direction] = float(dim["pricePerUnit"]["USD"])
+        if usage == "USE1-TitanEmbeddingV2-Text-input-tokens":      # embeddings: input only
+            for term in item["terms"]["OnDemand"].values():
+                for dim in term["priceDimensions"].values():
+                    prices["amazon.titan-embed-text-v2:0"] = {"input": float(dim["pricePerUnit"]["USD"]), "output": 0.0}
 
 path = Path(__file__).parent.parent / "data" / "prices.json"
 doc = json.loads(path.read_text())

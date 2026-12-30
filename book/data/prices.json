@@ -1,6 +1,6 @@
 {
   "_source": "AWS Price List API (service AmazonBedrock, regionCode us-east-1, on-demand standard tier). Refresh with: python tools/fetch_prices.py",
-  "_retrieved": "2026-12-29",
+  "_retrieved": "2026-12-30",
   "_unit": "USD per 1000 tokens",
   "us.amazon.nova-micro-v1:0": {
     "input": 3.5e-05,
@@ -13,5 +13,9 @@
   "us.amazon.nova-pro-v1:0": {
     "input": 0.0008,
     "output": 0.0032
+  },
+  "amazon.titan-embed-text-v2:0": {
+    "input": 2e-05,
+    "output": 0.0
   }
 }

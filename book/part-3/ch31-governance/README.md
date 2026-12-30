@@ -1,6 +1,6 @@
 # Capítulo 31. AI Governance, Risk & Compliance
 
-[Libro](../../README.md) | [← Anterior](../ch30-agentops/README.md) | Siguiente: capítulo 25 (en preparación)
+[Libro](../../README.md) | [← Anterior](../ch30-agentops/README.md) | Siguiente: capítulo 32 (en preparación)
 
 ## La pregunta del capítulo
 

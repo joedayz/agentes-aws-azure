@@ -1,6 +1,6 @@
 # Capítulo 26. Agent Security Engineering
 
-[Libro](../../README.md) | [← Anterior: Parte II, cap. 24](../../../azure/08-observabilidad-evals-iac/README.md) | [Siguiente →](../ch27-evaluation/README.md)
+[Libro](../../README.md) | [← Anterior: capítulo 25](../ch25-architecture/README.md) | [Siguiente →](../ch27-evaluation/README.md)
 
 ## La pregunta del capítulo
 
