@@ -125,6 +125,7 @@ def test_conversation_trims_whole_turns():
     conv = Conversation(max_words=12)
     for i in range(5):
         conv.extend([Message("user", f"question number {i} here"), Message("assistant", f"answer number {i} here")])
+    conv.add(Message("user", "final"))       # the budget applies when a turn starts: that is what goes to the model
     assert conv.messages[0].role == "user" and sum(len(m.content.split()) for m in conv.messages) <= 12
 
 

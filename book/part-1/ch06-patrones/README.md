@@ -65,7 +65,7 @@ De [`evidence-probe.md`](evidence-probe.md) ("Mi pedido no ha llegado", 6 ejecuc
 Qué dice la evidencia:
 
 1. **En exactitud no hay ganador con esta muestra.** Todos los patrones quedan entre 10 y 12 de 12, y el mismo patrón varía de una ejecución a otra hasta en 2 casos. Con 24 intentos por patrón, una diferencia de uno o dos casos es ruido. Afirmar "el supervisor es mejor" con estos datos no sería defendible.
-2. **El costo sí separa los patrones, y es estable.** El supervisor cuesta 3.3 veces lo que el router y tarda casi 3 veces más. Reflexión casi duplica el costo de un agente sin mejorar la exactitud.
+2. **El costo sí separa los patrones, y es estable.** El supervisor cuesta 3.3 veces lo que el router y tarda casi 3 veces más. Reflexión cuesta 1.5 veces lo que un agente sin mejorar la exactitud.
 3. **Los caminos del código no fallaron nunca.** Todos los fallos del router vinieron de las peticiones que mandó al agente. Las 8 peticiones de una sola intención acertaron en todas las ejecuciones.
 4. **Los fallos que quedan son de argumentos.** En "¿cuántos días tendré si usé 25?" varios patrones respondieron 40 en lugar de 35: la herramienta calcula bien, pero el agente le pasó otros datos o leyó otro campo. Agregar agentes no lo corrige. Lo corrige una mejor salida de la herramienta (ejercicio 1 del capítulo 5).
 5. **La reflexión puede empeorar una respuesta.** El crítico detectó un "problema", pidió revisar, y en la revisión el agente inventó el pedido 1001. Un crítico que es el mismo modelo no aporta un control independiente.

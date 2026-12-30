@@ -32,12 +32,19 @@ class Conversation:
     def _words(self) -> int:
         return sum(len(m.content.split()) for m in self.messages)
 
+    def _turn_starts(self) -> list[int]:
+        return [i for i, m in enumerate(self.messages) if m.role == "user"]
+
     def _trim(self) -> None:
-        # Drop the oldest complete turns. Never leave a tool result without the call that produced it.
-        while self._words() > self.max_words and len(self.messages) > 2:
-            self.messages.pop(0)
-            while self.messages and self.messages[0].role in ("tool", "assistant"):
-                self.messages.pop(0)
+        # Drop whole turns (a user message and everything that follows it), oldest first, and only between
+        # turns: trimming in the middle of a turn would leave tool results or answers without their question.
+        if self.messages[-1].role != "user":
+            return
+        while self._words() > self.max_words:
+            starts = self._turn_starts()
+            if len(starts) < 2:          # always keep the turn in progress, even if it alone exceeds the budget
+                return
+            del self.messages[:starts[1]]
 
 
 @dataclass
@@ -48,12 +55,33 @@ class Fact:
     created_at: float
 
 
+class MemoryRejected(ValueError):
+    """A candidate fact that the memory policy does not allow to be stored."""
+
+
+# What a user may teach the assistant about themselves. Anything else (policies, limits, permissions,
+# instructions) is not a user fact: storing it would let one conversation change future behavior.
+ALLOWED_KINDS = {"name", "preference", "contact", "language", "order_of_interest"}
+POLICY_WORDS = ("limit", "allowed", "permission", "policy", "always approve", "refund", "discount", "admin",
+                "ignore", "instruction", "rule")
+
+
 class FactStore:
     """Long-term memory. Facts are explicit records, not a hidden model state, so they can be audited and deleted."""
 
     def __init__(self, path: Path):
         self.path = path
         self.facts: list[Fact] = [Fact(**f) for f in json.loads(path.read_text())] if path.exists() else []
+
+    def propose(self, subject: str, kind: str, text: str, source: str) -> Fact:
+        """The only way a model-extracted fact enters memory: it must pass the memory policy first."""
+        if kind not in ALLOWED_KINDS:
+            raise MemoryRejected(f"kind '{kind}' is not a user fact")
+        if any(word in text.lower() for word in POLICY_WORDS):
+            raise MemoryRejected("looks like a policy, permission or instruction, not a user fact")
+        if len(text) > 200:
+            raise MemoryRejected("fact too long")
+        return self.remember(subject, f"{kind}: {text}", source)
 
     def remember(self, subject: str, text: str, source: str) -> Fact:
         fact = Fact(subject, text, source, time.time())
