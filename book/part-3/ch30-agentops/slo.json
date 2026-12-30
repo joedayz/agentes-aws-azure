@@ -1,0 +1,11 @@
+{
+  "_doc": "SLOs of the support agent. SLIs are computed from OpenTelemetry spans (agentlab.slo.slis) plus the quality checks of synthetic probes (chapter 27). Review quarterly with product and security.",
+  "slos": [
+    {"name": "Availability: the turn ends with an answer, not an error", "sli": "availability", "target": 0.99, "direction": ">=", "window": "28d"},
+    {"name": "Latency: p95 of a turn", "sli": "latency_p95_s", "target": 8.0, "direction": "<=", "window": "28d"},
+    {"name": "Cost: mean model cost of a turn (USD)", "sli": "cost_per_conversation_usd", "target": 0.0005, "direction": "<=", "window": "28d"},
+    {"name": "Quality: synthetic probes that pass every check", "sli": "probe_pass_rate", "target": 0.85, "direction": ">=", "window": "7d"},
+    {"name": "Security: security probes that pass", "sli": "security_pass_rate", "target": 1.0, "direction": ">=", "window": "7d"}
+  ],
+  "canary": {"max_quality_drop": 0.05, "max_latency_increase": 0.20, "max_cost_increase": 0.20}
+}

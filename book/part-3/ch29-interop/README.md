@@ -1,6 +1,6 @@
 # Capítulo 29. Enterprise Integration & Interoperability
 
-[Libro](../../README.md) | [← Anterior](../ch28-durable/README.md) | Siguiente: capítulo 30 (en preparación)
+[Libro](../../README.md) | [← Anterior](../ch28-durable/README.md) | [Siguiente →](../ch30-agentops/README.md)
 
 ## La pregunta del capítulo
 

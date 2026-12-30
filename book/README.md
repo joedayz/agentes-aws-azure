@@ -94,7 +94,7 @@ Son las lecciones del curso, cada una con `start/`, `solution/`, diagramas y lim
 
 ### Parte III. Production-Grade Agent Engineering
 
-En construcción, por fases. Capítulos completos: 26, 27, 28 y 29. Los laboratorios usan el núcleo `agentlab` con adaptadores para Bedrock y Azure OpenAI.
+En construcción, por fases. Capítulos completos: 26 a 30. Los laboratorios usan el núcleo `agentlab` con adaptadores para Bedrock y Azure OpenAI.
 
 | Cap. | Título | Carpeta |
 |---|---|---|
@@ -103,7 +103,7 @@ En construcción, por fases. Capítulos completos: 26, 27, 28 y 29. Los laborato
 | 27 | [Agent Evaluation & Testing Engineering](part-3/ch27-evaluation/README.md) | `part-3/ch27-evaluation` |
 | 28 | [State, Memory & Durable Execution](part-3/ch28-durable/README.md) | `part-3/ch28-durable` |
 | 29 | [Enterprise Integration & Interoperability](part-3/ch29-interop/README.md) | `part-3/ch29-interop` |
-| 30 | AgentOps, SRE & Production Engineering | |
+| 30 | [AgentOps, SRE & Production Engineering](part-3/ch30-agentops/README.md) | `part-3/ch30-agentops` |
 | 31 | AI Governance, Risk & Compliance | |
 | 32 | Enterprise Agentic Support Platform (capstone) | |
 
