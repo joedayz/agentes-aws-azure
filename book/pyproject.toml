@@ -7,6 +7,7 @@ dependencies = ["pydantic>=2.6", "boto3>=1.40"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+interop = ["mcp>=2.3", "a2a-sdk[http-server]>=1.4", "pyjwt>=2.10", "httpx>=0.28", "uvicorn>=0.30"]
 
 [build-system]
 requires = ["setuptools>=68"]

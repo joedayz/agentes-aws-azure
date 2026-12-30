@@ -7,11 +7,12 @@ import importlib.util
 import sys
 from pathlib import Path
 
-PART_1 = Path(__file__).parent.parent / "part-1"
+BOOK = Path(__file__).parent.parent
+PART_1 = BOOK / "part-1"
 
 
-def chapter_module(chapter_dir: str, module: str = "lab"):
-    folder = PART_1 / chapter_dir
+def chapter_module(chapter_dir: str, module: str = "lab", part: str = "part-1"):
+    folder = BOOK / part / chapter_dir
     name = f"{chapter_dir.split('-')[0]}_{module}"
     if name in sys.modules:
         return sys.modules[name]

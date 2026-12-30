@@ -1,6 +1,6 @@
 # Capítulo 28. State, Memory & Durable Execution
 
-[Libro](../../README.md) | [← Anterior](../ch27-evaluation/README.md) | Siguiente: capítulo 29 (en preparación)
+[Libro](../../README.md) | [← Anterior](../ch27-evaluation/README.md) | [Siguiente →](../ch29-interop/README.md)
 
 ## La pregunta del capítulo
 
