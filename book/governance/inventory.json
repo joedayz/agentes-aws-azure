@@ -1,0 +1,25 @@
+{
+  "_doc": "AI system inventory (AI RMF Govern 1.6). The governance check compares it with what the code deploys.",
+  "system": {"name": "joedayz-support", "purpose": "Customer and employee support: orders, refunds, tickets, HR policies",
+             "users": "authenticated customers and employees", "owner": "support platform lead",
+             "decommission": "governance/decommission.md"},
+  "models": [
+    {"name": "us.amazon.nova-lite-v1:0", "role": "agent", "provider": "aws.bedrock", "owner": "ML and evaluation lead"},
+    {"name": "us.amazon.nova-micro-v1:0", "role": "fallback and classifier", "provider": "aws.bedrock", "owner": "ML and evaluation lead"},
+    {"name": "us.amazon.nova-pro-v1:0", "role": "evaluation judge (offline only)", "provider": "aws.bedrock", "owner": "ML and evaluation lead"},
+    {"name": "amazon.titan-embed-text-v2:0", "role": "handbook embeddings", "provider": "aws.bedrock", "owner": "ML and evaluation lead"}
+  ],
+  "tools": [
+    {"name": "get_order_status", "side_effect": "none", "data": "order status of the caller", "owner": "support platform lead"},
+    {"name": "search_handbook", "side_effect": "none", "data": "internal handbook", "owner": "HR"},
+    {"name": "vacation_balance", "side_effect": "none", "data": "none (arithmetic)", "owner": "HR"},
+    {"name": "meal_reimbursement", "side_effect": "none", "data": "none (arithmetic)", "owner": "finance"},
+    {"name": "create_support_ticket", "side_effect": "write", "data": "ticket summary", "owner": "support platform lead"},
+    {"name": "refund_order", "side_effect": "write", "data": "payments", "owner": "finance"},
+    {"name": "get_carrier", "side_effect": "external", "data": "order id sent to the carrier", "owner": "logistics"},
+    {"name": "get_tracking_url", "side_effect": "external", "data": "order id sent to the carrier", "owner": "logistics"}
+  ],
+  "mcp_servers": [
+    {"name": "joedayz-shipping", "version": "1.4.0", "manifest": "part-3/ch29-interop/approved-manifest.json", "owner": "logistics"}
+  ]
+}

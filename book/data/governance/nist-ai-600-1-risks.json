@@ -1,0 +1,17 @@
+{
+ "_source": "NIST AI 600-1, Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile, 2024-07-26, DOI 10.6028/NIST.AI.600-1. Section 2 risk list.",
+ "risks": [
+  "CBRN Information or Capabilities",
+  "Confabulation",
+  "Dangerous, Violent, or Hateful Content",
+  "Data Privacy",
+  "Environmental Impacts",
+  "Harmful Bias and Homogenization",
+  "Human-AI Configuration",
+  "Information Integrity",
+  "Information Security",
+  "Intellectual Property",
+  "Obscene, Degrading, and/or Abusive Content",
+  "Value Chain and Component Integration"
+ ]
+}

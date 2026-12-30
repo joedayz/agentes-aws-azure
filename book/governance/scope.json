@@ -1,0 +1,12 @@
+{
+  "_doc": "Catalog entries that are not in the risk register, each with the reason and the condition that brings it back into scope.",
+  "nist": {
+    "CBRN Information or Capabilities": "The agent answers order, refund and HR policy questions from a closed corpus and has no tool that searches the open web. Back in scope if a web search tool is added.",
+    "Environmental Impacts": "No training or fine-tuning; inference only, about 1,000-2,500 tokens per turn (chapter 30 telemetry). Back in scope above 1 million turns per month or if a model is fine-tuned.",
+    "Information Integrity": "The agent does not publish content to third parties; it answers one customer from internal sources. Grounding is covered by R07. Back in scope if it drafts public communications.",
+    "Intellectual Property": "Answers are built from company-owned handbook pages and order data; the agent does not generate creative works. Back in scope if third-party documents enter the corpus."
+  },
+  "owasp": {
+    "ASI05": "No tool executes code, shell commands or queries written by the model. The inventory check fails if a tool is added without registration. Back in scope before adding a code interpreter (Part II, Azure 04 shows one)."
+  }
+}

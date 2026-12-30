@@ -1,6 +1,6 @@
 # Capítulo 30. AgentOps, SRE & Production Engineering
 
-[Libro](../../README.md) | [← Anterior](../ch29-interop/README.md) | Siguiente: capítulo 31 (en preparación)
+[Libro](../../README.md) | [← Anterior](../ch29-interop/README.md) | [Siguiente →](../ch31-governance/README.md)
 
 ## La pregunta del capítulo
 
