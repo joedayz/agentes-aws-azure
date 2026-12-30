@@ -27,4 +27,8 @@ def save(path: Path, title: str, sections: dict[str, str], meta: dict[str, str] 
         body += ["", f"## {heading}", "", content]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(body) + "\n")
+    # Keep every run: the latest file is overwritten, the history is not (a claim may cite an earlier run).
+    history = path.parent / "history" / f"{path.stem}-{datetime.datetime.now():%Y%m%d-%H%M%S}.md"
+    history.parent.mkdir(exist_ok=True)
+    history.write_text("\n".join(body) + "\n")
     return path

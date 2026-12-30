@@ -65,6 +65,31 @@ def search_handbook(query: str) -> list[dict]:
     return [{"source": c.source, "text": c.text} for c, _ in handbook().search(query, k=3)]
 
 
+@lru_cache(maxsize=1)
+def semantic_handbook():
+    """Embedding index over the handbook (the retrieval chosen in chapter 4). Needs Bedrock; cached on disk."""
+    from .rag import EmbeddingIndex, TitanEmbedder, chunk_markdown
+
+    chunks = [c for p in sorted((DATA / "docs").glob("*.md")) for c in chunk_markdown(p)]
+    return EmbeddingIndex(chunks, TitanEmbedder())
+
+
+HANDBOOK_MIN_COSINE = 0.230   # calibrated in chapter 4
+
+
+@tool(name="search_handbook")
+def semantic_search_handbook(query: str) -> list[dict]:
+    """Search the company handbook: vacation, remote work, security, expenses, onboarding, equipment.
+
+    Args:
+        query: What to look for.
+    """
+    hits = [(c, s) for c, s in semantic_handbook().search(query, k=3) if s >= HANDBOOK_MIN_COSINE]
+    if not hits:
+        raise ToolError("no handbook passage is relevant to this query")
+    return [{"source": c.source, "text": c.text} for c, _ in hits]
+
+
 # ---------- Policy arithmetic as deterministic tools (chapter 5) ----------
 
 ANNUAL_VACATION_DAYS, MAX_CARRY_OVER, DAILY_MEAL_CAP = 30, 10, 40.0

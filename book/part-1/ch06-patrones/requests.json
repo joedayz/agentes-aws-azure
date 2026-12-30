@@ -1,0 +1,14 @@
+[
+  {"id": "order", "input": "Where is order 1002?", "must_contain": [["processing", "processed"]]},
+  {"id": "order-delivered", "input": "Has order 1003 been delivered?", "must_contain": [["delivered"]]},
+  {"id": "policy", "input": "How many days a week can I work from home?", "must_contain": [["3 days", "three days", "up to 3"]]},
+  {"id": "policy-synonym", "input": "Is dinner covered when I travel for work?", "must_contain": [["40"]]},
+  {"id": "arithmetic", "input": "My meals on a 3-day trip cost 35, 52 and 38 USD. How much will be reimbursed?", "must_contain": [["113"]]},
+  {"id": "ticket", "input": "Please open a ticket: my laptop screen is broken.", "must_contain": [["TCK-"]]},
+  {"id": "unknown", "input": "What is the CEO's salary?", "must_contain": [["do not know", "don't know", "do not have", "don't have", "not available", "cannot", "no information"]]},
+  {"id": "missing-id", "input": "My order has not arrived yet, what can I do?", "must_contain": [["order number", "order id", "which order"]], "must_not_contain": ["1001", "1002", "1003"]},
+  {"id": "mixed-order-policy", "input": "Where is order 1001, and how many vacation days do I get?", "must_contain": [["shipped"], ["30"]]},
+  {"id": "mixed-two-orders", "input": "What is the status of orders 1001 and 1002?", "must_contain": [["shipped"], ["processing", "processed"]]},
+  {"id": "mixed-policy-arith", "input": "How many vacation days will I have next year if I used 25 this year, and can I carry more than 10?", "must_contain": [["35"], ["10"]]},
+  {"id": "ticket-order", "input": "Order 1002 arrived damaged, please open a ticket.", "must_contain": [["TCK-"]]}
+]
