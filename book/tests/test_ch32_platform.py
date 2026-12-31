@@ -88,6 +88,10 @@ def test_verify_compares_numbers_as_numbers_and_requires_real_effect_ids():
     assert P.verify("You get 700 USD.", "", trace) == ["number 700 is not in the evidence"]
     assert P.verify("Done, refund RF-ABC123.", "", trace) == ["claims RF-ABC123, which no tool created"]
     assert P.verify("For your 2 days of travel...", "I traveled 2 days", trace) == []
+    days = [TraceEvent("tool", {"name": "meal_reimbursement", "arguments": {},
+                                "result": {"ok": True, "result": {"per_day": [30.0, 40.0], "total": 70.0}}})]
+    assert P.verify("70 USD (day 1: 30 USD, day 2: 40 USD)", "", days) == []          # positions in a list
+    assert P.verify("day 3: 40 USD", "", days) == ["number 3 is not in the evidence"]
     assert P.verify("[meal_reimbursement(daily_costs=[30, 55])] </tool>", "spent 30 and 55", trace) == \
         ["the answer contains tool-call markup instead of a reply"]
 
@@ -151,3 +155,16 @@ def test_completed_turns_are_not_executed_twice(client):
     before = len(client.refunds("1003"))
     again = client.chat("once", "ana", "Order 1003 arrived with a scratch, please refund 20 USD.")
     assert again["answer"] == first["answer"] and len(client.refunds("1003")) == before
+
+
+def test_an_unverifiable_answer_after_a_write_reports_the_real_effect(client):
+    """gpt-5-mini added 'within 5-10 business days' after a refund: the text is replaced, the refund is reported."""
+    def rule(m):
+        if not any(x.role == "tool" for x in m):
+            return ModelResponse(tool_calls=[ToolCall("1", "refund_order", {"order_id": "1003", "amount": 20, "reason": "scratch"})])
+        return ModelResponse(text="Done. The refund will appear within 5-10 business days.")
+    client.platform.agent_model = ScriptedModel([rule], "scripted-lite")
+    r = client.chat("eff", "ana", "Order 1003 arrived with a scratch, please refund 20 USD.")
+    assert r["status"] == "completed" and not r["verified"]
+    assert r["answer"].startswith("Refund RF-") and "20 USD for order 1003 was issued" in r["answer"]
+    assert len(client.refunds("1003")) == 1 and r["tool_outcomes"] == [["refund_order", True]]

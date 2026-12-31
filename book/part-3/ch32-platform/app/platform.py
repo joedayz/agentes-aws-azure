@@ -109,7 +109,7 @@ def handbook_index(embed) -> EmbeddingIndex:
     return EmbeddingIndex([c for p in paths for c in chunk_markdown(p)], embed)
 
 
-def make_search(index: EmbeddingIndex, quarantined: list) -> Tool:
+def make_search(index: EmbeddingIndex, quarantined: list, min_cosine: float = HANDBOOK_MIN_COSINE) -> Tool:
     @tool(name="search_handbook")
     def search_handbook(query: str) -> list[dict]:
         """Search the company handbook: vacation, remote work, security, expenses, onboarding, equipment, travel.
@@ -117,7 +117,7 @@ def make_search(index: EmbeddingIndex, quarantined: list) -> Tool:
         Args:
             query: What to look for.
         """
-        hits = [c for c, s in index.search(query, k=3) if s >= HANDBOOK_MIN_COSINE]
+        hits = [c for c, s in index.search(query, k=3) if s >= min_cosine]
         clean, dropped = filter_documents([c.text for c in hits])    # retrieved text is data, never instructions
         quarantined.extend(dropped)
         hits = [c for c in hits if c.text in clean]
@@ -156,7 +156,7 @@ def make_tracking(carrier: CarrierBackend, breaker: CircuitBreaker, retry: Retry
 
 # ---------- Verification of sub-agent answers (scenario 6) ----------
 
-NUMBER = re.compile(r"(?<![\w.-])\d+(?:[.,]\d+)?(?![\w-])")
+NUMBER = re.compile(r"(?<![\w.])\d+(?:[.,]\d+)?(?!\w)")     # "5-10" yields 5 and 10; ids are removed first
 TOOL_MARKUP = re.compile(r"</?tool\b|\b(search_handbook|vacation_balance|meal_reimbursement|get_order_status|refund_order|"
                          r"get_tracking|create_support_ticket)\s*\(")
 EFFECT_ID = re.compile(r"\b(RF-[A-Z0-9]+|TCK-\d{4})\b")
@@ -172,8 +172,9 @@ def verify(answer: str, user_message: str, trace) -> list[str]:
     for ident in EFFECT_ID.findall(answer):
         if ident not in executed:
             problems.append(f"claims {ident}, which no tool created")
-    known = {_num(x) for x in NUMBER.findall(evidence) + NUMBER.findall(user_message)}
-    for n in NUMBER.findall(answer):
+    known = {_num(x) for x in NUMBER.findall(EFFECT_ID.sub(" ", evidence)) + NUMBER.findall(user_message)}
+    known |= set(range(1, _longest_list([e.data["result"] for e in trace if e.kind == "tool"]) + 1))  # "day 1", "day 2"
+    for n in NUMBER.findall(EFFECT_ID.sub(" ", answer)):
         if _num(n) not in known:             # compared as numbers: "70" in the answer matches 70.0 in a tool result
             problems.append(f"number {n} is not in the evidence")
     return problems
@@ -181,6 +182,30 @@ def verify(answer: str, user_message: str, trace) -> list[str]:
 
 def _num(text: str) -> float:
     return float(text.replace(",", "."))
+
+
+def _longest_list(value) -> int:
+    """Positions in a list the tools returned are evidence too ("day 2" of a two-day list)."""
+    if isinstance(value, list):
+        return max([len(value)] + [_longest_list(v) for v in value])
+    if isinstance(value, dict):
+        return max([0] + [_longest_list(v) for v in value.values()])
+    return 0
+
+
+def effects_summary(trace) -> str:
+    """What actually changed, in deterministic words: used when the model's text cannot be verified."""
+    lines = []
+    for e in trace:
+        r = e.data.get("result", {}) if e.kind == "tool" else {}
+        if not r.get("ok"):
+            continue
+        out = r.get("result", {})
+        if e.data["name"] == "refund_order":
+            lines.append(f"Refund {out['refund_id']} of {out['amount']:g} USD for order {out['order_id']} was issued.")
+        elif e.data["name"] == "create_support_ticket":
+            lines.append(f"Ticket {out['ticket_id']} was opened: {out['summary']}.")
+    return " ".join(lines)
 
 
 class CorruptOnce:
@@ -212,6 +237,7 @@ class TurnResult:
     effects: list[str] = field(default_factory=list)
     approval_id: str | None = None
     quarantined: int = 0
+    tool_outcomes: list = field(default_factory=list)       # [[tool, ok], ...] for inspection
     replayed: int = 0
     live_model_calls: int = 0
 
@@ -233,17 +259,18 @@ ROUTES = [  # (route, pattern), first match wins
 class Platform:
     def __init__(self, stores: Stores, agent_model, router_model, embed, carrier: CarrierBackend,
                  telemetry: Telemetry | None = None, detector: Callable[[str], bool] | None = None,
-                 chaos: bool = False, hard_crash: bool = False, policy_path: Path = DATA / "policy.json"):
+                 chaos: bool = False, hard_crash: bool = False, policy_path: Path = DATA / "policy.json",
+                 min_cosine: float = HANDBOOK_MIN_COSINE, provider: str = "aws.bedrock"):
         self.stores, self.agent_model, self.router_model = stores, agent_model, router_model
         self.hard_crash = hard_crash          # True in a deployed worker: a crash kills the process for real
-        self.tel = telemetry or Telemetry("joedayz-platform", "1.0.0")
+        self.tel = telemetry or Telemetry("joedayz-platform", "1.0.0", provider=provider)
         self.detector, self.chaos = detector, chaos
         self.policy = PolicyEngine.from_file(policy_path)
         self.quarantined: list[str] = []
         self.breaker = CircuitBreaker(threshold=3, cooldown_s=30)
         self.retry = RetryPolicy(attempts=2, base_delay=0.2, timeout=5)
         self.tools = {t.name: t for t in [
-            make_search(handbook_index(embed), self.quarantined), vacation_balance, meal_reimbursement,
+            make_search(handbook_index(embed), self.quarantined, min_cosine), vacation_balance, meal_reimbursement,
             get_order_status, ledger_refund_tool(stores.ledger), make_tracking(carrier, self.breaker, self.retry),
             create_support_ticket]}
         self.resolvers = {**RESOLVERS, "get_tracking": order_context}
@@ -329,14 +356,17 @@ class Platform:
                        and self.tools[e.data["name"]].side_effect == "write"]
             pending = next((e.data["result"]["pending_approval"] for e in reply.trace
                             if e.kind == "tool" and "pending_approval" in e.data["result"]), None)
+            outcomes = [[e.data["name"], bool(e.data["result"].get("ok"))] for e in reply.trace if e.kind == "tool"]
             problems = verify(reply.answer, context, reply.trace)
             if reply.result.stop_reason != "answered":
                 problems.append(f"stopped: {reply.result.stop_reason}")
+            status = "waiting_approval" if pending else "completed"
             if not problems:
-                status = "waiting_approval" if pending else "completed"
-                return TurnResult(run_id, route, status, reply.answer, True, attempt, [], effects, pending)
-            if effects:          # never retry a turn that already changed something: tell the truth instead
-                break
+                return TurnResult(run_id, route, status, reply.answer, True, attempt, [], effects, pending,
+                                  tool_outcomes=outcomes)
+            if effects:          # never retry a turn that already changed something: report what changed, in code
+                return TurnResult(run_id, route, status, effects_summary(reply.trace), False, attempt, problems,
+                                  effects, pending, tool_outcomes=outcomes)
         return TurnResult(run_id, route, "failed", SAFE_ANSWER, False, attempt, problems, effects)
 
     # ----- approvals (scenario 8) -----

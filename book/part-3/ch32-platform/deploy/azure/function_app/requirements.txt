@@ -1,0 +1,9 @@
+azure-functions
+pydantic>=2.6,<3
+opentelemetry-sdk==1.45.3
+azure-monitor-opentelemetry-exporter==1.0.0b61
+pyjwt>=2.10
+httpx>=0.28
+azure-identity>=1.27
+azure-cosmos>=4.17
+openai>=1.100

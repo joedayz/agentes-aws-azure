@@ -31,7 +31,7 @@ class AwsClient:
         self.auth = AuthorizationServer({AUDIENCE: {"support:chat", "support:approve"}}, key=key.encode())
         self.stores = DynamoStores.from_names(outputs["tables"], region)
         self.lam = self.session.client("lambda")
-        self.http = httpx.Client(timeout=150)
+        self.http = httpx.Client(timeout=120)
         self.started = time.time()
 
     @classmethod
@@ -54,13 +54,24 @@ class AwsClient:
             return r.status_code, {"error": r.text[:200]}
 
     def chat(self, run_id, user, message, session=None, faults=None) -> dict:
-        status, body = self._post("/chat", user, {"run_id": run_id, "message": message, "session": session,
-                                                   "faults": faults or {}})
-        if status >= 500:                                   # the function died (scenario 7) or failed
+        """Transient 5xx are retried with the same run_id (safe: the turn is durable). The deliberate crash of
+        scenario 7 is not retried here, so the scenario can observe it."""
+        crash = bool((faults or {}).get("crash_after_refund"))
+        for attempt in range(1 if crash else 4):
+            try:
+                status, body = self._post("/chat", user, {"run_id": run_id, "message": message, "session": session,
+                                                          "faults": faults or {}})
+            except httpx.TransportError as exc:          # timeout or lost connection: the request may have died
+                status, body = 599, {"error": type(exc).__name__}
+            if status < 500:
+                break
+            time.sleep(5 * (attempt + 1))
+        if status >= 500:
             return {"run_id": run_id, "status": "crashed", "answer": "", "effects": [], "verified": False,
-                    "http_status": status}
+                    "route": None, "http_status": status}
         if status != 200:
-            raise RuntimeError(f"/chat {status}: {body}")
+            raise RuntimeError(f"chat {status}: {body}")
+        self.retries = getattr(self, "retries", 0) + attempt
         return body
 
     def decide(self, approval_id, approver, approve) -> dict:

@@ -40,11 +40,15 @@ class Telemetry:
     In production, add an OTLP exporter to the same providers (CloudWatch, Azure Monitor, any collector)."""
 
     def __init__(self, service: str, version: str, capture_content: bool = False, provider: str = "aws.bedrock",
-                 server_address: str = "bedrock-runtime.us-east-1.amazonaws.com"):
+                 server_address: str = "bedrock-runtime.us-east-1.amazonaws.com", exporters: list | None = None):
         resource = Resource.create({"service.name": service, "service.version": version})
         self.spans = InMemorySpanExporter()
         tp = TracerProvider(resource=resource)
         tp.add_span_processor(SimpleSpanProcessor(self.spans))
+        for exporter in exporters or []:                 # e.g. Azure Monitor, OTLP: batched, flushed per request
+            from opentelemetry.sdk.trace.export import BatchSpanProcessor
+            tp.add_span_processor(BatchSpanProcessor(exporter))
+        self.provider_sdk = tp
         self.tracer = tp.get_tracer("agentlab", schema_url=SCHEMA_URL)
         self.reader = InMemoryMetricReader()
         meter = MeterProvider(metric_readers=[self.reader], resource=resource).get_meter("agentlab", schema_url=SCHEMA_URL)

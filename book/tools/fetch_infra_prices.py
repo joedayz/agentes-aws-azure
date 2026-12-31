@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import datetime
 import json
+import time
 from pathlib import Path
 
 import boto3
@@ -63,7 +64,12 @@ def azure_prices() -> dict:
         flt = f"{flt} and meterName eq '{meter}'"            # narrow the query: large products are paginated
         items, url, params = [], "https://prices.azure.com/api/retail/prices", {"$filter": flt}
         while url:
-            data = httpx.get(url, params=params, timeout=30).raise_for_status().json()
+            for attempt in range(6):                     # the public API rate-limits bursts (429)
+                r = httpx.get(url, params=params, timeout=30)
+                if r.status_code != 429:
+                    break
+                time.sleep(2 ** attempt)
+            data = r.raise_for_status().json()
             items += data["Items"]
             url, params = data.get("NextPageLink"), None
         paid = sorted((i.get("tierMinimumUnits", 0), i["retailPrice"]) for i in items
@@ -79,4 +85,11 @@ if __name__ == "__main__":
            "_doc": "Pay-per-use prices, USD. Free tiers are not applied by the cost model.",
            "aws": aws_prices(), "azure": azure_prices()}
     OUT.write_text(json.dumps(doc, indent=2) + "\n")
+    # The agent cost model (agentlab.costs) reads data/prices.json: add the Azure chat model there too.
+    models = Path(__file__).parent.parent / "data" / "prices.json"
+    table = json.loads(models.read_text())
+    table["gpt-5-mini"] = {"input": doc["azure"]["gpt-5-mini_input_1k"]["usd"],
+                           "output": doc["azure"]["gpt-5-mini_output_1k"]["usd"],
+                           "_source": "Azure Retail Prices API, Global Standard, eastus2, " + doc["_retrieved"]}
+    models.write_text(json.dumps(table, indent=2) + "\n")
     print(json.dumps(doc, indent=2))

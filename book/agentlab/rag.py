@@ -99,6 +99,33 @@ class TitanEmbedder:
         return self.cache[key]
 
 
+class AzureOpenAIEmbedder:
+    """Azure OpenAI embeddings (for example text-embedding-3-small) with Entra ID, same interface and cache
+    behavior as TitanEmbedder. A different embedding model needs its own abstention threshold (chapter 4)."""
+
+    def __init__(self, endpoint: str, deployment: str, dimensions: int = 512, cache: Path | None = None,
+                 api_version: str = "2024-10-21", client=None):
+        if client is None:
+            from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+            from openai import AzureOpenAI
+            token = get_bearer_token_provider(DefaultAzureCredential(), "https://cognitiveservices.azure.com/.default")
+            client = AzureOpenAI(azure_endpoint=endpoint, azure_ad_token_provider=token, api_version=api_version)
+        self.client, self.deployment, self.dimensions = client, deployment, dimensions
+        self.cache_path = cache or Path(__file__).parent.parent / ".cache" / f"embeddings-azure-{deployment}-{dimensions}.json"
+        self.cache = json.loads(self.cache_path.read_text()) if self.cache_path.exists() else {}
+        self.calls = 0
+
+    def __call__(self, text: str) -> list[float]:
+        key = hashlib.sha256(text.encode()).hexdigest()
+        if key not in self.cache:
+            r = self.client.embeddings.create(model=self.deployment, input=text, dimensions=self.dimensions)
+            self.cache[key] = r.data[0].embedding
+            self.calls += 1
+            self.cache_path.parent.mkdir(parents=True, exist_ok=True)
+            self.cache_path.write_text(json.dumps(self.cache))
+        return self.cache[key]
+
+
 def cosine(a: list[float], b: list[float]) -> float:
     dot = sum(x * y for x, y in zip(a, b))
     norm = math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b))

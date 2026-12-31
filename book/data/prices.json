@@ -17,5 +17,10 @@
   "amazon.titan-embed-text-v2:0": {
     "input": 2e-05,
     "output": 0.0
+  },
+  "gpt-5-mini": {
+    "input": 0.00025,
+    "output": 0.002,
+    "_source": "Azure Retail Prices API, Global Standard, eastus2, 2026-12-30"
   }
 }

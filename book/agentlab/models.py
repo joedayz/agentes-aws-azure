@@ -140,7 +140,12 @@ class BedrockModel:
 class AzureOpenAIModel:
     """Adapter for Azure OpenAI chat completions with Entra ID (no API keys)."""
 
-    def __init__(self, endpoint: str, deployment: str, api_version: str = "2025-04-01-preview", client=None):
+    def __init__(self, endpoint: str, deployment: str, api_version: str = "2025-04-01-preview", client=None,
+                 reasoning_effort: str | None = None):
+        """reasoning_effort: for reasoning models (gpt-5 family) the hidden reasoning tokens count against
+        max_completion_tokens and are billed as output; "minimal" or "low" keeps them small."""
+        self.reasoning_effort = reasoning_effort
+        self.reasoning_tokens = 0
         if client is None:
             from azure.identity import DefaultAzureCredential, get_bearer_token_provider
             from openai import AzureOpenAI
@@ -173,8 +178,12 @@ class AzureOpenAIModel:
                 request["tool_choice"] = {"type": "function", "function": {"name": tool_choice}}
         if temperature is not None:
             request["temperature"] = temperature
+        if self.reasoning_effort:
+            request["reasoning_effort"] = self.reasoning_effort
         start = time.perf_counter()
         raw = self.client.chat.completions.create(**request)
+        details = getattr(raw.usage, "completion_tokens_details", None)
+        self.reasoning_tokens += getattr(details, "reasoning_tokens", 0) or 0
         latency = (time.perf_counter() - start) * 1000
         message = raw.choices[0].message
         calls = [ToolCall(c.id, c.function.name, json.loads(c.function.arguments or "{}")) for c in message.tool_calls or []]
