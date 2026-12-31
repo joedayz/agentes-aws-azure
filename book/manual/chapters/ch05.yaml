@@ -1,0 +1,28 @@
+number: 5
+subtitle: "Una herramienta es la frontera entre lo probabilístico y lo determinista, y todo lo que la cruza es entrada no confiable."
+learn:
+  - "diseñar una herramienta con esquema, validación, errores como datos y efecto declarado"
+  - "explicar por qué la validación vive en la herramienta y no en el prompt"
+  - "hacer idempotentes las herramientas de escritura para evitar duplicados en reintentos"
+  - "mover la aritmética de negocio a herramientas deterministas"
+  - "diseñar la salida de una herramienta para que el modelo no confunda sus campos"
+summary:
+  - "El modelo es probabilístico, así que lo que envía a una herramienta es entrada no confiable. El contrato de la herramienta incluye esquema desde tipos, validación antes de ejecutar, errores esperados como datos, validación de dominio, efecto declarado e idempotencia en escrituras."
+  - "Con herramientas de cálculo, el modelo subió de 2.3 a 5.3 aciertos de 6 en promedio, a cambio de duplicar las llamadas y el costo. Los fallos que quedaron vinieron de que el modelo leyó otro campo de la salida."
+  - "El modelo normalizó o descartó la mayoría de las entradas raras de pedido, pero eso es comportamiento del modelo y no un control. El control está en la herramienta, y al escribirlo apareció que `\\d` acepta dígitos de ancho completo, por lo que se cambió a `[0-9]{4}`."
+  - "Sin idempotencia, reenviar la misma petición creó 2 tickets. Con idempotencia se creó 1."
+questions:
+  - q: "¿Por qué la validación debe vivir en la herramienta y no en el prompt?"
+    a: "Porque lo que llega a la herramienta viene del modelo y es entrada no confiable. Que el modelo normalice o descarte entradas raras es su comportamiento, no un control. La herramienta rechaza esas entradas sea cual sea el modelo."
+  - q: "¿Por qué los errores esperados se devuelven como datos (`ok: false`) y no como excepciones?"
+    a: "Porque una excepción rompe el bucle del agente. Con un error como dato, el modelo puede leer el error y corregir su llamada."
+  - q: "Con herramientas de cálculo el modelo todavía falló en algunos casos. ¿Por qué?"
+    a: "La herramienta calculó bien, pero el modelo reportó otro campo: respondió 10 (`carried_over`) en lugar de 35 (`next_year`). La salida tenía varios números parecidos, así que una herramienta pensada para un modelo debe devolver el dato pedido con un nombre inequívoco."
+  - q: "¿Qué evita declarar el efecto de una herramienta (`side_effect`) y hacerla idempotente?"
+    a: "Declarar el efecto permite que una política trate distinto una lectura y una escritura. La idempotencia evita duplicados cuando se reintenta una llamada, como los 2 tickets creados al reenviar la misma petición."
+  - q: "¿Qué costo tiene mover la aritmética a herramientas y por qué se acepta?"
+    a: "Duplica las llamadas al modelo (de 6 a 12.3) y el costo (de USD 0.00039 a 0.00075 por ejecución). Se acepta porque la exactitud sube de unos 2.3 a unos 5.3 aciertos de 6."
+lab:
+  title: "Probar herramientas con aritmética, entradas hostiles y reintentos"
+  objective: "Ejecutas `lab.py`, que corre tres experimentos con Nova Lite: aritmética con y sin herramientas, números de pedido raros y reenvío de una escritura con y sin idempotencia."
+  scope: "1 comando · unos USD 0.01"

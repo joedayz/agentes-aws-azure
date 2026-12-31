@@ -1,0 +1,28 @@
+number: 21
+subtitle: "Construir el agente de soporte en código con Microsoft Agent Framework."
+learn:
+  - "crear un `Agent` con herramientas `@tool` y una `AgentSession` que conserva el historial"
+  - "diferenciar Agent Framework de Foundry Agent Service según dónde corre el bucle del agente"
+  - "conectar servidores MCP locales y remotos al mismo agente"
+  - "obtener salida estructurada con `response_format`"
+  - "aplicar middleware de auditoría y de bloqueo de datos personales alrededor de las herramientas"
+summary:
+  - "Microsoft Agent Framework es un SDK de código abierto que corre el bucle del agente en tu proceso. Tú controlas herramientas, memoria y middleware. Es el equivalente en Azure de Strands."
+  - "En Foundry Agent Service el bucle corre en Foundry y el historial está en el servicio. En Agent Framework el historial vive en una `AgentSession` en memoria y el despliegue lo hospedas tú."
+  - "Las llamadas a servidores MCP salen de tu máquina, a diferencia de la lección anterior, donde salen de Foundry. Todo el API es `async`."
+  - "El middleware envuelve cada llamada a herramienta. Un filtro que no llama a `call_next()` impide que la herramienta se ejecute, y el orden de la lista `middleware` importa."
+questions:
+  - q: "¿Cuándo conviene Agent Framework en lugar de Foundry Agent Service?"
+    a: "Cuando se necesita control fino, como auditoría, filtros y middleware, y se acepta hospedar el agente. En Foundry el servicio guarda versiones e historial, pero el control fino es limitado."
+  - q: "¿Por qué la cuarta pregunta del laboratorio se responde sin usar herramientas?"
+    a: "Porque la sesión guarda el historial y el modelo ya conoce la respuesta. Sin `session=session`, cada `run` empieza de cero."
+  - q: "¿Cómo impide el middleware que se cree un ticket con un email?"
+    a: "El filtro `no_pii_in_tickets` no llama a `call_next()`, así que la herramienta nunca se ejecuta y el modelo recibe el error como resultado."
+  - q: "¿Por qué el registro de auditoría también muestra la llamada rechazada?"
+    a: "Porque el middleware de auditoría envuelve al filtro. El orden de la lista `middleware` determina qué envuelve a qué."
+  - q: "¿Qué diferencia hay entre usar MCP aquí y en la lección 20?"
+    a: "En Agent Framework la llamada al servidor MCP sale de tu máquina. En Foundry Agent Service la ejecuta Foundry."
+lab:
+  title: "Construir un agente con Agent Framework"
+  objective: "Defines herramientas, creas el agente con sesión, añades MCP local y remoto, salida estructurada y middleware de auditoría y de bloqueo de emails."
+  scope: "5 pasos · menos de USD 0.02"

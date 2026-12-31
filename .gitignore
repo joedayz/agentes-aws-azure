@@ -32,3 +32,5 @@ book/part-3/ch32-platform/deploy/*/terraform.tfstate*
 book/part-3/ch32-platform/deploy/*/outputs.json
 book/part-3/ch32-platform/deploy/*/.token-key
 book/part-3/ch32-platform/deploy/*/embeddings-azure.json
+# printed manual: diagram cache and intermediate HTML
+book/manual/build/

@@ -1,0 +1,29 @@
+number: 6
+subtitle: "Los patrones de arquitectura se eligen por dónde ponen el control y se comparan con las mismas peticiones."
+learn:
+  - "comparar patrones (router, ReAct, planificación, reflexión, supervisor y traspaso) por quién decide el siguiente paso"
+  - "ubicar cada petición en la línea entre determinismo y autonomía"
+  - "medir patrones con las mismas peticiones, repitiendo las ejecuciones para separar diferencias reales del ruido"
+  - "reconocer los riesgos de la reflexión y del supervisor"
+  - "justificar un router híbrido con caída a un solo agente y registrarlo como ADR"
+summary:
+  - "Los patrones no se eligen por moda sino por dónde ponen el control. La pregunta de diseño es dónde colocar cada petición entre el determinismo y la autonomía, no qué patrón es mejor."
+  - "Con 12 peticiones y 2 ejecuciones, todos los patrones quedaron entre 10 y 12 aciertos, así que en exactitud no hay ganador. El costo sí los separa: el supervisor cuesta 3.3 veces lo que el router y tarda casi 3 veces más, y la reflexión cuesta 1.5 veces lo que un agente sin mejorar la exactitud."
+  - "Los caminos resueltos por código no fallaron nunca. Los fallos que quedan son de argumentos, y agregar agentes no los corrige. Los corrige una mejor salida de la herramienta."
+  - "La reflexión puede empeorar una respuesta: el crítico pidió revisar y el agente inventó el pedido 1001. Un crítico que es el mismo modelo no es un control independiente."
+  - "La decisión es un router híbrido con caída a un solo agente. Se reabre si un dominio nuevo necesita herramientas y permisos propios, un argumento de seguridad para usar un supervisor."
+questions:
+  - q: "¿Por qué la evidencia no permite decir que el supervisor es mejor?"
+    a: "Porque todos los patrones quedaron entre 10 y 12 de 12 y el mismo patrón varía hasta 2 casos entre ejecuciones. Con 24 intentos por patrón, una diferencia de uno o dos casos es ruido."
+  - q: "¿Qué separa de forma estable a los patrones si no es la exactitud?"
+    a: "El costo y la latencia. El router cuesta USD 0.00080 por ejecución y tarda 1109 ms de media. El supervisor cuesta USD 0.00262 y tarda 3122 ms."
+  - q: "¿Por qué la reflexión no aporta un control fiable en este laboratorio?"
+    a: "Porque el crítico es el mismo modelo y también se equivoca. Detectó un problema, pidió revisar y en la revisión el agente inventó un pedido. En el experimento dirigido, 2 de 6 respuestas con reflexión tenían un número inventado."
+  - q: "¿Por qué el router es seguro frente a números de pedido inventados?"
+    a: "Porque el camino de código no usa un número que el usuario no escribió. Las peticiones mixtas, con dos pedidos o con salida ilegible del router van al agente y nunca a una suposición."
+  - q: "¿Cuándo se reabre la decisión de usar un router con un solo agente?"
+    a: "Cuando un dominio nuevo, como facturación o RR. HH., necesita herramientas propias. Entonces se vuelve a medir el supervisor, cuyos especialistas aíslan herramientas y permisos."
+lab:
+  title: "Comparar cinco patrones con 12 peticiones"
+  objective: "Ejecutas `lab.py` para medir router, router con supervisor, un agente, supervisor y reflexión sobre las mismas 12 peticiones, y `probe.py` para ver cuántas respuestas inventan un número de pedido."
+  scope: "2 comandos · unos USD 0.03 el laboratorio y unos USD 0.005 el experimento dirigido"

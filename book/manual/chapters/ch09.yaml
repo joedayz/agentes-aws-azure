@@ -1,0 +1,26 @@
+number: 9
+subtitle: "Listar modelos de Bedrock e invocarlos con la Converse API, hasta completar un ciclo de tool use."
+learn:
+  - "listar los modelos disponibles en Bedrock con boto3"
+  - "invocar un modelo con la Converse API y leer tokens y `stopReason`"
+  - "recibir la respuesta en streaming con `ConverseStream`"
+  - "completar un ciclo de tool use con `toolConfig` y `toolResult`"
+  - "cambiar de modelo mediante un inference profile con prefijo `us.`"
+summary:
+  - "Bedrock separa el plano de control, que lista los modelos, del Runtime, que los invoca con `Converse` o `ConverseStream`."
+  - "Los `modelId` con prefijo `us.` son inference profiles entre regiones, y algunos modelos solo se pueden invocar mediante uno."
+  - "En el tool use, el modelo responde con `stopReason=tool_use` y los argumentos de la herramienta. Tu código ejecuta la función y devuelve un `toolResult`."
+  - "El ciclo termina cuando el modelo responde con `stopReason=end_turn` y el texto final. Este ciclo es la base de todos los agentes que siguen."
+questions:
+  - q: "¿Por qué el modelo no ejecuta la herramienta por sí mismo en el tool use?"
+    a: "El modelo solo devuelve `stopReason=tool_use` con el nombre de la herramienta y sus argumentos. Tu código ejecuta la función y envía el resultado como `toolResult` en una nueva llamada, tras lo cual el modelo redacta la respuesta final."
+  - q: "¿Cuándo debes usar un ID con prefijo `us.` en lugar del ID base del modelo?"
+    a: "Cuando el modelo exige un inference profile. Si no lo usas, Bedrock devuelve una `ValidationException` sobre invocación on-demand."
+  - q: "Una llamada falla con `ResourceNotFoundException`. ¿Cuál es la causa probable y qué haces?"
+    a: "El modelo ya no está activo, como ocurre con Claude 3.5 Haiku. Ejecutas `01_list_models.py` para elegir otro modelo disponible."
+  - q: "¿Qué alternativa tienes si un modelo de terceros falla con `INVALID_PAYMENT_INSTRUMENT`?"
+    a: "Esos modelos se contratan en AWS Marketplace y requieren un medio de pago válido en Billing. Puedes añadirlo o usar los modelos Nova de Amazon."
+lab:
+  title: "Invocar modelos con la Converse API"
+  objective: "Listas los modelos de Bedrock, invocas uno con `Converse`, recibes la respuesta en streaming y completas un ciclo de tool use con una herramienta de clima."
+  scope: "7 pasos · menos de USD 0.01"

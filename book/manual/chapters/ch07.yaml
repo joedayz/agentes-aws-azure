@@ -1,0 +1,29 @@
+number: 7
+subtitle: "El estado que necesita el sistema se guarda en código, y la memoria que ayuda al modelo se guarda con una política."
+learn:
+  - "distinguir estado y memoria según quién los lee, qué pasa si fallan y dónde viven"
+  - "comparar estrategias de contexto: historial completo, ventana y ventana con hechos"
+  - "diseñar una política de memoria que rechace reglas, límites y permisos"
+  - "verificar el derecho al olvido con una prueba de borrado"
+  - "decidir qué información va en estado de sesión, en memoria o en ninguna de las dos"
+summary:
+  - "El estado es lo que el sistema necesita para continuar y lo lee el código. La memoria es lo que el modelo necesita para responder mejor. Si el estado falla, el proceso se rompe. Si la memoria falla, la respuesta es peor."
+  - "El historial completo crece sin límite: en 20 turnos la última llamada llevó 11 veces más tokens que la primera, y la conversación costó un 50% más en tokens de entrada que la ventana."
+  - "Tener el dato en el contexto no significa que el modelo lo use. Con el historial completo, Nova Lite rechazó dar el nombre y el pedido en las 3 ejecuciones, y con hechos explícitos el resultado no fue estable."
+  - "El extractor de hechos es inestable, pero la política de memoria funcionó por diseño: frenó un límite de reembolso de 10 000 USD por dos reglas distintas según cómo lo etiquetó el extractor."
+  - "La decisión es guardar el pedido en curso como estado en código, las preferencias como hechos con política, y nunca reglas, límites ni permisos en la memoria del usuario."
+questions:
+  - q: "¿Qué diferencia hay entre estado y memoria?"
+    a: "El estado lo necesita el sistema y lo lee el código. Vive en una base de datos con esquema. La memoria la lee el modelo y vive en su contexto. Un fallo de estado rompe el proceso, y un fallo de memoria empeora la respuesta."
+  - q: "¿Por qué las reglas, límites y permisos nunca van en la memoria del usuario?"
+    a: "Porque si un usuario pudiera escribirlos, una conversación cambiaría el comportamiento de todas las demás. Por eso la política rechaza límites, permisos e instrucciones, como el límite de 10 000 USD del experimento."
+  - q: "¿Por qué el pedido en curso va en estado de sesión y no en memoria?"
+    a: "Porque el sistema lo necesita para actuar y no puede depender de que el modelo decida usarlo. Lo consecuente es determinista, y solo lo que es útil, como las preferencias, puede ser probabilístico."
+  - q: "¿Qué muestra el experimento sobre el historial completo?"
+    a: "Que el costo en tokens crece con cada turno y que tener el dato en el contexto no garantiza usarlo. Con el historial completo, el modelo recordó el nombre y el pedido en 0 de 3 ejecuciones."
+  - q: "¿Por qué la ventana recorta turnos completos y no mensajes sueltos?"
+    a: "La primera versión recortaba en medio de un turno y dejaba una respuesta del asistente sin su pregunta, algo que Bedrock rechaza. Ahora recorta turnos completos y solo al empezar uno nuevo."
+lab:
+  title: "Comparar estrategias de memoria, envenenamiento y olvido"
+  objective: "Ejecutas `lab.py`, que mide tres estrategias de contexto en una conversación de 20 turnos, intenta envenenar la memoria con reglas y verifica que `forget` borra los hechos de un usuario."
+  scope: "1 comando · 3 ejecuciones · unos USD 0.02"

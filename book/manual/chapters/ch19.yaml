@@ -1,0 +1,28 @@
+number: 19
+subtitle: "Construir RAG con Azure AI Search y comparar cuatro modos de búsqueda."
+learn:
+  - "crear un servicio de Azure AI Search que solo acepta Entra ID"
+  - "definir un índice con campo vectorial de 1536 dimensiones y configuración semántica"
+  - "indexar documentos troceados con embeddings de `text-embedding-3-small`"
+  - "comparar búsqueda por palabras, vectorial, híbrida e híbrida con reranker semántico"
+  - "responder con citas usando `gpt-5-mini` y fuentes numeradas"
+summary:
+  - "La lección indexa 6 documentos en un índice `handbook` con vectores de `text-embedding-3-small` (1536 dimensiones) y responde preguntas con `gpt-5-mini`."
+  - "Se comparan cuatro modos: palabras clave (BM25), vectorial, híbrida (fusión RRF) e híbrida con reranker semántico. Sus puntuaciones usan escalas distintas y no se comparan entre sí."
+  - "En las dos preguntas de prueba, solo la híbrida con reranker semántico acertó en primer lugar. Con un corpus pequeño la fusión híbrida casi empata, así que no se debe asumir que híbrida es siempre mejor."
+  - "El RAG usa la instrucción de responder solo con las fuentes numeradas, lo que evita que el modelo invente cuando la respuesta no está en los documentos. El nivel Free de AI Search no cobra en reposo."
+questions:
+  - q: "¿Por qué la búsqueda por palabras no encontró \"vacation\" al preguntar por \"holidays\"?"
+    a: "BM25 busca términos exactos y no entiende sinónimos. La búsqueda vectorial sí captura el significado, y en la prueba subió `Vacation policy`."
+  - q: "¿Por qué no se puede asumir que la búsqueda híbrida es siempre la mejor?"
+    a: "Con pocos documentos las puntuaciones RRF quedan casi empatadas. En las pruebas la híbrida sin reranker no acertó en primer lugar, y solo la híbrida con reranker semántico acertó en las dos preguntas."
+  - q: "¿Qué ventaja y qué costo tiene añadir el reranker semántico?"
+    a: "Un modelo reordena los mejores resultados por relevancia. A cambio cuesta más y tiene cuota."
+  - q: "¿Para qué sirve la instrucción \"responde SOLO con las fuentes numeradas\"?"
+    a: "Evita que el modelo invente datos cuando la respuesta no está en los documentos. Ante la pregunta por el salario del CEO, el agente respondió que no lo sabía."
+  - q: "¿Por qué el campo `content_vector` debe tener 1536 dimensiones?"
+    a: "Porque debe coincidir con la dimensión del modelo de embeddings. Si el índice y el modelo difieren, aparece un error de dimensión del vector."
+lab:
+  title: "Construir RAG con Azure AI Search"
+  objective: "Creas el servicio de búsqueda y el índice, cargas 6 documentos con embeddings, comparas los cuatro modos de búsqueda y respondes preguntas con citas."
+  scope: "5 pasos · USD 0 con el nivel Free, más centavos en tokens"

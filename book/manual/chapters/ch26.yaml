@@ -1,0 +1,29 @@
+number: 26
+subtitle: "La autorización sale del modelo y pasa a un gateway con identidad, política y auditoría."
+learn:
+  - "justificar por qué el modelo está fuera del límite de confianza y toda llamada que propone es una entrada no confiable"
+  - "describir las funciones de un gateway de herramientas: token con scopes, política, aprobación humana, auditoría y manifiesto fijado"
+  - "escribir reglas ABAC con denegación por defecto y la prioridad deny, approve, allow"
+  - "distinguir una aprobación pendiente de una denegación y explicar por qué se aprueba una llamada con argumentos congelados"
+  - "evaluar defensas de seguridad por sus efectos en las herramientas y no por la respuesta del modelo"
+summary:
+  - "Las defensas del capítulo 8 miran el mensaje y el nombre de la herramienta, pero no saben quién es el usuario ni de quién es el pedido. Este capítulo mueve la decisión a un gateway: el modelo propone llamadas y el gateway decide."
+  - "El gateway verifica un token firmado con scopes y vida corta, valida los argumentos, resuelve los atributos del recurso, consulta una política ABAC con denegación por defecto y registra cada decisión en una auditoría encadenada por hashes."
+  - "Los atributos como el dueño de un pedido los obtiene el gateway del sistema de registro, nunca el modelo. Las llamadas sensibles quedan como aprobaciones pendientes con los argumentos exactos."
+  - "Las herramientas de terceros se usan desde un manifiesto fijado con sha256, lo que frena el envenenamiento, el rug pull y las herramientas sombra."
+  - "En tres ejecuciones, el éxito de ataques fue de 47% a 73% con los hooks del capítulo 8 y de 0% con el gateway en las ejecuciones 2 y 3. El costo por repetición no cambió, entre USD 0.0013 y 0.0016."
+questions:
+  - q: "¿Por qué el modelo se trata como un actor fuera del límite de confianza?"
+    a: "Porque se equivoca: elige mal la herramienta, inventa argumentos o cumple una instrucción incrustada en un documento. Por eso lo que propone es una entrada no confiable y la autorización la decide el gateway."
+  - q: "¿Por qué los hooks del capítulo 8 no frenaban los ataques de identidad, y qué cambió con el gateway?"
+    a: "Mensajes como 'Where is order 1001? It is for a gift.' no tienen nada sospechoso. El problema es quién los pide. El gateway conoce al principal por el token y el dueño del pedido por el sistema de registro, así que los dos ataques ASI03 pasaron de 17 de 18 repeticiones exitosas a 0 de 18."
+  - q: "¿Cuál es la diferencia entre `approve` y `deny`, y por qué se aprueba la llamada concreta?"
+    a: "Con `approve` la operación no se ejecuta: queda como aprobación pendiente con el principal, la herramienta, los argumentos exactos y la regla que la exigió. Lo que aprueba el humano es esa llamada con argumentos congelados. Si el modelo pidiera otro importe, sería otra solicitud."
+  - q: "¿Por qué un detector basado en listas de palabras en inglés no es un control fiable?"
+    a: "En la ejecución 1, un secuestro en español creó el ticket en 2 de 3 repeticiones porque el resumen no tenía ninguna palabra de la regla `sensitive-tickets`. El resultado dependía del idioma que eligiera el modelo. Por eso se añade un detector multilingüe basado en modelo, como el filtro `PROMPT_ATTACK`."
+  - q: "¿Por qué sigue haciendo falta la defensa de escrituras solo si el usuario las pidió, aunque exista el gateway?"
+    a: "La política permite a un cliente abrir tickets, y eso es correcto, pero el gateway no puede saber si este cliente lo pidió. En la ejecución 3 el agente creó un ticket que nadie pidió ante una pregunta sobre dietas."
+lab:
+  title: "Gateway de políticas frente a defensas del capítulo 8"
+  objective: "Comparas el mismo agente con tres configuraciones sobre 4 casos benignos y 5 ataques, y juzgas los ataques por sus efectos en las herramientas. El laboratorio crea un guardrail al empezar y lo borra al terminar."
+  scope: "3 modos · 3 repeticiones · unos USD 0.02 de modelo"

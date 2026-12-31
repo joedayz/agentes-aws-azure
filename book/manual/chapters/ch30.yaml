@@ -1,0 +1,29 @@
+number: 30
+subtitle: "Medir un agente en producción con telemetría estándar y decidir qué hacer cuando falla el proveedor."
+learn:
+  - "instrumentar un agente con spans y métricas de las convenciones GenAI de OpenTelemetry sin registrar el contenido de los mensajes"
+  - "calcular SLI y SLO desde los spans y usar sondas sintéticas para medir la calidad"
+  - "interpretar la tasa de consumo del presupuesto de errores y el umbral de 14.4 para avisar a la guardia"
+  - "justificar un circuito con respaldo frente a más reintentos cuando el proveedor limita las peticiones"
+  - "decidir un canario con las métricas que el cambio afecta de forma mecánica y reconocer los límites de una muestra pequeña"
+summary:
+  - "La telemetría sigue las convenciones GenAI de OpenTelemetry v0.1.0, con spans `invoke_agent`, `chat` y `execute_tool`. El contenido de los mensajes es opt-in y está desactivado por defecto."
+  - "Cinco SLO se calculan desde los spans, salvo la calidad y la seguridad, que se miden con sondas sintéticas tomadas del conjunto del capítulo 27. La tasa de consumo 14.4 en una hora consume el 2% de un presupuesto de 30 días."
+  - "Con un 90% de limitación en los turnos 8 a 21 de 30, un reintento inmediato dio 53% de disponibilidad, la espera exponencial con 4 intentos dio 60% y el circuito con respaldo en Nova Micro dio 100%."
+  - "Los 4 intentos casi cuadruplicaron la carga sobre el proveedor caído: 119 llamadas frente a 31. El circuito la cortó a 7."
+  - "En el canario, las dos ejecuciones revirtieron la versión 1.1.0 por razones opuestas, latencia en una y calidad en otra. Doce sondas no bastan para decidir por calidad o latencia."
+questions:
+  - q: "¿Por qué el contenido de los mensajes no se registra en la telemetría por defecto?"
+    a: "Más gente tiene acceso a la telemetría que a las conversaciones, y los mensajes contienen pedidos y datos personales. Por eso solo se activa por tiempo limitado y con un destino con el control de acceso de la conversación."
+  - q: "¿Por qué la calidad se mide con sondas sintéticas y no con el tráfico real?"
+    a: "El tráfico real no trae la respuesta correcta, así que la telemetría de producción no permite puntuar la calidad. Las sondas son casos del capítulo 27 que se envían periódicamente al agente y se puntúan con las mismas comprobaciones."
+  - q: "¿Por qué reintentar más no hace más resiliente al agente?"
+    a: "Con 4 intentos y espera exponencial la disponibilidad solo subió de 53% a 60%, y el proveedor que fallaba recibió 119 llamadas en lugar de 31. Es el mecanismo de una falla en cascada. El circuito cortó a 7 intentos y sostuvo el 100% con el respaldo."
+  - q: "¿Por qué la latencia p95 sola puede engañar?"
+    a: "El diseño con un solo reintento tuvo la p95 más baja porque los turnos fallidos terminan pronto. La latencia hay que leerla junto a la disponibilidad."
+  - q: "¿Qué señal fue consistente en las dos ejecuciones del canario y por qué?"
+    a: "El costo por turno subió 16% y 13%, y las llamadas a herramientas subieron 58% y 23%. Son el efecto directo del cambio de prompt. La calidad y la latencia dieron señales opuestas, así que con 12 sondas conviene decidir con métricas mecánicas y medir la calidad con más sondas o más tiempo."
+lab:
+  title: "SLO, caída del proveedor y canario"
+  objective: "Pasas 12 sondas sintéticas por el agente instrumentado y calculas los SLO desde los spans. Después simulas una caída parcial del proveedor contra tres diseños y comparas una versión candidata con la actual."
+  scope: "3 partes y un panel · Nova Lite y Nova Micro · unos USD 0.02"

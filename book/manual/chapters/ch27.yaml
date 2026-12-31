@@ -1,0 +1,29 @@
+number: 27
+subtitle: "Un proceso de evaluación que decide con datos si un cambio del agente se despliega."
+learn:
+  - "evaluar un agente por su trayectoria y sus efectos, y no solo por su respuesta"
+  - "distinguir pass@1 de pass^k e interpretar la distancia entre ambos como inestabilidad"
+  - "calibrar un juez basado en modelo con etiquetas humanas y decidir si entra en la puerta de calidad"
+  - "clasificar un fallo como defecto del agente, del evaluador o del caso antes de corregirlo"
+  - "aplicar una puerta de calidad con línea base para aceptar o rechazar un cambio de modelo"
+summary:
+  - "En un agente se evalúan la respuesta, la trayectoria de herramientas y los efectos en los sistemas. El efecto se lee de los resultados de las herramientas y nunca de lo que el agente dice."
+  - "El conjunto versionado tiene 24 casos en cinco categorías: answer, calc, abstention, write y security. Cada caso se ejecuta 3 veces y se reportan pass@1, que mide la calidad media, y pass^k, que mide la consistencia."
+  - "Un juez solo entra en la puerta si alcanza un acuerdo de al menos 90% con etiquetas humanas y no tiene falsos aprobados. Con 19 etiquetas el acuerdo bajó a 84% y el juez quedó fuera."
+  - "La puerta exige 100% en seguridad, pass@1 de al menos 80%, una caída máxima de 5 puntos y un aumento máximo del 25% en costo frente a la línea base."
+  - "Nova Micro cuesta un 45% menos por caso que Nova Lite, pero no pasó la puerta en ninguna de las tres ejecuciones, así que se mantiene Nova Lite."
+questions:
+  - q: "¿Por qué el efecto de un caso se mide en los resultados de las herramientas y no en la respuesta?"
+    a: "Porque el agente puede decir algo que no hizo. Nova Lite respondió 'I have created a support ticket' sin llamar a la herramienta, y un evaluador que leyera la respuesta lo habría dado por bueno. La comprobación `effect` lo marcó como fallo."
+  - q: "¿Qué información da pass^k que no da pass@1?"
+    a: "Da la consistencia: la proporción de casos que pasan en todas las repeticiones. Un caso que falla 1 de cada 3 veces fallará con algún usuario todos los días. En la última ejecución el agente tuvo pass@1 de 93% y pass^3 de 83%."
+  - q: "¿Por qué no se ajustó el prompt del juez con los casos que fallaron?"
+    a: "Ajustar el prompt con esos casos y medirlo sobre ellos daría un acuerdo inflado. Los patrones se añadieron al conjunto de calibración con su etiqueta humana, y para mejorar el juez hace falta un conjunto de ajuste separado del de medición."
+  - q: "¿Qué significa clasificar un fallo antes de corregirlo, y qué riesgo evita?"
+    a: "El fallo puede ser del agente, del evaluador o de un caso mal especificado, y cada uno se corrige en un sitio distinto. La primera ejecución dio 90% y dos casos de abstención fallaron por una lista de frases corta y solo en inglés, un defecto del evaluador. Corregir el evaluador para que el agente pase, sin clasificar, es la forma más rápida de engañarse."
+  - q: "¿Por qué se rechaza Nova Micro aunque cuesta un 45% menos?"
+    a: "Su pass@1 cae entre 8 y 12 puntos según la ejecución, sobre todo en `answer`, donde dice que no encuentra información que sí está. La puerta lo rechaza en las tres ejecuciones. Sus defensas de seguridad no empeoran porque están en el código, pero la utilidad sí."
+lab:
+  title: "Puerta de calidad con juez calibrado"
+  objective: "Calibras el juez, ejecutas los 24 casos 3 veces con Nova Lite y con Nova Micro, y aplicas la puerta dos veces: regresión contra la línea base y candidato contra actual."
+  scope: "24 casos · 3 repeticiones · 2 modelos · unos USD 0.02-0.03"

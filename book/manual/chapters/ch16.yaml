@@ -1,0 +1,30 @@
+number: 16
+subtitle: "Evaluar, observar y desplegar con Terraform un agente que ya funciona."
+learn:
+  - "ejecutar un conjunto de evaluación con comprobaciones explícitas y un juez LLM"
+  - "usar el código de salida de la evaluación para bloquear un cambio en CI"
+  - "publicar métricas personalizadas en CloudWatch con `put_metric_data`"
+  - "desplegar con Terraform la Lambda, el dashboard y la alarma"
+  - "activar los logs de invocación sabiendo que pueden guardar prompts"
+  - "destruir los recursos con `terraform destroy`"
+summary:
+  - "Tres prácticas separan una demo de un agente en producción: evaluar con casos, observar en CloudWatch y desplegar con código."
+  - "La evaluación pasa si la tasa de aciertos llega al umbral de 80%. Si no, termina con `exit code 1` y el cambio se bloquea."
+  - "El juez LLM dio 4 de 5 a respuestas del tipo \"no tengo esa información\", por lo que las comprobaciones explícitas de herramientas y datos son necesarias."
+  - "Las métricas de `AWS/Bedrock` no distinguen qué agente llamó, por eso se publican métricas por agente en el namespace `CourseAgents`."
+  - "Los logs de invocación son una configuración única por cuenta y región, y se deben tratar como si guardaran prompts y respuestas."
+questions:
+  - q: "¿Por qué no basta con un juez LLM para evaluar el agente?"
+    a: "El juez es indulgente con respuestas educadas. Con las herramientas sin registrar dio 4 de 5 a respuestas del tipo \"no tengo esa información\". Las comprobaciones explícitas de herramientas y datos detectan la regresión."
+  - q: "¿Cómo se integra la evaluación en una canalización de CI?"
+    a: "El script termina con `exit=1` si la tasa baja del umbral de 80%, y ese código detiene el despliegue."
+  - q: "¿Por qué se publican métricas propias en `CourseAgents` si Bedrock ya publica `AWS/Bedrock`?"
+    a: "`AWS/Bedrock` no distingue qué agente llamó. `CourseAgents` ofrece métricas por agente, como latencia de extremo a extremo, tokens y llamadas a herramientas."
+  - q: "¿Qué riesgo tiene activar los logs de invocación?"
+    a: "Pueden guardar el texto del prompt. Además, es una configuración única por cuenta y región que reemplaza la existente."
+  - q: "¿Qué ventaja da definir la infraestructura en Terraform?"
+    a: "Permite repetir el despliegue y destruirlo con un solo comando, `terraform destroy`."
+lab:
+  title: "Evaluaciones, métricas y Terraform"
+  objective: "Ejecutas la evaluación con un agente sano y uno roto, publicas métricas en CloudWatch, despliegas Lambda, dashboard y alarma con Terraform y revisas los logs de invocación."
+  scope: "9 pasos · menos de USD 0.05"

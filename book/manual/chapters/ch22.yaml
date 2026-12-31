@@ -1,0 +1,28 @@
+number: 22
+subtitle: "Sacar las herramientas del agente a Azure Functions y Logic Apps."
+learn:
+  - "publicar una Function App en Flex Consumption con rutas protegidas por clave"
+  - "crear un Logic App con disparador HTTP, validación de esquema y una condición"
+  - "escribir herramientas que llaman a servicios con `httpx` y devuelven errores en lugar de lanzarlos"
+  - "validar los argumentos que genera el modelo como entrada no confiable"
+  - "elegir entre Azure Functions y Logic Apps según la necesidad"
+summary:
+  - "La lección lleva las herramientas del agente a dos servicios: Azure Functions (`get_order_status`, `create_support_ticket`) y un Logic App (`escalate_ticket`) que decide la cola según la prioridad. Es el equivalente de la Lambda de las lecciones AWS 04 y 06."
+  - "La función usa `AuthLevel.FUNCTION` y responde `401` sin clave. La clave se lee en tiempo de ejecución y solo vive en memoria. La URL del Logic App contiene una firma SAS y se guarda en `.func.env` con permisos `600`."
+  - "Los argumentos los genera el modelo, así que son entrada no confiable. La función valida el `order_id` (4 dígitos) y la longitud del resumen, y el Logic App valida el esquema con `EnableSchemaValidation`."
+  - "Para producción se sustituye la clave por Entra ID y la URL SAS por API Management. El costo es menos de USD 0.05 si se destruye todo el mismo día."
+questions:
+  - q: "¿Cuándo se usa Azure Functions y cuándo Logic Apps?"
+    a: "Functions para lógica propia, validaciones, acceso a tus datos y baja latencia. Logic Apps para conectar SaaS sin código con sus más de 1000 conectores y para flujos con aprobaciones humanas o esperas largas."
+  - q: "¿Por qué las herramientas devuelven `{\"error\": ..., \"status\": ...}` en vez de lanzar una excepción?"
+    a: "Para que el agente no falle y el modelo pueda explicar el error al usuario."
+  - q: "¿Por qué hay que validar los argumentos en la función si ya los genera el modelo?"
+    a: "Porque los argumentos del modelo son entrada no confiable. La función valida el `order_id` de 4 dígitos y la longitud del resumen (5 a 300 caracteres)."
+  - q: "¿Qué pasa si el Logic App no tiene `EnableSchemaValidation`?"
+    a: "El disparador acepta cualquier cuerpo y responde `200`. Con la opción activa, un cuerpo incompleto devuelve `TriggerInputSchemaMismatch`."
+  - q: "¿Por qué el script crea Application Insights y el workspace dentro del grupo del curso?"
+    a: "Sin `--app-insights`, `az functionapp create` crea un `DefaultWorkspace-<suscripción>-<región>` en otro grupo, y borrar el grupo del curso no lo elimina."
+lab:
+  title: "Desplegar herramientas con Functions y Logic Apps"
+  objective: "Publicas una Function App y un Logic App de escalamiento, los pruebas con `curl` y conectas ambos como herramientas de un agente de Agent Framework."
+  scope: "7 pasos · menos de USD 0.05"

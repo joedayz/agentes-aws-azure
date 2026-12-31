@@ -1,0 +1,29 @@
+number: 28
+subtitle: "Cómo reanudar un agente tras una caída sin repetir un reembolso, y dónde espera una aprobación."
+learn:
+  - "explicar cómo un diario de pasos permite reanudar una ejecución reproduciendo lo ya grabado"
+  - "justificar por qué el diario por sí solo no evita duplicados y qué papel cumple la clave de idempotencia"
+  - "diseñar una aprobación humana que espera fuera del proceso, con argumentos congelados, caducidad y separación de funciones"
+  - "configurar reintentos acotados para fallos transitorios y compensar una saga cuando un paso falla de forma definitiva"
+  - "interpretar los resultados de tres diseños de recuperación ante una caída"
+summary:
+  - "Cada llamada externa de una ejecución (modelo, herramienta, detector) es un paso numerado cuyo resultado se escribe en un diario. Al reanudar, los pasos grabados se reproducen y se ejecuta el primer paso que falta."
+  - "Entre que el efecto ocurre y el paso se graba siempre hay una ventana. El sistema que recibe la escritura debe deduplicar por una clave que genera el sistema, con la forma `<run>/<step>`, y no el modelo."
+  - "Las aprobaciones se guardan fuera del proceso con los argumentos congelados, caducan, exigen un supervisor distinto del solicitante, se deciden una sola vez y reevalúan la política al ejecutar."
+  - "Tras la aprobación, el reembolso es una saga determinista de dos pasos. Los reintentos se limitan a fallos transitorios, con espera exponencial y 4 intentos como máximo, y si contabilidad cae de forma definitiva se anula el reembolso."
+  - "En 9 caídas, el diario con claves produjo 0 reembolsos duplicados. El diario sin claves duplicó 8 de 8 y reiniciar desde cero duplicó 7 de 8, con 5 llamadas al modelo por conversación frente a 3."
+questions:
+  - q: "¿Por qué un diario de pasos no basta para evitar un reembolso duplicado?"
+    a: "Si el proceso muere después de que el efecto ocurre y antes de grabar el paso, al reanudar el paso se ejecuta otra vez. El diario no puede saber que el efecto ya ocurrió. Lo evita el sistema que recibe la escritura, deduplicando por la clave de idempotencia."
+  - q: "¿Por qué la clave de idempotencia la genera el sistema y no el modelo?"
+    a: "El modelo puede cambiar de decisión o de argumentos entre ejecuciones. Una clave derivada de la ejecución y el paso (`<run>/<step>`) es estable al reanudar, así que un paso repetido devuelve el primer reembolso."
+  - q: "¿Qué evita que el orquestador mezcle historias distintas al reanudar?"
+    a: "El código debe ser determinista: lo no determinista (modelo, hora, identificadores aleatorios) pasa por un paso del diario. Cada paso guarda una huella de su petición, y si el código pide otra cosa, por ejemplo por un prompt nuevo, `NonDeterminism` detiene la ejecución."
+  - q: "¿Por qué se vuelve a evaluar la política cuando se ejecuta una aprobación?"
+    a: "Mientras esperaba, los datos pueden haber cambiado. Si el pedido cambió de dueño, `deny` gana a la aprobación. Además, quien aprueba necesita el rol `supervisor` y no puede ser el solicitante."
+  - q: "¿Por qué más reintentos no hacen más resiliente a la saga?"
+    a: "Un reintento sin límite convierte un fallo externo en una cascada. Por eso solo se reintenta lo transitorio, con espera exponencial y 4 intentos como máximo. Si contabilidad cae del todo, la saga compensa el reembolso en vez de insistir."
+lab:
+  title: "Caída en la ventana, aprobación y saga"
+  objective: "Haces morir el proceso justo después de escribir un reembolso y lo recuperas con tres diseños. Después ejecutas una aprobación entre procesos distintos y una saga con contabilidad sana, inestable, lenta y caída."
+  scope: "3 partes · 3 repeticiones por diseño · Nova Lite · menos de USD 0.01"

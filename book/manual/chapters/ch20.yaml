@@ -1,0 +1,28 @@
+number: 20
+subtitle: "Crear agentes versionados en Foundry con funciones, búsqueda, intérprete de código y MCP."
+learn:
+  - "crear un agente versionado con `create_version` y conversar con la API de Responses"
+  - "atender llamadas a funciones propias con `function_call_output`"
+  - "conectar un agente al índice de Azure AI Search con la identidad del proyecto"
+  - "usar el intérprete de código para cálculos exactos sobre un archivo"
+  - "conectar un servidor MCP remoto y decidir cuándo exigir aprobación"
+summary:
+  - "Foundry Agent Service guarda las instrucciones, las versiones y el historial de cada conversación. El código solo envía mensajes. La lección usa la API nueva de `azure-ai-projects` 2.x, porque los agentes classic se retiran el 31 de marzo de 2027."
+  - "Hay cuatro tipos de herramientas. Las funciones las ejecuta tu código. Azure AI Search, el intérprete de código y el MCP remoto los ejecuta Foundry."
+  - "La herramienta de búsqueda usa la identidad administrada del proyecto, no la de la cuenta Foundry. El vectorizador del índice usa la identidad del servicio de búsqueda con el rol `Cognitive Services OpenAI User`."
+  - "`require_approval=\"never\"` solo es aceptable para servidores MCP de lectura. Con herramientas que cambian datos se usa `\"always\"`."
+questions:
+  - q: "¿Qué diferencia hay entre las funciones y las herramientas integradas?"
+    a: "Las funciones las ejecuta tu código entre llamadas y devuelves el resultado con el mismo `call_id`. Search, intérprete y MCP los ejecuta Foundry y devuelve la respuesta final."
+  - q: "¿Por qué falla con `400 A user error occurred while executing a tool call` la herramienta de búsqueda?"
+    a: "Porque los roles de búsqueda deben estar en la identidad administrada del proyecto, no en la de la cuenta Foundry. Se corrige ejecutando `00_setup.sh` y esperando unos minutos."
+  - q: "¿Para qué sirve el vectorizador del índice?"
+    a: "Permite que el servicio de búsqueda convierta en vector el texto de la consulta del agente. Sin él fallan los modos `vector` e híbrido del agente."
+  - q: "¿Cuándo se usa `require_approval=\"always\"` en MCP?"
+    a: "Cuando el servidor tiene herramientas que cambian datos. El servicio devuelve un `mcp_approval_request` y tu código aprueba o rechaza cada llamada."
+  - q: "¿Qué cambia entre la API clásica y la nueva respecto al historial y a las versiones?"
+    a: "El thread pasa a ser una Conversation y `create_agent` pasa a `create_version`, que publica versiones inmutables. Una conversación nueva empieza vacía y usa la última versión."
+lab:
+  title: "Crear agentes con Foundry Agent Service"
+  objective: "Preparas la conexión y los permisos, creas un agente versionado y le añades funciones, Azure AI Search, intérprete de código y un servidor MCP remoto."
+  scope: "6 pasos · menos de USD 0.10"

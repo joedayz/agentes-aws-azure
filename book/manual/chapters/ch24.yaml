@@ -1,0 +1,28 @@
+number: 24
+subtitle: "Desplegar con Bicep, observar con OpenTelemetry y bloquear cambios con evaluaciones."
+learn:
+  - "desplegar Foundry, el proyecto, el modelo y Application Insights con un archivo Bicep"
+  - "usar `what-if` para revisar los cambios antes de desplegar"
+  - "enviar trazas de Agent Framework a Application Insights con OpenTelemetry"
+  - "consultar latencia, tokens y herramientas con KQL"
+  - "escribir una evaluación con comprobaciones explícitas y un juez LLM que bloquee con código de salida"
+summary:
+  - "La lección aplica en Azure las tres prácticas de AWS 08: infraestructura como código con Bicep, observabilidad con OpenTelemetry y evaluaciones que bloquean un despliegue."
+  - "El Bicep crea la cuenta con `disableLocalAuth: true`, el proyecto, el despliegue de `gpt-5-mini` (50K TPM), Log Analytics, Application Insights y los roles. El modelo usa `dependsOn: [project]` porque la cuenta acepta una escritura a la vez."
+  - "En la traza de prueba la herramienta tardó 1 ms y casi todo el tiempo fue el modelo. Con `enable_sensitive_data=False` los spans no guardan el texto de prompts ni respuestas."
+  - "La evaluación da 100% (6/6) con el agente sano y 17% (1/6) con `BREAK_AGENT=1`, que termina con `exit=1`. El juez necesita ver los resultados de las herramientas y no basta por sí solo."
+questions:
+  - q: "¿Por qué el recurso del modelo en Bicep depende del proyecto?"
+    a: "Porque la cuenta acepta una escritura a la vez. Sin `dependsOn: [project]` aparece `RequestConflict: Another operation is in progress`."
+  - q: "¿Qué ventaja tiene ejecutar `what-if` antes del despliegue?"
+    a: "Muestra qué se va a crear antes de aplicar nada. Bicep es declarativo, así que al repetir el despliegue solo se aplican las diferencias."
+  - q: "¿Por qué el agente sano sacó 17% en la primera versión de la evaluación?"
+    a: "El juez solo veía la pregunta y la respuesta y consideró \"inventado\" el dato de 30 días de vacaciones. Con los resultados de las herramientas en el prompt del juez, el agente sano saca 100%."
+  - q: "¿Por qué no basta con un juez LLM?"
+    a: "Con `BREAK_AGENT=1` el juez dio de 3 a 5 a respuestas como \"no tengo acceso a esa información\" por ser honestas. Las detectaron las comprobaciones de herramientas y datos."
+  - q: "¿Qué decisión implica `enable_sensitive_data=False` en las trazas?"
+    a: "Los spans guardan modelo, tokens y motivo de fin, pero no el texto del prompt ni de la respuesta. Activarlo exige pensar qué política de retención se necesita."
+lab:
+  title: "Desplegar y evaluar un agente con Bicep"
+  objective: "Despliegas la infraestructura con Bicep, envías trazas a Application Insights, las consultas con KQL y ejecutas una evaluación que falla con código de salida 1 si el agente se degrada."
+  scope: "6 pasos · menos de USD 0.10"

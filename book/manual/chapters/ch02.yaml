@@ -1,0 +1,28 @@
+number: 2
+subtitle: "Un modelo se elige midiéndolo con el prompt real, y a veces la mejor mejora es sacar una parte del problema del modelo."
+learn:
+  - "explicar qué propiedades de un LLM afectan el diseño: tokens, ventana de contexto, no determinismo, latencia y fiabilidad aritmética"
+  - "medir un modelo con un prompt, una tarea y un requisito concretos"
+  - "aplicar la regla de elegir el modelo más barato que cumple exactitud y latencia"
+  - "reconocer cuándo el fallo viene del prompt y no del modelo"
+  - "decidir qué cálculos se hacen en código y no en el modelo"
+summary:
+  - "Un modelo no se mide solo. Se mide con un prompt, para una tarea y contra un requisito. El capítulo compara Nova Micro, Lite y Pro en 8 tareas con dos versiones de cada prompt."
+  - "El prompt pesa más que el modelo. Con prompts ingenuos, Lite y Pro empatan en 50%. Un prompt trabajado puede además empeorar a un modelo pequeño: Micro bajó de 89% a 33% en extracción porque copió el ejemplo `other`."
+  - "La aritmética es poco fiable en todos los modelos, y repetir las ejecuciones no es opcional porque la misma entrada puede dar respuestas distintas."
+  - "La regla elige Nova Pro, el único que supera el 90% de exactitud, pero cuesta unas 10 veces más que Lite. La decisión final es Nova Lite con el cálculo en código, que mantiene el costo de Lite."
+questions:
+  - q: "¿Por qué la pregunta '¿qué modelo uso?' está mal planteada?"
+    a: "Porque un modelo solo se puede medir con un prompt, para una tarea y contra un requisito. Además, la mejor respuesta a menudo no es un modelo más grande sino sacar una parte del problema del modelo."
+  - q: "¿Qué muestra la comparación entre Lite y Pro con prompts ingenuos?"
+    a: "Que empatan en 50% de exactitud. Pro con un prompt ingenuo sale peor que Lite con uno trabajado y cuesta 3.5 veces más. Gastar en un modelo mayor no sustituye a un buen prompt."
+  - q: "¿Por qué un prompt se prueba contra cada modelo que lo va a usar?"
+    a: "Porque una mejora para un modelo puede empeorar a otro. Micro bajó de 89% a 33% en extracción con el prompt trabajado, ya que los modelos pequeños copian los ejemplos y clasificó todo como `other`."
+  - q: "La regla elige Nova Pro, pero el capítulo decide otra cosa. ¿Por qué?"
+    a: "Pro cumple, pero paga 10 veces más sobre todo por la aritmética. Lite falla solo en aritmética, así que se elige Lite y el cálculo pasa a código determinista que el agente invoca como herramienta."
+  - q: "¿Por qué hay que repetir cada tarea varias veces?"
+    a: "Porque los modelos no son deterministas. Con temperatura 0, entre el 50% y el 100% de las tareas dio la misma respuesta en tres ejecuciones, según el modelo, y con temperatura 1.0 solo el 38% con Lite."
+lab:
+  title: "Comparar tres modelos Nova con dos versiones de prompt"
+  objective: "Ejecutas `lab.py`, que prueba Nova Micro, Lite y Pro en 8 tareas de extracción, razonamiento y respuesta con fuente, con prompts ingenuos y trabajados. La regla `select_model` elige el modelo más barato que cumple exactitud de 90% y p95 de 3 s."
+  scope: "1 comando · unos USD 0.02"

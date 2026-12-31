@@ -1,0 +1,28 @@
+number: 11
+subtitle: "Crear una Knowledge Base sobre S3 Vectors y consultarla con Retrieve y RetrieveAndGenerate."
+learn:
+  - "crear un bucket de documentos y un índice de S3 Vectors con la dimensión correcta"
+  - "crear un rol IAM con permisos mínimos para la Knowledge Base"
+  - "ejecutar una ingesta de documentos y comprobar su resultado"
+  - "consultar la Knowledge Base con `Retrieve` y leer `score` y archivo de origen"
+  - "obtener respuestas con citas mediante `RetrieveAndGenerate`"
+summary:
+  - "La Knowledge Base divide los documentos de S3 en chunks, genera embeddings con Titan Embeddings v2 de 1024 dimensiones y los guarda en S3 Vectors."
+  - "La dimensión del índice debe coincidir con la del modelo de embeddings, es decir 1024."
+  - "`Retrieve` devuelve solo los chunks más similares. `RetrieveAndGenerate` los pasa como contexto a Nova Lite y devuelve respuesta y citas."
+  - "Las lecciones 04, 05 y 06 reutilizan esta Knowledge Base, así que `cleanup.py` se ejecuta al terminar la 06."
+questions:
+  - q: "¿Qué pasa si el índice de vectores y el modelo de embeddings tienen dimensiones distintas?"
+    a: "La creación falla con un error de `dimension`. Por eso el índice y el modelo usan 1024."
+  - q: "¿Cuándo usarías `Retrieve` en lugar de `RetrieveAndGenerate`?"
+    a: "Cuando quieres los fragmentos y su `score` para que tu propio código o agente los use. `RetrieveAndGenerate` es mejor cuando quieres una respuesta redactada con citas del archivo de S3."
+  - q: "¿Por qué el rol IAM de la Knowledge Base solo confía en `bedrock.amazonaws.com` desde tu cuenta?"
+    a: "Es el principio de mínimo privilegio. Solo Bedrock de tu cuenta puede asumir el rol, y este solo permite invocar el embedding, leer el bucket de documentos y usar el índice."
+  - q: "¿Por qué el data source se crea con `dataDeletionPolicy=\"RETAIN\"`?"
+    a: "Con la política `DELETE`, si el índice ya no existe al borrar, la KB queda en `DELETE_UNSUCCESSFUL`. Con `RETAIN` la KB se puede borrar aunque el índice ya no exista; `cleanup.py` cambia la política si hace falta y espera a cada borrado."
+  - q: "¿Por qué no se destruye esta Knowledge Base al terminar la lección?"
+    a: "Las lecciones 04, 05 y 06 la reutilizan, así que se conserva hasta terminar la 06."
+lab:
+  title: "Crear una Knowledge Base con S3 Vectors"
+  objective: "Creas el almacenamiento, el rol IAM y la Knowledge Base, ejecutas la ingesta de 3 documentos y los consultas con `Retrieve` y con `RetrieveAndGenerate`."
+  scope: "7 pasos · menos de USD 0.05"

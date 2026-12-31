@@ -1,0 +1,28 @@
+number: 23
+subtitle: "Coordinar varios agentes con cuatro patrones y saber cuándo usar cada uno."
+learn:
+  - "implementar un supervisor que usa agentes como herramientas con `as_tool`"
+  - "encadenar agentes en un flujo secuencial de orden fijo"
+  - "ejecutar agentes en paralelo y combinar sus respuestas con un agregador"
+  - "configurar un traspaso entre agentes con `add_handoff`"
+  - "elegir el patrón adecuado según quién decide el siguiente paso"
+summary:
+  - "La lección usa `agent-framework-orchestrations` con los mismos datos y especialistas que AWS 07 (Strands), para poder comparar. No crea recursos en Azure."
+  - "Los cuatro patrones son agente como herramienta, secuencial, concurrente y traspaso. Se distinguen por quién decide el siguiente paso: el supervisor, el código, nadie o cada agente."
+  - "Los especialistas deben tener un alcance explícito y una salida `NOT MY AREA`. Sin ella, el especialista de políticas contestaba con consejos genéricos y el resumen final llegó a pedir datos al usuario."
+  - "El traspaso deja hablar a un solo agente a la vez: sirve para enrutar, no para combinar. Cada patrón añade llamadas al modelo, y el concurrente tardó unos 14 segundos con cuatro llamadas."
+questions:
+  - q: "¿Qué patrón conviene para una pregunta con varias partes y una respuesta combinada?"
+    a: "El supervisor con agentes como herramientas, o el concurrente. El traspaso no sirve, porque deja hablar a un solo agente a la vez y la parte de políticas quedó sin responder."
+  - q: "¿Cuándo es mejor el patrón secuencial?"
+    a: "Cuando el proceso es conocido y el orden es fijo, como clasificar, responder y revisar. Lo decide el código y no el modelo."
+  - q: "¿Para qué sirve la regla `NOT MY AREA` en el patrón concurrente?"
+    a: "Todos los especialistas reciben la pregunta completa. La regla evita respuestas genéricas fuera de su área, y el agregador descarta esas respuestas."
+  - q: "¿Qué requisitos tiene el traspaso y por qué hay que crear un workflow por conversación?"
+    a: "Todos los participantes necesitan `require_per_service_call_history_persistence=True` y cada agente que pasa el control necesita `add_handoff`. Los workflows guardan estado, así que reutilizarlos entre conversaciones produce errores."
+  - q: "¿Por qué conviene limitar rondas y traspasos?"
+    a: "Más agentes significan más llamadas al modelo. Limitarlos con `with_termination_condition` o `turn_limits` evita bucles y costos."
+lab:
+  title: "Orquestar varios agentes con Agent Framework"
+  objective: "Construyes un supervisor, un flujo secuencial, uno concurrente y uno de traspaso con tres especialistas, y comparas cómo responde cada patrón."
+  scope: "5 pasos · menos de USD 0.05"

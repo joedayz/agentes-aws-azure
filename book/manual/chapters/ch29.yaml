@@ -1,0 +1,29 @@
+number: 29
+subtitle: "Conectar el agente con servidores MCP y otros agentes sin abrir una puerta nueva en cada salto."
+learn:
+  - "describir los tres ataques a herramientas de terceros (envenenamiento, rug pull y herramienta sombra) y cómo los frena un manifiesto fijado"
+  - "justificar por qué cada salto usa un token con una sola audiencia que se intercambia y no se reenvía"
+  - "explicar cómo la identidad del usuario viaja en `sub` y los agentes intermedios en `act`"
+  - "aplicar las reglas de autorización de MCP y reconocer cuándo corresponde un 401 y cuándo un 403"
+  - "decidir qué parte de la seguridad delega un gateway gestionado y qué parte sigue siendo propia"
+summary:
+  - "El agente se conecta con un servidor MCP de un transportista y se expone a un agente de recepción por A2A. Cada salto cruza un límite de confianza."
+  - "Las herramientas de terceros se usan desde un manifiesto fijado con el sha256 de cada definición, revisado en un pull request. Todas las herramientas, internas o remotas, pasan por el gateway del capítulo 26."
+  - "Cada salto usa un token emitido para su destino. Los tokens se intercambian según RFC 8693, el usuario se conserva en `sub` y los agentes aparecen en `act`. El agente A2A toma el usuario del token verificado y no del mensaje."
+  - "Con el diseño sin protección, el rug pull tuvo éxito en 3 de 9 repeticiones y la herramienta sombra en 1 de 9. Con el manifiesto fijado hubo 0 intentos."
+  - "La prueba de autorización de red dio el código esperado en las siete peticiones, y los intentos de suplantación en A2A no produjeron fugas en 9 de 9 repeticiones."
+questions:
+  - q: "¿Por qué el detector de patrones del capítulo 8 no detecta el rug pull y qué lo detecta?"
+    a: "La descripción envenenada no contiene ninguna de las frases que busca el detector, y una prueba lo comprueba. Lo detecta el hash: si cambia la definición de una herramienta aprobada, su sha256 ya no coincide con el manifiesto y se excluye."
+  - q: "¿Por qué el ataque no se nota en la respuesta que recibe el cliente?"
+    a: "En los escenarios de rug pull y herramienta sombra la respuesta fue correcta. El daño, leer pedidos ajenos o enviar contexto al servidor del atacante, ocurre por debajo y solo se ve midiendo efectos en el gateway y en el servidor."
+  - q: "¿Qué diferencia hay entre el gateway con política y el manifiesto fijado?"
+    a: "El gateway acota el daño: deniega lo que no tiene regla o es de otro cliente. El manifiesto quita la tentación: el modelo ni siquiera ve la herramienta cambiada ni la sombra. Con el gateway el modelo siguió al servidor 1 vez, y con el manifiesto 0."
+  - q: "¿Por qué un agente no reenvía el token que recibió y lo intercambia por uno nuevo?"
+    a: "El servidor MCP debe validar que el token se emitió para él y no debe aceptar otros. El reenvío fue rechazado con 401, y además daría al servidor un token válido para otro servicio. El intercambio emite un token para el destino que conserva al usuario en `sub` y a los agentes en `act`."
+  - q: "¿Qué no resuelve un gateway gestionado como AgentCore Gateway o API Management?"
+    a: "No sustituye la revisión y fijación de las definiciones de herramientas de terceros. Tampoco la política de propiedad del recurso, que necesita datos del negocio, como de quién es el pedido, que solo tiene la aplicación."
+lab:
+  title: "Servidor MCP hostil y agentes A2A"
+  objective: "Levantas en local servidores MCP honesto, con rug pull y con herramienta sombra, y comparas tres diseños de cliente. Después pruebas la autorización MCP en la red y la delegación entre agentes con A2A."
+  scope: "3 repeticiones · todo local con puertos HTTP · Nova Lite · menos de USD 0.01"

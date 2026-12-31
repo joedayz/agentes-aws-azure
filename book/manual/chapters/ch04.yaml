@@ -1,0 +1,29 @@
+number: 4
+subtitle: "En RAG hay que medir por separado si se recupera el texto correcto y si el modelo responde solo con él."
+learn:
+  - "comparar recuperadores por palabras clave, por embeddings e híbridos con hit@1 y hit@3"
+  - "calibrar un umbral para que el sistema se abstenga antes de llamar al modelo"
+  - "explicar por qué las palabras clave no resuelven sinónimos"
+  - "reconocer los fallos de fundamentación: respuestas demasiado literales o sin condiciones"
+  - "evaluar un híbrido con datos propios en lugar de suponer que gana"
+summary:
+  - "RAG tiene dos mitades que fallan de forma distinta: recuperar el texto correcto y responder solo con él. Se miden por separado porque se corrigen en sitios distintos."
+  - "Con 6 preguntas de sinónimos, BM25 acertó 2 en primer lugar y los embeddings las 6. Solo los embeddings separan preguntas con y sin respuesta con un umbral (0.230), así que solo ellos permiten abstenerse sin gastar tokens."
+  - "El híbrido (RRF) no ganó con este corpus de 12 fragmentos, porque BM25 aportó más ruido que señal. En corpus grandes o con códigos y nombres propios el resultado puede invertirse."
+  - "Recuperar bien no basta. El prompt estricto hizo al modelo responder 'I do not know' con el documento delante, y el prompt que admite sinónimos corrigió parte pero produjo respuestas incompletas, como un 'Sí' sin el importe o la condición."
+  - "Los umbrales se calibraron con las mismas 18 preguntas que se puntúan, así que la separación del 100% es optimista."
+questions:
+  - q: "¿Por qué se miden por separado la recuperación y la respuesta?"
+    a: "Porque fallan de forma distinta y se corrigen en sitios distintos. Un fallo de recuperación se arregla en el recuperador, y un fallo de fundamentación se arregla en el prompt."
+  - q: "¿Por qué solo los embeddings permiten abstenerse con un umbral?"
+    a: "Porque sus puntuaciones de preguntas con y sin respuesta no se solapan (0.230 a 0.775 frente a 0.068 a 0.201). Las de BM25 sí se solapan, y su mejor umbral es 0, es decir, no abstenerse nunca."
+  - q: "¿Qué ventaja tiene abstenerse antes de llamar al modelo?"
+    a: "Una pregunta sin respuesta en los documentos no gasta tokens y el modelo no tiene ocasión de inventar una respuesta."
+  - q: "¿Por qué el híbrido no es siempre la mejor opción?"
+    a: "Con 12 fragmentos, BM25 aportó más ruido que señal y empeoró el primer puesto en sinónimos (4/6 frente a 6/6). En otros corpus puede invertirse, por eso hay que medirlo con los datos propios."
+  - q: "¿Qué riesgo introduce el prompt v2 que admite sinónimos?"
+    a: "Subió los embeddings a 16/18, pero aparecieron respuestas sin sus condiciones, como 'Sí' sin los 80 USD del wifi. Una respuesta sobre una política sin sus condiciones puede ser peor que no responder."
+lab:
+  title: "Medir recuperación, abstención y respuesta con 18 preguntas"
+  objective: "Ejecutas `lab.py`, que prueba BM25, embeddings e híbrido sobre 18 preguntas del manual, calibra el umbral de abstención y mide las respuestas de extremo a extremo con dos prompts de fundamentación."
+  scope: "1 comando · unos USD 0.005 la primera vez, con Titan Embeddings v2 y Nova Lite"

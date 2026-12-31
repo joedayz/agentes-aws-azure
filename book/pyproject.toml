@@ -8,6 +8,7 @@ dependencies = ["pydantic>=2.6", "boto3>=1.40"]
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 ops = ["opentelemetry-sdk>=1.45"]
+manual = ["weasyprint>=66", "markdown-it-py>=3", "pygments>=2.17", "pyyaml>=6", "pillow>=10"]
 interop = ["mcp>=2.3", "a2a-sdk[http-server]>=1.4", "pyjwt>=2.10", "httpx>=0.28", "uvicorn>=0.30"]
 
 [build-system]

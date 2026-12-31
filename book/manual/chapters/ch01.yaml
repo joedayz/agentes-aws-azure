@@ -1,0 +1,29 @@
+number: 1
+subtitle: "Un agente no es la respuesta por defecto: se usa solo en la parte del problema que lo necesita."
+learn:
+  - "distinguir cuatro arquitecturas según quién decide el siguiente paso: aplicación tradicional, workflow con LLM, RAG y agente"
+  - "aplicar un árbol de decisión para elegir la arquitectura de cada parte de un sistema"
+  - "reconocer las señales que indican que un problema no necesita un agente"
+  - "comparar arquitecturas con las mismas peticiones, midiendo aciertos, llamadas al modelo, latencia y costo"
+  - "justificar una arquitectura híbrida en la que el agente es el último recurso"
+summary:
+  - "Las cuatro arquitecturas se distinguen por quién controla el flujo. Cada paso hacia el agente gana flexibilidad y pierde previsibilidad, costo bajo y facilidad para auditar."
+  - "En el laboratorio, las mismas 8 peticiones de soporte se resuelven de cuatro maneras. El agente es el único que llega a 8 de 8, pero varía entre ejecuciones (6, 8 y 6) y cuesta unas 13 veces más que el workflow."
+  - "Los fallos del agente son de otra clase que los del workflow. El agente inventó un pedido, no abrió un ticket, devolvió respuestas vacías y escribió una llamada a herramienta como texto. El workflow falla siempre en lo mismo (sinónimos y peticiones mixtas), y por eso se puede corregir."
+  - "La decisión para el soporte es una arquitectura híbrida: código para el estado de pedido, workflow para clasificar, RAG con abstención para políticas y agente con límites solo para peticiones mixtas o ambiguas."
+  - "Una evaluación también es código y también tiene errores. Dos comprobaciones del laboratorio estaban mal escritas y hubo que corregirlas en `requests.json`."
+questions:
+  - q: "¿Por qué el capítulo dice que casi siempre la respuesta correcta a '¿necesito un agente?' es 'solo una parte'?"
+    a: "Porque en un mismo sistema conviven peticiones con caminos fijos, que el código resuelve de forma barata y previsible, y peticiones mixtas o ambiguas, donde el agente aporta aciertos medibles. Se usa cada arquitectura donde corresponde."
+  - q: "¿Qué señales indican que un problema no necesita un agente?"
+    a: "Que puedes dibujar el diagrama de flujo completo de antemano, que un error de interpretación cuesta más que un formulario, que necesitas el mismo resultado para la misma entrada (auditoría, regulación) o que la latencia objetivo es menor que dos o tres llamadas al modelo."
+  - q: "El agente fue el único que llegó a 8 de 8 aciertos. ¿Por qué no es la arquitectura elegida como punto de entrada?"
+    a: "Porque también es el único que varía entre ejecuciones, cuesta unas 13 veces más que el workflow, tarda el doble y puede inventar datos, como un número de pedido que el usuario no dio. Por eso queda como último recurso."
+  - q: "¿Qué ventaja tiene el workflow frente al agente cuando el usuario no da el número de pedido?"
+    a: "El workflow no puede inventar un pedido. Si no hay número, el código lo pide. El agente, en cambio, inventó el pedido 1001 en las ejecuciones registradas."
+  - q: "¿Por qué RAG solo no sirve para un sistema de soporte?"
+    a: "Porque no consulta pedidos ni crea tickets. Responde 'no lo sé' de forma correcta cuando no hay información, pero eso no resuelve las peticiones de acción."
+lab:
+  title: "Comparar cuatro arquitecturas con 8 peticiones"
+  objective: "Ejecutas `lab.py`, que resuelve las mismas 8 peticiones de soporte con los enfoques tradicional, workflow, RAG y agente, 3 veces cada uno. Comparas aciertos, llamadas al modelo, latencia y costo."
+  scope: "1 comando · unos USD 0.003 en Amazon Bedrock"

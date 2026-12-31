@@ -1,0 +1,30 @@
+number: 25
+subtitle: "Una arquitectura de referencia con cada pieza justificada, probada en CI y con su costo mensual."
+learn:
+  - "identificar las piezas de una plataforma de agentes de nivel empresarial y la decisión que toma cada una"
+  - "registrar una decisión de arquitectura como ADR con su evidencia, su prueba de control y su criterio de revisión"
+  - "convertir reglas de arquitectura en pruebas (fitness functions) que fallan en CI"
+  - "estimar el costo mensual de una plataforma con tokens medidos por turno y precios de lista"
+  - "explicar por qué el modelo domina el costo y qué palancas quedan después"
+summary:
+  - "El capítulo abre la Parte III y reúne las decisiones de los capítulos 26 a 31 en una arquitectura de referencia: supervisor, agentes de conocimiento, cliente y operaciones, plano de control, estado, integración y operación."
+  - "Cada pieza tiene su ADR. Hay 9 ADR que comparan opciones con números de un `evidence.md`, nombran la prueba que falla si la decisión deja de cumplirse y dicen cuándo revisarla."
+  - "Las reglas de la arquitectura se ejecutan como pruebas en `tests/test_ch25_architecture.py`. Una de ellas encontró un hueco real: el modelo de embeddings no tenía precio en `data/prices.json`."
+  - "El costo se mide por turno (1,912 tokens de entrada, 101 de salida, 1.79 llamadas al modelo) y se combina con los precios oficiales. Con 100,000 turnos al mes salen USD 21.36 en AWS y USD 98.92 en Azure, y el modelo es entre el 89% y el 94% del total."
+  - "El capítulo 32 midió después los tokens reales de gpt-5-mini y corrigió la estimación de Azure: 2.75 veces el costo de AWS en el modelo, y no 4.6."
+questions:
+  - q: "¿Por qué las reglas de arquitectura se escriben como pruebas y no solo como un diagrama?"
+    a: "Un diagrama no impide que alguien llame a una herramienta saltándose el gateway. Una prueba, por ejemplo la que exige que toda herramienta con efecto tenga una regla de política, falla en CI cuando alguien rompe la regla."
+  - q: "¿Qué debe contener un ADR del libro para que la decisión se pueda revisar?"
+    a: "Compara opciones con números de un `evidence.md`, nombra la prueba que falla si la decisión deja de cumplirse (sección Control) y dice cuándo hay que revisarla. Así la decisión queda atada a una medición y a un control."
+  - q: "¿Por qué optimizar primero la infraestructura no es la mejor palanca de costo?"
+    a: "El modelo representa entre el 89% (AWS) y el 94% (Azure) del costo mensual en todos los volúmenes. La infraestructura completa cuesta USD 2.36 al mes en AWS con 100,000 turnos, así que optimizarla es optimizar el 11%. Los tokens de entrada son la siguiente palanca."
+  - q: "¿Por qué la comparación de costo entre AWS y Azure del capítulo 25 no decide qué nube es más barata?"
+    a: "La diferencia viene del modelo elegido (gpt-5-mini frente a Nova Lite) y de un supuesto de tokens no medido. Al medirlo en el capítulo 32, la diferencia bajó de 4.6 a 2.75 veces. Hay que medir los tokens reales de cada modelo antes de comparar."
+  - q: "¿Por qué con 10,000 turnos de usuario al mes la operación cuesta más que los usuarios?"
+    a: "Las sondas sintéticas cada 15 minutos y la evaluación nocturna suman 36,720 turnos fijos al mes, el 79% del total con ese volumen. Por eso la frecuencia de las sondas debe escalar con el volumen."
+lab:
+  sections: ["Costo: medido por turno, por precio de lista"]
+  title: "Costo medido por turno"
+  objective: "Ejecutas los 24 casos del capítulo 27 tres veces por el agente real para medir tokens, estado y telemetría por turno. Con esas medidas y los precios oficiales calculas el costo mensual en AWS y Azure."
+  scope: "3 pasadas por 24 casos · Nova Lite · unos USD 0.01"

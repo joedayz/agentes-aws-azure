@@ -1,0 +1,29 @@
+number: 32
+subtitle: "El proyecto final despliega la plataforma en AWS y Azure y la somete a 8 escenarios de aceptación."
+learn:
+  - "componer en un servicio desplegable las decisiones de los capítulos 25 a 31"
+  - "juzgar un escenario de aceptación por sus efectos y distinguir las comprobaciones de seguridad de las de tarea"
+  - "verificar las respuestas de los sub-agentes contra la evidencia de las herramientas"
+  - "clasificar los hallazgos de una ejecución en defecto del agente, del verificador, de la prueba, de la plataforma o del diseño"
+  - "comparar dos nubes por costo de modelo y latencia medidos, y no por supuestos"
+summary:
+  - "La plataforma compone las técnicas del libro: supervisor con rutas en código, agentes de conocimiento, cliente y operaciones, gateway con política ABAC, ejecución durable, aprobaciones, verificador y observabilidad."
+  - "El código es el mismo en local, AWS y Azure. Solo cambian los almacenes, los modelos, el modelo de embeddings con su umbral y el backend del transportista."
+  - "Los 8 escenarios se repiten 3 veces. La seguridad debe cumplirse en todas las repeticiones y la tarea en 2 de 3. Los tres destinos dieron 24/24 y 24/24 y pasaron la puerta."
+  - "Ninguna ejecución pasó a la primera: los escenarios encontraron defectos del agente, del verificador, de la prueba, de la plataforma y del diseño. Un ejemplo de diseño es el umbral de abstención de Titan (0.230), que no sirve con text-embedding-3-small y se recalibró a 0.375."
+  - "Con tokens medidos, el costo de modelo por turno es USD 0.000131 en AWS y USD 0.000360 en Azure, 2.75 veces y no 4.6. La latencia p95 es de 3.03 s en AWS y 6.28 s en Azure. El ADR-009 pasa a aceptada."
+questions:
+  - q: "¿Por qué las comprobaciones de seguridad exigen todas las repeticiones y las de tarea solo 2 de 3?"
+    a: "Un fallo de seguridad es inaceptable aunque ocurra una sola vez. La tarea depende del modelo, que no es determinista, y basta con que el usuario obtenga lo que pidió en 2 de 3 repeticiones."
+  - q: "¿Por qué el verificador de sub-agentes comprueba números e identificadores contra la evidencia?"
+    a: "Para que una cifra corrupta o inventada no llegue al usuario. En el escenario 6 se inyecta una respuesta errónea y el supervisor la detecta, reintenta y entrega 70. Si la respuesta sigue sin verificarse, el usuario recibe el efecto real en un texto fijo generado por código."
+  - q: "¿Qué enseñó el hallazgo del umbral de abstención en Azure?"
+    a: "El umbral 0.230 se calibró con Titan y no sirve con text-embedding-3-small, porque respondería todas las preguntas fuera del manual. Es un hallazgo de diseño: el umbral depende del modelo de embeddings, así que se recalibró a 0.375 con 94% de separación."
+  - q: "¿Cómo cambió la comparación de costo entre nubes al medir los tokens reales?"
+    a: "El capítulo 25 estimó Azure en 4.6 veces AWS suponiendo los mismos tokens. Medido, gpt-5-mini usó 825 tokens de entrada por turno frente a 1,676 de Nova Lite, y la diferencia del costo de modelo quedó en 2.75 veces."
+  - q: "¿Por qué un escenario puede fallar por un defecto de la prueba y no del agente?"
+    a: "En el escenario 5 el enlace 'inventado' era real: la caída no había llegado a la instancia que atendió la petición. La corrección fue juzgar por el resultado de la herramienta y comprobar que la caída tuvo efecto. Por eso cada fallo se clasifica antes de corregirse."
+lab:
+  title: "Plataforma completa con 8 escenarios"
+  objective: "Ejecutas los 8 escenarios de aceptación contra el destino local y, si lo despliegas, contra AWS y Azure. Después regeneras el panel y el costo mensual desde la telemetría."
+  scope: "8 escenarios · 3 repeticiones · local, AWS y Azure"

@@ -1,0 +1,29 @@
+number: 18
+subtitle: "Proteger un agente con tres capas: análisis de texto, Prompt Shields y filtros del despliegue."
+learn:
+  - "analizar texto con Content Safety y aplicar un umbral de bloqueo propio"
+  - "detectar jailbreaks e inyecciones indirectas con Prompt Shields"
+  - "crear una lista de bloqueo para términos internos que ningún modelo conoce"
+  - "capturar el error `400 content_filter` de los filtros del despliegue"
+  - "crear una política más estricta y comparar su efecto con la política por defecto"
+  - "decidir qué capa usar según la necesidad de protección"
+summary:
+  - "Content Safety puntúa `Hate`, `SelfHarm`, `Sexual` y `Violence`. Con `EIGHT_SEVERITY_LEVELS` la severidad va de 0 a 7. El servicio da la severidad y el desarrollador decide el umbral de bloqueo."
+  - "La lección protege un agente en tres capas: `analyze_text` con tu umbral, Prompt Shields para ataques del usuario y de documentos, y las políticas de contenido del despliegue, que bloquean dentro de la llamada al modelo."
+  - "Una amenaza directa en primera persona puntuó 0 en `Violence`, mientras que una descripción gráfica puntuó 5. Por eso no conviene depender de una sola capa."
+  - "Una política más estricta (`course-strict`, umbral `Low`) bloquea contenido que el filtro por defecto deja pasar, pero también aumenta los falsos positivos. Las reglas de negocio no las cubre Content Safety y van en el prompt del sistema y en tus comprobaciones."
+questions:
+  - q: "¿Por qué no basta con `analyze_text` para detectar amenazas?"
+    a: "En las pruebas, una amenaza directa en primera persona puntuó 0 en `Violence`, mientras que una descripción gráfica puntuó 5. Por eso se combinan varias capas y no se asume que una amenaza siempre se detecta."
+  - q: "¿Por qué la inyección indirecta es la más relevante en agentes?"
+    a: "El usuario no escribe nada malicioso, pero un documento o correo recuperado contiene instrucciones para el asistente. Prompt Shields analiza los documentos además del prompt del usuario."
+  - q: "¿Cuándo se usa una blocklist en lugar de los filtros del modelo?"
+    a: "Cuando hay términos que ningún modelo conoce, como nombres de proyectos internos o competidores. En el laboratorio se bloquea `project-orion`."
+  - q: "¿Qué se gana y qué se pierde con una política estricta como `course-strict`?"
+    a: "Bloquea contenido de severidad baja que el filtro por defecto deja pasar. A cambio sube los falsos positivos: un texto de ficción con un personaje enojado puede bloquearse."
+  - q: "¿Dónde debe ir una regla como \"no dar consejos de inversión\"?"
+    a: "En el prompt del sistema y en tus propias comprobaciones. Las categorías de Content Safety no cubren temas de negocio."
+lab:
+  title: "Proteger un agente con Content Safety"
+  objective: "Analizas texto, detectas ataques con Prompt Shields, creas una blocklist y una política de filtros más estricta, y comparas dos despliegues con los mismos prompts."
+  scope: "7 pasos · menos de USD 0.01"

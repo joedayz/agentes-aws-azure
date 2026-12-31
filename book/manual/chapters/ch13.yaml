@@ -1,0 +1,26 @@
+number: 13
+subtitle: "Reescribir el agente con Strands Agents, añadir herramientas MCP y pedir salida estructurada."
+learn:
+  - "definir herramientas con `@tool` a partir de docstrings y type hints"
+  - "crear un `Agent` con `BedrockModel` y herramientas"
+  - "conectar herramientas de un servidor MCP con `MCPClient`"
+  - "obtener una respuesta tipada con `structured_output_model`"
+  - "leer tokens y métricas desde `result.metrics`"
+summary:
+  - "Strands es el SDK de código abierto de AWS que reemplaza el bucle manual de la lección 04 por `Agent(model, tools)`."
+  - "El schema de las herramientas se genera del docstring y de los type hints. Sin el docstring de `Args`, el modelo no sabe qué enviar en cada parámetro."
+  - "MCP separa las herramientas del agente, y el mismo servidor puede usarlo Strands, un IDE o AgentCore Gateway."
+  - "La salida estructurada conecta el agente con código que espera datos tipados, como `TicketTriage`."
+questions:
+  - q: "¿Qué partes del código de la lección 04 deja de escribir el desarrollador con Strands?"
+    a: "El JSON del schema de herramientas, el bucle `converse`, el despacho de `toolUse`, el armado de `toolResult` y la lista de mensajes. Strands genera el schema del docstring y ejecuta el bucle en `Agent`."
+  - q: "¿Por qué importa el docstring de `Args` en una herramienta con `@tool`?"
+    a: "Strands lo usa para describir cada parámetro al modelo. Si falta, el modelo no sabe qué enviar."
+  - q: "¿Qué ventaja da MCP frente a definir las herramientas dentro del agente?"
+    a: "Las herramientas viven en un servidor aparte y se pueden reutilizar desde Strands, un IDE o AgentCore Gateway. Puedes agregar una herramienta al servidor sin cambiar el agente."
+  - q: "¿Cuándo conviene usar `structured_output_model`?"
+    a: "Cuando el resultado del agente lo consume código que espera datos tipados, por ejemplo una categoría, una prioridad y un resumen de ticket."
+lab:
+  title: "Agentes con Strands Agents SDK y MCP"
+  objective: "Decoras las herramientas con `@tool`, creas un agente con `BedrockModel`, le agregas herramientas de un servidor MCP y pides una respuesta con estructura."
+  scope: "5 pasos · menos de USD 0.01"

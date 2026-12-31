@@ -1,0 +1,28 @@
+number: 15
+subtitle: "Dividir un agente grande en agentes pequeños con tres patrones de Strands."
+learn:
+  - "implementar un supervisor que usa especialistas como herramientas"
+  - "construir un flujo fijo con `GraphBuilder`"
+  - "coordinar agentes con traspasos mediante `Swarm`"
+  - "elegir el patrón según quién decide el siguiente paso"
+  - "poner límites de ejecución para evitar gasto descontrolado de tokens"
+summary:
+  - "Tras el retiro de Bedrock Agents Classic, los patrones de Strands reemplazan su multi-agent collaboration."
+  - "En el patrón agente como herramienta decide el supervisor con el modelo, en el grafo decide el código con aristas fijas y en el swarm decide cada agente mediante traspasos."
+  - "Los especialistas no comparten memoria con el supervisor, por lo que este debe incluir en cada pregunta todo lo necesario, como el número de pedido."
+  - "Más agentes significan más llamadas al modelo y más tokens, así que se usan solo cuando la separación aporta valor."
+questions:
+  - q: "¿Cuándo eliges un grafo en vez de un supervisor o un swarm?"
+    a: "Cuando el proceso es conocido y debe ser predecible y auditable. En el grafo el código fija el orden, por ejemplo `triage`, `responder` y `reviewer`."
+  - q: "¿Cuándo es preferible un swarm?"
+    a: "Cuando el camino no se conoce de antemano y los agentes colaboran. La contrapartida es que el recorrido puede variar entre ejecuciones."
+  - q: "¿Por qué hay que fijar `max_handoffs`, `set_max_node_executions` y `set_execution_timeout`?"
+    a: "Sin límites, un bucle de agentes puede gastar tokens sin control. Un swarm con traspasos en círculo no termina."
+  - q: "¿Por qué el especialista a veces pide el número de pedido y cómo se corrige?"
+    a: "El especialista no ve la conversación y el supervisor no incluyó el número en la pregunta. Se indica en el prompt del supervisor que lo incluya."
+  - q: "¿Por qué conviene que cada especialista tenga pocas herramientas?"
+    a: "Un agente con tres herramientas decide mejor que uno con treinta. Además, cada uno lleva un prompt corto."
+lab:
+  title: "Coordinar varios agentes con Strands"
+  objective: "Implementas los tres patrones multi-agente sobre especialistas con datos locales: supervisor con herramientas, grafo y swarm, y comparas cómo se comporta cada uno."
+  scope: "5 pasos · menos de USD 0.01"

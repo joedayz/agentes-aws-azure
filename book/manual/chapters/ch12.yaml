@@ -1,0 +1,28 @@
+number: 12
+subtitle: "Construir un agente de soporte sobre la Converse API con Lambda y la Knowledge Base."
+learn:
+  - "desplegar una Lambda que expone herramientas de soporte"
+  - "escribir el bucle del agente con `Converse`, `toolConfig` y `max_steps`"
+  - "despachar cada `toolUse` a la Lambda o a la Knowledge Base"
+  - "devolver todos los `toolResult` en un solo mensaje de usuario"
+  - "mantener memoria de corto plazo reutilizando la lista `messages`"
+summary:
+  - "Bedrock Agents Classic dejó de aceptar clientes nuevos, por eso el agente se construye directamente sobre la Converse API."
+  - "El agente tiene tres herramientas: `get_order_status` y `create_support_ticket` en Lambda, y `search_policies` sobre la Knowledge Base de la lección 03."
+  - "El bucle repite la llamada a `converse` mientras `stopReason` sea `tool_use`, con un máximo de 6 pasos."
+  - "La lista `messages` es la memoria de corto plazo. El modelo decide los argumentos de las herramientas, así que son entrada no confiable."
+questions:
+  - q: "¿Para qué sirve `max_steps` en el bucle del agente?"
+    a: "Evita bucles infinitos y costos inesperados si el modelo sigue pidiendo herramientas sin llegar a una respuesta final."
+  - q: "¿Por qué la Lambda captura los argumentos inválidos y devuelve `{\"error\": ...}`?"
+    a: "El modelo decide los argumentos, así que son entrada no confiable. Devolver el error evita que la Lambda falle y permite que el modelo reaccione."
+  - q: "¿Qué causa una `ValidationException` en el segundo `converse` y cómo se evita?"
+    a: "Falta un `toolResult` por cada `toolUse`. Se evita ejecutando cada bloque `toolUse` y devolviendo todos los resultados en un solo mensaje de usuario."
+  - q: "¿Por qué hay que revisar las respuestas en las que el agente no usó herramientas?"
+    a: "El modelo puede inventar justificaciones. Por eso el prompt del sistema le ordena responder que no sabe si ninguna herramienta tiene la respuesta."
+  - q: "¿Cómo logra el agente responder cuál fue el primer pedido consultado?"
+    a: "Reutiliza la misma lista `messages` entre preguntas, de modo que el modelo ve la conversación previa."
+lab:
+  title: "Agente de soporte con Converse, Lambda y Knowledge Base"
+  objective: "Despliegas la Lambda de herramientas, completas el bucle del agente en `agent.py` y conversas con él para ver herramientas, consulta a la Knowledge Base y memoria."
+  scope: "5 pasos · menos de USD 0.01"

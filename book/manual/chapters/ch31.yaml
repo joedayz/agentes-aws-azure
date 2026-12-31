@@ -1,0 +1,29 @@
+number: 31
+subtitle: "Un registro de riesgos que un programa verifica contra el repositorio en cada cambio."
+learn:
+  - "construir un registro de riesgos cuyos controles citan una prueba y una afirmación literal de la evidencia"
+  - "explicar qué comprueba `governance.check` y por qué una afirmación que deja de aparecer rompe el registro"
+  - "justificar cuándo un riesgo se declara fuera de alcance y qué condición lo devuelve al registro"
+  - "describir cómo un kill switch degrada al agente sin apagarlo, y qué incluye el procedimiento de retiro"
+  - "reconocer los límites de lo que el código puede demostrar del AI RMF"
+summary:
+  - "Un registro de riesgos en una hoja de cálculo no garantiza que la prueba exista ni que la evidencia sea reciente. Este capítulo lo convierte en JSON junto al código, verificado en CI contra tres catálogos: NIST AI RMF 1.0, NIST AI 600-1 y OWASP Top 10 for Agentic Applications 2026."
+  - "Cada control cita una prueba (`archivo::función`), un archivo de evidencia y una afirmación literal. La evidencia caduca a los 90 días y un riesgo aceptado necesita aprobador y fecha de caducidad."
+  - "El inventario se compara con el código desplegado. Una herramienta, un modelo o un servidor MCP sin registrar bloquea el despliegue."
+  - "El registro tiene 15 riesgos y 23 controles, y las 21 pruebas citadas pasaron. Los 2 riesgos abiertos, R14 (calidad según el idioma) y R15 (contenido dañino), se dejan abiertos y aparecen como limitaciones conocidas."
+  - "El kill switch es un archivo bandera externo al agente: deniega las herramientas con efecto y mantiene las de lectura. Las 8 mutaciones aplicadas al registro fueron detectadas."
+questions:
+  - q: "¿Qué hace la afirmación literal en un control y por qué se exige?"
+    a: "Une el registro con lo medido. Si un laboratorio se vuelve a ejecutar y su número cambia, la afirmación deja de estar en la evidencia y el registro falla hasta que alguien la revise. Obliga a revisar en vez de dejar un número obsoleto."
+  - q: "¿Por qué R15 (contenido dañino) se dejó abierto en lugar de marcarlo fuera de alcance?"
+    a: "Marcarlo fuera de alcance habría hecho pasar el registro, pero un agente que habla con clientes sí puede producir ese contenido. El guardrail solo tiene el filtro `PROMPT_ATTACK`. Un registro honesto lo deja abierto con su siguiente acción."
+  - q: "¿Cómo se evita que ASI05 (ejecución de código) quede olvidado como riesgo fuera de alcance?"
+    a: "`scope.json` da la razón (ninguna herramienta ejecuta código) y la condición que lo devuelve al registro. Si se despliega una herramienta nueva sin registrarla, la comprobación del inventario falla, así que añadir un intérprete obliga a revisar ASI05."
+  - q: "¿Por qué el kill switch permite las lecturas y deniega las escrituras?"
+    a: "El agente se degrada en lugar de desaparecer. Con el interruptor activo, el gateway deniega y audita toda herramienta con efecto, pero `get_order_status` siguió funcionando en la prueba."
+  - q: "¿Por qué la cobertura del AI RMF se reporta como 22 de 72 subcategorías y no más?"
+    a: "Porque las demás dependen de la organización y no del sistema, como la formación, la responsabilidad de la dirección o la relación con las comunidades afectadas. El código no puede demostrarlas, y declararlas cubiertas sería inflar la cobertura."
+lab:
+  title: "Comprobación del repositorio y mutaciones"
+  objective: "Activas el kill switch sobre el agente real y ejecutas la comprobación completa del registro con sus pruebas. Después aplicas 8 mutaciones a una copia de `governance/` para ver si se detectan y generas la matriz de cumplimiento y la tarjeta del sistema."
+  scope: "4 partes · 2 turnos en Bedrock · menos de USD 0.001"

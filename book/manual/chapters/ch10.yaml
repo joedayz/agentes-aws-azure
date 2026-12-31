@@ -1,0 +1,26 @@
+number: 10
+subtitle: "Proteger un agente con un Guardrail y versionar prompts en Prompt Management."
+learn:
+  - "crear un Guardrail con filtros de contenido, tema denegado, PII y palabras bloqueadas"
+  - "probar un Guardrail de forma aislada con `ApplyGuardrail`"
+  - "aplicar un Guardrail dentro de `Converse` con `guardrailConfig`"
+  - "guardar un prompt versionado con variables en Prompt Management"
+  - "invocar un prompt por su ARN con `promptVariables`"
+summary:
+  - "Un Guardrail evalúa la entrada antes de llamar al modelo y la salida antes de devolverla al usuario."
+  - "El Guardrail de la lección combina filtros HATE, INSULTS, VIOLENCE y PROMPT_ATTACK, el tema denegado `investment-advice`, PII y la palabra `internal-project-x`."
+  - "`ApplyGuardrail` evalúa texto sin llamar a ningún modelo, lo que permite probar las políticas por separado."
+  - "Prompt Management guarda prompts con variables como `{{text}}` y versiones, y se invocan pasando el `promptArn` como `modelId`."
+questions:
+  - q: "¿Para qué sirve probar con `ApplyGuardrail` antes de usar `Converse`?"
+    a: "`ApplyGuardrail` evalúa texto sin llamar a ningún modelo. Así compruebas cada política del Guardrail de forma aislada, sin gastar tokens del modelo."
+  - q: "¿Por qué el email se enmascara en la salida pero no en la entrada con esta configuración?"
+    a: "La política de PII anonimiza EMAIL solo en la salida del modelo. En la entrada el texto no se modifica con esta configuración."
+  - q: "¿Cómo distingues en el código que el Guardrail bloqueó una pregunta?"
+    a: "La respuesta de `Converse` termina con `stop=guardrail_intervened` en lugar de `end_turn`, y el usuario recibe el mensaje `blockedInputMessaging`."
+  - q: "¿Qué ventaja tiene guardar el prompt en Prompt Management en vez de dejarlo en el código?"
+    a: "El prompt queda versionado y se invoca por ARN con variables. Puedes publicar una versión 2 con otra instrucción y comparar respuestas sin cambiar el código."
+lab:
+  title: "Proteger un agente con Guardrails y Prompt Management"
+  objective: "Creas un Guardrail, lo pruebas con `ApplyGuardrail` y dentro de `Converse`, y publicas un prompt versionado que invocas por ARN. Al final ejecutas `cleanup.py`."
+  scope: "5 pasos · menos de USD 0.05"

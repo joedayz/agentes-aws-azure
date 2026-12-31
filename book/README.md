@@ -141,3 +141,14 @@ cd part-1/ch01-agente-o-no && python lab.py   # un laboratorio con Amazon Bedroc
 ```
 
 Los laboratorios de la Parte I usan Amazon Bedrock (Nova) porque no requiere crear recursos: solo credenciales y acceso al modelo. El núcleo incluye un adaptador para Azure OpenAI con la misma interfaz.
+
+## Manual en PDF
+
+[`dist/agentic-ai-engineering.pdf`](dist/agentic-ai-engineering.pdf) reúne los 32 capítulos con el formato de los manuales de JoeDayz Academy: portada, contenido, una apertura por capítulo, "Qué aprenderás", teoría, resumen, preguntas de repaso, laboratorio con pasos numerados y apéndices (ADR, glosario y respuestas).
+
+El texto sale de los README de cada capítulo; `manual/chapters/chNN.yaml` añade los objetivos, el resumen, las preguntas y el recuadro del laboratorio. Para regenerarlo:
+
+```bash
+pip install -e "book[manual]"                 # y la CLI de Mermaid: npm install -g @mermaid-js/mermaid-cli
+python book/manual/build.py                   # unos 70 s la primera vez; los diagramas quedan en caché
+```

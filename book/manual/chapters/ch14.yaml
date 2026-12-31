@@ -1,0 +1,29 @@
+number: 14
+subtitle: "Llevar el agente de soporte a producción con AgentCore Runtime, Gateway, Memory e Identity."
+learn:
+  - "crear un proyecto de AgentCore con el CLI y desplegarlo con `agentcore deploy`"
+  - "exponer una Lambda como herramientas MCP mediante un Gateway con autorizador `AWS_IAM`"
+  - "ejecutar un agente Strands en el Runtime sin servidores ni Docker"
+  - "usar Memory para conservar la conversación y extraer hechos del usuario"
+  - "distinguir Identity inbound y outbound"
+  - "destruir los recursos de las lecciones 03 a 06 con los scripts de limpieza"
+summary:
+  - "AgentCore Runtime ejecuta el agente en un entorno aislado por sesión con `CodeZip`, Gateway expone la Lambda como herramientas MCP, Memory guarda la conversación y los hechos del usuario, e Identity controla quién invoca."
+  - "Memory tiene dos niveles: eventos de la conversación a corto plazo y hechos del actor, extraídos en segundo plano con la estrategia SEMANTIC, a largo plazo."
+  - "El conector `bedrock-knowledge-bases` del Gateway no admite Knowledge Bases con S3 Vectors, por eso `search_policies` se implementó en la Lambda."
+  - "El stack `CDKToolkit` es de la cuenta y `cleanup.sh` lo conserva. Esta lección cierra las lecciones 03 y 04, y al terminar se destruyen también la Lambda y la Knowledge Base."
+questions:
+  - q: "¿Qué papel cumple cada servicio: Runtime, Gateway, Memory e Identity?"
+    a: "Runtime ejecuta el agente, Gateway expone la Lambda como herramientas MCP, Memory guarda conversación y hechos, e Identity controla quién invoca el Gateway y el Runtime y guarda credenciales de terceros."
+  - q: "¿Por qué se implementó `search_policies` en la Lambda y no con el conector de Knowledge Bases del Gateway?"
+    a: "El conector falla con `Retrieve is not supported for this knowledge base type` porque no admite Knowledge Bases con S3 Vectors, y CloudFormation revierte el despliegue."
+  - q: "¿Cómo recuerda el agente un pedido consultado en una sesión anterior?"
+    a: "Memory extrae hechos del actor en segundo plano, lo que puede tardar cerca de un minuto. Una sesión nueva con el mismo `actorId` los recupera con `retrieve_memory_records`."
+  - q: "¿Qué parte de Identity se usa en esta lección y cómo se autentica el agente ante el Gateway?"
+    a: "Se usa la parte inbound con IAM. El Runtime se invoca firmado con tus credenciales y el Gateway tiene `AWS_IAM` como autorizador, así que el agente lo llama con SigV4."
+  - q: "¿Por qué la limpieza toca las lecciones 03 y 04, y qué conserva?"
+    a: "Esas lecciones crean la Knowledge Base y la Lambda que el agente usa, por lo que se destruyen al cerrar la 06. `cleanup.sh` conserva el stack `CDKToolkit`, que es de la cuenta."
+lab:
+  title: "Desplegar el agente en AgentCore"
+  objective: "Preparas la Lambda, creas el proyecto `SupportAgent` con Runtime, Memory y Gateway, lo despliegas y conversas con el agente. Después inspeccionas Memory y destruyes los recursos."
+  scope: "9 pasos · menos de USD 0.10 si destruyes todo el mismo día"

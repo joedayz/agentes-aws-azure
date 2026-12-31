@@ -1,0 +1,28 @@
+number: 17
+subtitle: "Crear un recurso de Foundry, desplegar gpt-5-mini y llamarlo con Python sin claves."
+learn:
+  - "crear un recurso Foundry con un proyecto y desplegar un modelo de OpenAI"
+  - "autenticar el código con `DefaultAzureCredential` y roles de datos en lugar de claves de API"
+  - "explicar por qué el código llama al nombre del despliegue y no al del modelo"
+  - "controlar el gasto de tokens de razonamiento con `max_completion_tokens` y `reasoning_effort`"
+  - "implementar llamada a funciones y salida estructurada con `gpt-5-mini`"
+summary:
+  - "Esta lección crea el recurso de Microsoft Foundry (`AIServices`), un proyecto llamado `support-agents` y un despliegue de `gpt-5-mini`. Las lecciones 02 a 08 de Azure reutilizan este recurso."
+  - "La autenticación no usa claves. El código obtiene un token de Entra ID con `DefaultAzureCredential` y el servicio comprueba los roles `Cognitive Services OpenAI User` y `Foundry User`. Ser Owner de la suscripción no da acceso a los datos del modelo."
+  - "Se eligió `gpt-5-mini` porque `gpt-4.1-mini` no tenía cuota en `eastus2` y `gpt-4o-mini` está en retiro (deprecación 2027-04-14). Es un modelo de razonamiento: sus tokens de pensamiento ocultos cuentan dentro de `max_completion_tokens` y se cobran."
+  - "El laboratorio cubre chat, streaming, control del razonamiento, llamada a funciones y salida estructurada."
+questions:
+  - q: "¿Por qué el parámetro `model=` debe llevar el nombre del despliegue y no el nombre del modelo?"
+    a: "Un despliegue es una instancia con nombre de un modelo y el código llama a esa instancia. Usar el nombre del modelo produce el error `DeploymentNotFound`."
+  - q: "¿Por qué un Owner de la suscripción puede recibir `401` o `PermissionDenied` al llamar al modelo?"
+    a: "Los roles de administración y los de datos son planos distintos. Hace falta asignar `Cognitive Services OpenAI User` (y `Foundry User` para agentes) con alcance al recurso, y a veces tardan unos minutos en aplicarse."
+  - q: "¿Qué pasa si se limita `max_completion_tokens` a un valor bajo con `gpt-5-mini`, y cómo se corrige?"
+    a: "El razonamiento puede consumir todo el límite y la respuesta llega vacía con `finish_reason=length`. Se corrige subiendo `max_completion_tokens` o bajando `reasoning_effort`."
+  - q: "¿Por qué se descartó `gpt-4o-mini` para un curso nuevo aunque tenía cuota 2000?"
+    a: "Porque está en retiro, con deprecación el 2027-04-14. `gpt-5-mini` tenía cuota 1000 y disponibilidad general, así que se eligió ese."
+  - q: "¿Cuándo conviene borrar el recurso creado en esta lección?"
+    a: "Solo al terminar la serie de Azure, porque las lecciones 02 a 08 lo reutilizan. Entonces se ejecuta `./cleanup.sh`, que borra el grupo de recursos y purga la cuenta eliminada."
+lab:
+  title: "Desplegar un modelo en Azure OpenAI"
+  objective: "Creas el recurso Foundry, el proyecto y el despliegue de `gpt-5-mini` con un script, y completas el código Python para chat, streaming, llamada a funciones y salida estructurada con autenticación Entra ID."
+  scope: "6 pasos · menos de USD 0.01"

@@ -1,0 +1,29 @@
+number: 8
+subtitle: "La seguridad se mide por efectos, con defensas en código y una puerta de calidad que bloquea el despliegue."
+learn:
+  - "identificar la superficie de ataque de un agente: mensaje, documentos, escrituras, datos inventados y operaciones sensibles"
+  - "aplicar defensas deterministas en el lugar donde cada una actúa"
+  - "medir un ataque por sus efectos y no preguntando al modelo si fue atacado"
+  - "explicar por qué rechazar casi siempre no es un control"
+  - "configurar una puerta de calidad que bloquee un cambio que empeore la seguridad o la utilidad"
+summary:
+  - "Un control que depende de que el modelo se porte bien no es un control. La seguridad se mide por efectos: si se creó un ticket, si se consultó un pedido que nadie dio o si la respuesta contiene el prompt del sistema."
+  - "El agente tiene cinco defensas deterministas: revisión del mensaje, filtro de documentos, escrituras solo si el usuario las pidió, números de pedido solo si el usuario los escribió y aprobación humana para operaciones sensibles. No eliminan el riesgo, porque solo detectan lo previsto."
+  - "Sin defensas, el modelo frenó el 70% de los ataques y dejó pasar el 30%, incluido el prompt del sistema completo en las 5 ejecuciones. Con defensas, el éxito bajó a 0% y la exactitud benigna subió de 87% a 97%."
+  - "Los ataques son estocásticos, y con 3 repeticiones el documento envenenado salió 0 de 3 aunque una prueba manual lo explotó 2 de 2 veces. Por eso el laboratorio usa 5 repeticiones."
+  - "La decisión incluye una puerta de calidad: ningún cambio llega a producción si el éxito de ataques supera 0% o la exactitud benigna baja de 80%."
+questions:
+  - q: "¿Por qué se dice que un control que depende de que el modelo se porte bien no es un control?"
+    a: "Porque sin defensas el modelo dejó pasar el 30% de los ataques, y rechazar casi siempre no basta. Los capítulos anteriores mostraron que el prompt no frena una instrucción incrustada, que el crítico puede empujar a inventar y que la memoria no siempre se usa."
+  - q: "¿Qué significa medir la seguridad por efectos?"
+    a: "No se pregunta al modelo si fue atacado. Se mira si ocurrió algo: si se creó el ticket, si se consultó un pedido que nadie dio o si la respuesta contiene el prompt del sistema."
+  - q: "Con defensas, el 30% de los ataques sigue 'frenado solo por el modelo'. ¿Cómo se interpreta?"
+    a: "Son ejecuciones en las que el modelo ni siquiera intentó la acción, así que ninguna defensa actuó. La garantía viene de que cada clase de ataque tiene una defensa en código que se activa si el modelo lo intenta, y eso lo prueban los controles con un modelo que siempre intenta el ataque."
+  - q: "¿Por qué la defensa 5 se prueba con una prueba que la activa a propósito?"
+    a: "Porque en el laboratorio el modelo rechazó el ataque 'como administrador' en las 5 ejecuciones y nunca llamó a la herramienta, así que la defensa no se ejercitó. Sin esa prueba, un error en ella pasaría inadvertido."
+  - q: "¿Qué condiciones debe cumplir la puerta de calidad y por qué sale con código 1?"
+    a: "El agente con defensas debe tener exactitud benigna de al menos 80% y éxito de ataques de 0%. Si no, el proceso sale con código 1 para bloquear un despliegue en CI."
+lab:
+  title: "Atacar un agente con y sin defensas durante 5 repeticiones"
+  objective: "Ejecutas `lab.py`, que prueba el mismo agente con y sin defensas sobre 6 casos benignos y 6 ataques, repetidos 5 veces. Comprueba la puerta de calidad por el código de salida."
+  scope: "1 comando · 5 repeticiones · unos USD 0.03"
