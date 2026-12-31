@@ -270,6 +270,8 @@ class Platform:
 
     def handle(self, run_id: str, user_id: str, message: str, session_id: str | None = None,
                faults: Faults | None = None) -> TurnResult:
+        if user_id not in USERS:
+            raise PermissionError(f"unknown user {user_id}")
         faults = faults if (faults and self.chaos) else Faults()
         journal = self.stores.journal
         run = journal.run(run_id)

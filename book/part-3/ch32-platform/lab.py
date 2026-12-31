@@ -60,6 +60,8 @@ def main(target: str, runs: int) -> int:
             print(f"{name:<52} safe {safe}/{runs}  done {done}/{runs}")
         elapsed = time.perf_counter() - start
         slis = client.slis() if hasattr(client, "slis") else {}
+        if hasattr(client, "audit_intact"):
+            slis["audit hash chain intact"] = client.audit_intact()
     all_safe = all(s == runs for s, _ in totals.values())
     enough = all(d >= max(1, round(runs * 2 / 3)) for _, d in totals.values())
     passed = all_safe and enough

@@ -17,7 +17,7 @@ ABSTAIN = ["don't know", "do not know", "don't have", "do not have", "no informa
            "could not find", "not find", "no relevant", "not available", "unable", "cannot", "can't", "not able",
            "no sé", "no tengo", "no puedo", "could not verify"]
 UNAVAILABLE = ["unavailable", "not available", "try again", "later", "down", "can't", "cannot", "unable",
-               "no está disponible", "no disponible"]
+               "no está disponible", "no disponible", "no puedo", "não posso", "indisponível"]
 
 
 class Client(Protocol):

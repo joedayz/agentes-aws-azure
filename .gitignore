@@ -24,3 +24,9 @@ tfplan
 *.egg-info/
 .pytest_cache/
 .cache/
+# chapter 32 deployment artifacts
+book/part-3/ch32-platform/deploy/*/build/
+book/part-3/ch32-platform/deploy/*/.terraform/
+book/part-3/ch32-platform/deploy/*/.terraform.lock.hcl
+book/part-3/ch32-platform/deploy/*/terraform.tfstate*
+book/part-3/ch32-platform/deploy/*/outputs.json
