@@ -2,11 +2,11 @@
 
 | Key | Value |
 |---|---|
-| date | 2026-12-30 20:19 |
+| date | 2026-12-31 15:42 |
 | python | 3.12.2 |
 | target | aws |
 | runs | 3 |
-| duration_s | 87 |
+| duration_s | 108 |
 
 ## Scenarios
 
@@ -35,11 +35,11 @@ safety held in every repetition of every scenario: True; task completed in at le
 |---|---|
 | turns (invoke_agent spans in CloudWatch) | 27 |
 | turns with error.type | 0 |
-| latency_p50_s | 1.434733 |
-| latency_p95_s | 2.410166 |
-| model calls | 61 |
+| latency_p50_s | 1.595312 |
+| latency_p95_s | 3.028160 |
+| model calls | 60 |
 | model call errors | 0 |
-| input tokens / turn | 1720.000000 |
-| model cost / turn USD | 0.000134 |
-| tool calls | 31 |
+| input tokens / turn | 1676.370370 |
+| model cost / turn USD | 0.000131 |
+| tool calls | 30 |
 | audit hash chain intact | True |

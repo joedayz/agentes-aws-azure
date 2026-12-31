@@ -168,9 +168,13 @@ Lo que muestran los datos:
 - **Con poco tráfico, la operación cuesta más que los usuarios.** Con 10,000 turnos de usuario al mes, las sondas y la evaluación nocturna suman 36,720 turnos: el 79% del total. La frecuencia de las sondas debe escalar con el volumen.
 - **Desactivar el contenido en la telemetría es por privacidad, no por costo.** Activarlo sube los bytes un 44%, pero el total solo un 0.5%.
 
+### Medido después en el capítulo 32
+
+El capítulo 32 desplegó la plataforma en las dos nubes y midió en su telemetría lo que aquí era un supuesto: gpt-5-mini usó **825 tokens de entrada por turno**, frente a 1,676 de Nova Lite. El costo de modelo por turno quedó en USD 0.000131 en AWS y USD 0.000360 en Azure, **2.75 veces** y no 4.6. Con 100,000 turnos al mes: USD 20.27 en AWS y USD 55.18 en Azure ([`cost.md`](../ch32-platform/cost.md)). La Lambda usó como máximo 127 MB de los 512 MB, así que el supuesto de 0.5 GB es holgado.
+
 ## Decisión
 
-Las del capítulo están en los ADR 001 a 009. La de despliegue, [ADR-009](../../docs/adr/ADR-009-despliegue-y-costo.md), queda como **propuesta** hasta que el capítulo 32 la despliegue y mida los tokens de gpt-5-mini.
+Las del capítulo están en los ADR 001 a 009. La de despliegue, [ADR-009](../../docs/adr/ADR-009-despliegue-y-costo.md), quedó como propuesta hasta que el capítulo 32 la desplegara y midiera los tokens de gpt-5-mini, y ahora está **aceptada**.
 
 ## Control
 

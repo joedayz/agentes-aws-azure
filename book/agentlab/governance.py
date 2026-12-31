@@ -206,7 +206,10 @@ class KillSwitch:
 
 # ---------- What the code deploys (for the inventory check) ----------
 
-MODEL_ID = re.compile(r"\b(?:us\.)?amazon\.[a-z0-9.-]+-v\d+:0\b")
+# Model ids as string literals in code: "us.amazon.nova-lite-v1:0", "gpt-5-mini", "text-embedding-3-small"
+MODEL_ID = re.compile(r"""["']((?:us\.)?amazon\.[a-z0-9.-]+-v\d+:0|gpt-\d[a-z0-9.-]*|text-embedding-[a-z0-9-]+)["']""")
+TOOL_NAME = re.compile(r'@tool\(name="([a-z_]+)"')
+SKIP = {"build", ".terraform", "__pycache__"}
 
 
 def deployed_from_code(root: Path = BOOK) -> dict:
@@ -215,12 +218,17 @@ def deployed_from_code(root: Path = BOOK) -> dict:
     tools = {t.name for t in TOOLS}
     for manifest in root.glob("part-3/*/approved-manifest.json"):
         tools |= {k for k in json.loads(manifest.read_text()) if not k.startswith("_")}
-    sources = [*root.glob("agentlab/*.py"), *root.glob("part-3/*/*.py")]
+    sources = [*root.glob("agentlab/*.py"),
+               *(f for f in root.glob("part-3/**/*.py") if not SKIP & set(f.parts))]
     models, servers = set(), set()
     for f in sources:
         text = f.read_text()
         models |= set(MODEL_ID.findall(text))
         servers |= set(re.findall(r'MCPServer\("([^"]+)"', text))
+        if "app" in f.parts:                       # the deployed platform's own tools (chapter 32)
+            tools |= set(TOOL_NAME.findall(text))
+    for bicep in (f for f in root.glob("part-3/**/*.bicep") if not SKIP & set(f.parts)):
+        models |= set(re.findall(r"param \w+Model string = '([^']+)'", bicep.read_text()))
     return {"tools": sorted(tools), "models": sorted(models), "mcp_servers": sorted(servers)}
 
 

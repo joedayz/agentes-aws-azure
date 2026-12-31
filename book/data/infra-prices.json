@@ -1,5 +1,5 @@
 {
-  "_retrieved": "2026-12-30",
+  "_retrieved": "2026-12-31",
   "_doc": "Pay-per-use prices, USD. Free tiers are not applied by the cost model.",
   "aws": {
     "lambda_request": {
@@ -68,6 +68,12 @@
       "usd": 0.00025,
       "unit": "per 1K input tokens (Global Standard)",
       "source": "Azure Retail Prices 'GPT 5 Mini Inpt Glbl 1M Tokens' eastus2",
+      "paid_from_units": 0.0
+    },
+    "text-embedding-3-small_1k": {
+      "usd": 2.2e-05,
+      "unit": "per 1K tokens (Standard, regional)",
+      "source": "Azure Retail Prices 'text-embedding-3-small-regional Tokens' eastus2",
       "paid_from_units": 0.0
     },
     "gpt-5-mini_output_1k": {

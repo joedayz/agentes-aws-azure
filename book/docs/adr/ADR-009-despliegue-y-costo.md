@@ -1,6 +1,6 @@
 # ADR-009: Despliegue serverless de pago por uso, con el núcleo independiente del proveedor
 
-- **Estado:** propuesta
+- **Estado:** aceptada
 - **Fecha:** 2026-12-30
 - **Responsables:** arquitectura de la plataforma de soporte
 - **Capítulo o componente:** capítulo 25; despliegue de referencia
@@ -29,7 +29,9 @@ El modelo es entre el 89% y el 94% del costo. La infraestructura de pago por uso
 
 - Con poco tráfico, las sondas sintéticas y la evaluación nocturna (36,720 turnos al mes) superan al tráfico de usuarios: su frecuencia debe escalar con el volumen.
 - Los tokens de entrada (1,912 por turno, sobre todo el prompt del sistema y los esquemas de herramientas que se reenvían en cada llamada) son la siguiente palanca de costo.
-- El costo de Azure con gpt-5-mini es un supuesto hasta medir sus tokens reales.
+- Medido en el capítulo 32 ([`cost.md`](../../part-3/ch32-platform/cost.md)): gpt-5-mini usó 825 tokens de entrada por turno frente a 1,676 de Nova Lite, así que el costo de modelo por turno es 2.75 veces el de AWS (USD 0.000360 frente a 0.000131), no 4.6 como suponía esta ADR. Con 100,000 turnos al mes: USD 20.27 en AWS y USD 55.18 en Azure.
+- La misma plataforma pasó los 8 escenarios en AWS y en Azure cambiando solo los adaptadores (almacenes, modelos y embeddings con su umbral recalibrado).
+- La Lambda usó como máximo 127 MB de los 512 MB asignados: la memoria puede bajar.
 
 ## Control
 
@@ -37,4 +39,4 @@ El modelo es entre el 89% y el 94% del costo. La infraestructura de pago por uso
 
 ## Cuándo revisarla
 
-Por encima de 1 millón de turnos al mes (comparar con capacidad reservada o contenedores), cuando se midan los tokens de gpt-5-mini, o si cambian los precios.
+Por encima de 1 millón de turnos al mes (comparar con capacidad reservada o contenedores), si cambian los precios, o si la latencia p95 en Azure (6.28 s medida, frente a 3.03 s en AWS) incumple el SLO de 8 s.

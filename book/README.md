@@ -94,7 +94,7 @@ Son las lecciones del curso, cada una con `start/`, `solution/`, diagramas y lim
 
 ### Parte III. Production-Grade Agent Engineering
 
-En construcción, por fases. Capítulos completos: 25 a 31. Los laboratorios usan el núcleo `agentlab` con adaptadores para Bedrock y Azure OpenAI.
+Completa: capítulos 25 a 32. Los laboratorios usan el núcleo `agentlab` con adaptadores para Bedrock y Azure OpenAI.
 
 | Cap. | Título | Carpeta |
 |---|---|---|
@@ -105,9 +105,15 @@ En construcción, por fases. Capítulos completos: 25 a 31. Los laboratorios usa
 | 29 | [Enterprise Integration & Interoperability](part-3/ch29-interop/README.md) | `part-3/ch29-interop` |
 | 30 | [AgentOps, SRE & Production Engineering](part-3/ch30-agentops/README.md) | `part-3/ch30-agentops` |
 | 31 | [AI Governance, Risk & Compliance](part-3/ch31-governance/README.md) | `part-3/ch31-governance` |
-| 32 | Enterprise Agentic Support Platform (capstone) | |
+| 32 | [Enterprise Agentic Support Platform (capstone)](part-3/ch32-platform/README.md) | `part-3/ch32-platform` |
 
-Las referencias normativas (OWASP Top 10 for Agentic Applications, NIST AI RMF Generative AI Profile y OpenTelemetry GenAI Semantic Conventions) se incorporan en la Parte III como controles de los laboratorios, citando versión y fecha tras leer la fuente.
+Las tres referencias se incorporan como controles de los laboratorios, citando la versión leída en la fuente:
+
+- OWASP Top 10 for Agentic Applications 2026 (capítulos 26 y 31);
+- NIST AI 600-1 y las 72 subcategorías de NIST AI RMF 1.0 (capítulo 31);
+- OpenTelemetry GenAI Semantic Conventions v0.1.0 (capítulo 30).
+
+El proyecto final (capítulo 32) pasa los 8 escenarios de aceptación en local, en AWS y en Azure.
 
 ## Competencias al terminar
 
@@ -129,8 +135,8 @@ Las referencias normativas (OWASP Top 10 for Agentic Applications, NIST AI RMF G
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-pip install -e "book[dev]"
-cd book && pytest            # los controles: sin nube, en segundos
+pip install -e "book[dev,ops,interop]"
+cd book && pytest            # los controles: 523 pruebas, sin nube, en segundos
 cd part-1/ch01-agente-o-no && python lab.py   # un laboratorio con Amazon Bedrock (centavos)
 ```
 

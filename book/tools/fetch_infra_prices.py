@@ -39,6 +39,8 @@ AZURE = {  # key: (OData filter, meter name, unit divisor, description)
                               "Consumption Calls", 10_000, "per call (Consumption tier)"),
     "gpt-5-mini_input_1k": ("armRegionName eq 'eastus2' and productName eq 'Azure OpenAI GPT5'",
                             "GPT 5 Mini Inpt Glbl 1M Tokens", 1000, "per 1K input tokens (Global Standard)"),
+    "text-embedding-3-small_1k": ("armRegionName eq 'eastus2' and productName eq 'Azure OpenAI'",
+                                  "text-embedding-3-small-regional Tokens", 1, "per 1K tokens (Standard, regional)"),
     "gpt-5-mini_output_1k": ("armRegionName eq 'eastus2' and productName eq 'Azure OpenAI GPT5'",
                              "GPT 5 Mini outpt Glbl 1M Tokens", 1000, "per 1K output tokens (Global Standard)"),
 }
@@ -91,5 +93,7 @@ if __name__ == "__main__":
     table["gpt-5-mini"] = {"input": doc["azure"]["gpt-5-mini_input_1k"]["usd"],
                            "output": doc["azure"]["gpt-5-mini_output_1k"]["usd"],
                            "_source": "Azure Retail Prices API, Global Standard, eastus2, " + doc["_retrieved"]}
+    table["text-embedding-3-small"] = {"input": doc["azure"]["text-embedding-3-small_1k"]["usd"], "output": 0.0,
+                                       "_source": "Azure Retail Prices API, Standard regional, eastus2, " + doc["_retrieved"]}
     models.write_text(json.dumps(table, indent=2) + "\n")
     print(json.dumps(doc, indent=2))

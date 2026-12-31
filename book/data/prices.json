@@ -21,6 +21,11 @@
   "gpt-5-mini": {
     "input": 0.00025,
     "output": 0.002,
-    "_source": "Azure Retail Prices API, Global Standard, eastus2, 2026-12-30"
+    "_source": "Azure Retail Prices API, Global Standard, eastus2, 2026-12-31"
+  },
+  "text-embedding-3-small": {
+    "input": 2.2e-05,
+    "output": 0.0,
+    "_source": "Azure Retail Prices API, Standard regional, eastus2, 2026-12-31"
   }
 }
